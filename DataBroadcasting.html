@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Broadcasting Solutions | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+.module-card h3 { color: #004aad; margin-bottom: 10px; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #004aad; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80">
+  <h1>Data Broadcasting Solutions</h1>
+  <p>Seamless data synchronization between offline and online systems — ensuring business continuity even when connectivity is intermittent.</p>
+  <a href="#modules" class="btn">Explore Features</a>
+</section>
+<section id="modules" class="container">
+  <h2>Data Broadcasting Features</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>Offline to Online Sync</h3><p>Push local data to cloud when connected.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>Real-time Broadcasting</h3><p>Live data streaming across locations.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>Scheduled Transfers</h3><p>Automated sync at defined intervals.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>Conflict Resolution</h3><p>Smart merging of conflicting records.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>Multi-location Support</h3><p>Sync across branches and warehouses.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>Backup & Recovery</h3><p>Data safety with automatic backups.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Offline to Online Sync</h3><ul><li>Queue transactions while offline</li><li>Auto-sync when connection restores</li><li>No data loss during outages</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>Real-time Broadcasting</h3><ul><li>Instant data push to central server</li><li>WebSocket and MQTT support</li><li>Live dashboard updates</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Scheduled Transfers</h3><ul><li>Hourly, daily, or custom schedules</li><li>Priority-based transfer queues</li><li>Bandwidth-aware syncing</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>Conflict Resolution</h3><ul><li>Last-write-wins or custom rules</li><li>Manual conflict review option</li><li>Audit trail of resolutions</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Multi-location Support</h3><ul><li>Branch-wise data isolation</li><li>Centralized consolidation</li><li>Role-based data visibility</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Backup & Recovery</h3><ul><li>Automatic local and cloud backups</li><li>Point-in-time recovery</li><li>Disaster recovery planning</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication Protocols | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+.module-card h3 { color: #004aad; margin-bottom: 10px; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #004aad; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1558346490-a72e53ae00d4?auto=format&fit=crop&w=1600&q=80">
+  <h1>Communication Protocols</h1>
+  <p>Reliable bi-directional data exchange between shop-floor equipment and business systems using Modbus, MQTT, OPC-UA, S7, and RS-232 protocols.</p>
+  <a href="#modules" class="btn">Explore Protocols</a>
+</section>
+<section id="modules" class="container">
+  <h2>Supported Protocols</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>Modbus</h3><p>RTU and TCP for industrial device communication.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>MQTT</h3><p>Lightweight messaging for IoT and sensors.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>OPC-UA</h3><p>Secure enterprise-grade data exchange.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>S7 Protocol</h3><p>Siemens PLC communication and data reading.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>RS-232 / COM Port</h3><p>Legacy serial device integration.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>REST API Bridge</h3><p>Connect protocols to web and cloud systems.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Modbus</h3><ul><li>Modbus RTU over serial</li><li>Modbus TCP over Ethernet</li><li>Master and slave configuration</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>MQTT</h3><ul><li>Publish/subscribe messaging</li><li>Low bandwidth IoT connectivity</li><li>Broker integration support</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>OPC-UA</h3><ul><li>Platform-independent data access</li><li>Built-in security and encryption</li><li>Cross-vendor interoperability</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>S7 Protocol</h3><ul><li>Siemens S7-300/400/1200/1500 support</li><li>Data block read/write</li><li>Real-time tag monitoring</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>RS-232 / COM Port</h3><ul><li>Serial port data acquisition</li><li>Bi-directional communication</li><li>Legacy equipment integration</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>REST API Bridge</h3><ul><li>Protocol-to-REST conversion</li><li>Cloud and ERP integration</li><li>Webhook and polling support</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

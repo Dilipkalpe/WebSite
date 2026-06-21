@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Accounting & Inventory Software | Smart ERP Solution</title>
+<style>
+/* ========= BASIC LAYOUT ========= */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f4f6fa;
+  color: #222;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 0;
+}
+h1, h2, h3 {
+  color: #004aad;
+}
+
+/* ========= HERO ========= */
+.hero {
+  background: linear-gradient(135deg, #004aad, #00c6ff);
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+.hero h1 {font-size: 2.8rem; margin-bottom: 15px;}
+.hero p {font-size: 1.1rem; max-width: 650px; margin: 0 auto 20px;}
+.btn-primary {
+  background: #fff;
+  color: #004aad;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn-primary:hover {background: #00c6ff; color: #fff;}
+
+/* ========= MODULE CARDS ========= */
+.modules {background: #fff;}
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 20px;
+}
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s;
+}
+.card:hover {transform: translateY(-5px);}
+.card h3 {margin-bottom: 10px;}
+.card p {font-size: 0.95rem; min-height: 60px;}
+.card button {
+  margin-top: 15px;
+  background: #004aad;
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.card button:hover {background: #00c6ff;}
+
+/* ========= POPUP (MODAL) ========= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.4s ease;
+}
+.modal-content {
+  background: #fff;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 10px;
+  padding: 30px;
+  position: relative;
+  animation: slideUp 0.4s ease;
+}
+.modal-content h2 {margin-bottom: 15px; color: #004aad;}
+.modal-content ul {margin-left: 20px; margin-bottom: 15px;}
+.close-btn {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 1.5rem;
+  color: #888;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-btn:hover {color: #004aad;}
+
+/* ========= ANIMATIONS ========= */
+@keyframes fadeIn {from {opacity: 0;} to {opacity: 1;}}
+@keyframes slideUp {
+  from {transform: translateY(40px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+/* ========= FOOTER ========= */
+footer {
+  background: #004aad;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Accounting & Inventory Software</h1>
+  <p>Smart. Scalable. Seamless. Simplify your business with automation and real-time analytics.</p>
+  <a href="#modules" class="btn-primary">Explore Modules</a>
+</section>
+
+<!-- MODULES -->
+<section id="modules" class="modules container">
+  <h2>Core Modules</h2>
+  <div class="module-grid">
+    <div class="card">
+      <h3>Accounting</h3>
+      <p>Automate your entire financial workflow with accuracy and compliance.</p>
+      <button onclick="openModal('modal1')">View Details</button>
+    </div>
+    <div class="card">
+      <h3>Inventory</h3>
+      <p>Manage and track your inventory across multiple warehouses in real-time.</p>
+      <button onclick="openModal('modal2')">View Details</button>
+    </div>
+    <div class="card">
+      <h3>Sales & Billing</h3>
+      <p>Generate invoices, track receipts, and boost sales with automation.</p>
+      <button onclick="openModal('modal3')">View Details</button>
+    </div>
+    <div class="card">
+      <h3>Purchase</h3>
+      <p>Optimize procurement and strengthen vendor management.</p>
+      <button onclick="openModal('modal4')">View Details</button>
+    </div>
+    <div class="card">
+      <h3>Reporting</h3>
+      <p>Generate real-time reports and insights across all modules.</p>
+      <button onclick="openModal('modal5')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== POPUP WINDOWS ========= -->
+
+<!-- Accounting Modal -->
+<div id="modal1" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+    <h2>Accounting Module</h2>
+    <ul>
+      <li>Automated journal entries & ledger posting</li>
+      <li>Multi-currency & branch support</li>
+      <li>Tax compliance (GST, VAT, TDS)</li>
+      <li>Bank reconciliation with AI suggestions</li>
+    </ul>
+    <h3>Advanced Features</h3>
+    <ul>
+      <li>Predictive cash flow forecasting</li>
+      <li>AI-based expense categorization</li>
+      <li>Custom dashboards & secure role access</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Inventory Modal -->
+<div id="modal2" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+    <h2>Inventory Management Module</h2>
+    <ul>
+      <li>Real-time stock tracking</li>
+      <li>Barcode & QR code integration</li>
+      <li>Batch & expiry tracking</li>
+      <li>Auto reorder system</li>
+    </ul>
+    <h3>Advanced Features</h3>
+    <ul>
+      <li>AI-powered demand forecasting</li>
+      <li>Multi-location tracking</li>
+      <li>Inventory analytics dashboard</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Sales & Billing Modal -->
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('modal3')">&times;</span>
+    <h2>Sales & Billing Module</h2>
+    <ul>
+      <li>GST-compliant invoicing</li>
+      <li>Customer ledger & credit tracking</li>
+      <li>Automatic due reminders</li>
+    </ul>
+    <h3>Advanced Features</h3>
+    <ul>
+      <li>e-Invoicing & e-Way Bill</li>
+      <li>Custom templates & payment integration</li>
+      <li>Sales performance analytics</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Purchase Modal -->
+<div id="modal4" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('modal4')">&times;</span>
+    <h2>Purchase & Supplier Management</h2>
+    <ul>
+      <li>Purchase orders & vendor bills</li>
+      <li>Supplier performance tracking</li>
+      <li>Auto stock updates</li>
+    </ul>
+    <h3>Advanced Features</h3>
+    <ul>
+      <li>AI purchase suggestions</li>
+      <li>Multi-vendor comparison</li>
+      <li>Workflow approvals</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Reporting Modal -->
+<div id="modal5" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('modal5')">&times;</span>
+    <h2>Reporting & Analytics Module</h2>
+    <ul>
+      <li>Custom report builder</li>
+      <li>Financial, sales & inventory reports</li>
+      <li>Export to Excel, PDF or Email</li>
+    </ul>
+    <h3>Advanced Features</h3>
+    <ul>
+      <li>AI-driven insights & anomaly detection</li>
+      <li>Interactive dashboards</li>
+      <li>Scheduled report automation</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Accounting & Inventory Software. All Rights Reserved.
+</footer>
+
+<!-- ========= JS FOR POPUPS ========= -->
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = "flex";
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+window.onclick = function(event) {
+  const modals = document.querySelectorAll(".modal");
+  modals.forEach(m => {
+    if (event.target === m) m.style.display = "none";
+  });
+}
+</script>
+</body>
+</html>

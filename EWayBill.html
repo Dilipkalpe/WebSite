@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Way Bill Generation | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+.module-card h3 { color: #004aad; margin-bottom: 10px; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #004aad; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1601584115197-04b19ec1a946?auto=format&fit=crop&w=1600&q=80">
+  <h1>E-Way Bill Generation</h1>
+  <p>Automated E-Way Bill generation integrated with your billing and logistics workflow — ensuring GST compliance and reducing manual errors.</p>
+  <a href="#modules" class="btn">Explore Features</a>
+</section>
+<section id="modules" class="container">
+  <h2>E-Way Bill Features</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>Auto Generation</h3><p>Generate E-Way Bills directly from invoices.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>GST Compliance</h3><p>Stay compliant with latest GST regulations.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>Transport Integration</h3><p>Link transporter details and vehicle info.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>Bulk Processing</h3><p>Generate multiple E-Way Bills in one batch.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>Error Validation</h3><p>Pre-submission checks to avoid rejections.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>Audit Trail</h3><p>Complete history of all generated bills.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Auto Generation</h3><ul><li>One-click E-Way Bill from sales invoice</li><li>Auto-fill from customer and item master</li><li>Distance and value validation</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>GST Compliance</h3><ul><li>Updated as per GST portal rules</li><li>HSN/SAC code validation</li><li>Part-B and transporter updates</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Transport Integration</h3><ul><li>Transporter master management</li><li>Vehicle number tracking</li><li>LR number linking</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>Bulk Processing</h3><ul><li>Batch E-Way Bill generation</li><li>Excel import support</li><li>Status tracking per bill</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Error Validation</h3><ul><li>Pre-flight validation before submission</li><li>Clear error messages</li><li>Retry and correction workflow</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Audit Trail</h3><ul><li>Full generation history</li><li>Cancel and extend logs</li><li>Export for compliance</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

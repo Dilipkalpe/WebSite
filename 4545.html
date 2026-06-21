@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All Stock Chart Boxes</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #eef1f5;
+        }
+        .chart-card {
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-4">
+    <h2 class="text-center mb-4">All Stock Market Charts</h2>
+
+    <div class="row g-4">
+        <!-- Line Chart -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h5 class="text-center">Line Chart</h5>
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h5 class="text-center">Bar Chart</h5>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Area Chart -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h5 class="text-center">Area Chart</h5>
+                <canvas id="areaChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Mixed Chart -->
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h5 class="text-center">Mixed Chart</h5>
+                <canvas id="mixedChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Generate stock-like data
+function generateStockData() {
+    const labels = [];
+    const values = [];
+    let price = 100;
+    for (let i = 0; i < 40; i++) {
+        labels.push("Day " + (i + 1));
+        price += (Math.random() - 0.5) * 2;
+        values.push(price.toFixed(2));
+    }
+    return { labels, values };
+}
+
+const data = generateStockData();
+
+// Line Chart
+new Chart(document.getElementById("lineChart"), {
+    type: "line",
+    data: {
+        labels: data.labels,
+        datasets: [{
+            label: "Price",
+            data: data.values,
+            borderWidth: 2,
+            borderColor: "#0d6efd",
+            tension: 0.3
+        }]
+    }
+});
+
+// Bar Chart
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels: data.labels,
+        datasets: [{
+            label: "Price",
+            data: data.values,
+            borderColor: "#198754",
+            backgroundColor: "rgba(25,135,84,0.4)",
+            borderWidth: 1
+        }]
+    }
+});
+
+// Area Chart (line with fill)
+new Chart(document.getElementById("areaChart"), {
+    type: "line",
+    data: {
+        labels: data.labels,
+        datasets: [{
+            label: "Price",
+            data: data.values,
+            fill: true,
+            borderColor: "#dc3545",
+            backgroundColor: "rgba(220,53,69,0.3)",
+            tension: 0.3
+        }]
+    }
+});
+
+// Mixed Chart (Line + Bar)
+new Chart(document.getElementById("mixedChart"), {
+    type: "bar",
+    data: {
+        labels: data.labels,
+        datasets: [
+            {
+                type: "bar",
+                label: "Volume",
+                data: data.values.map(v => (v * 5).toFixed(0)),
+                backgroundColor: "rgba(13,110,253,0.4)"
+            },
+            {
+                type: "line",
+                label: "Price",
+                data: data.values,
+                borderColor: "#0d6efd",
+                borderWidth: 2,
+                tension: 0.3
+            }
+        ]
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Software Solutions</title>
+<style>
+/* ===== BASIC STYLES ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f4f7f9;
+  color: #333;
+  line-height: 1.6;
+}
+h1,h2,h3 { color: #0066cc; margin:0;}
+p { color: #555; }
+.container { width: 90%; max-width: 1200px; margin:auto; }
+
+/* ===== HERO SECTION ===== */
+.hero {
+  
+  color: #fff;
+  text-align:center;
+  padding:100px 20px;
+}
+.hero h1 { font-size:2.8rem; animation:fadeInDown 1s ease;}
+.hero p { max-width:700px; margin:20px auto; font-size:1.1rem; animation:fadeIn 2s ease;}
+.btn {
+  display:inline-block; background:#fff; color:#0066cc; padding:10px 25px; border-radius:25px; text-decoration:none; font-weight:600; transition:.3s;
+}
+.btn:hover { background:#00cfff; color:#fff; }
+
+/* ===== MODULES SECTION ===== */
+section { padding:60px 0; }
+h2 { text-align:center; margin-bottom:30px; }
+.module-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.module-card {
+  background:#fff; width:300px; padding:25px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.08); text-align:center; transition:.3s;
+}
+.module-card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.12);}
+.module-card h3 { margin-bottom:10px; }
+.module-card p { font-size:.95rem; color:#555;}
+.module-card button {
+  background:#0066cc; color:#fff; border:none; padding:10px 25px; border-radius:25px; font-size:.9rem; margin-top:15px; cursor:pointer; transition:.3s;
+}
+.module-card button:hover { background:#00cfff; }
+
+/* ===== POPUP MODALS ===== */
+.modal {
+  display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto;
+  background: rgba(0,0,0,0.6); animation:fadeIn 0.5s ease;
+}
+.modal-content {
+  background:#fff; margin:8% auto; padding:30px; border-radius:10px; width:80%; max-width:600px; position:relative; animation:slideUp 0.6s ease;
+}
+.close { position:absolute; top:10px; right:15px; color:#0066cc; font-size:28px; font-weight:bold; cursor:pointer;}
+.close:hover { color:#00cfff;}
+.modal-content h3 { margin-top:0;}
+.modal-content ul { margin-left:20px; list-style:disc; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;}}
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-30px);} to {opacity:1; transform:translateY(0);}}
+@keyframes slideUp { from {transform:translateY(40px); opacity:0;} to {transform:translateY(0); opacity:1;}}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){.module-card{width:90%;}.hero h1{font-size:2rem;}}
+.back-btn {
+  position: fixed; top: 20px; left: 20px; background: #0066cc; color: #fff;
+  border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer;
+  font-size: 0.9rem; z-index: 9999; transition: 0.3s;
+}
+.back-btn:hover { background: #00cfff; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" data-bg="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80">
+  <h1>Day Book Software</h1>
+  <p>Record, track, and manage all daily financial transactions automatically — reducing errors and simplifying your bookkeeping workflows.</p>
+  <a href="#daybook" class="btn">Explore Modules</a>
+</section>
+
+<!-- ===== ERP SECTION ===== -->
+<section id="erp" class="container">
+  <h2>ERP Software</h2>
+  <p style="text-align:center; max-width:700px; margin:auto; margin-bottom:40px;">
+    Enterprise Resource Planning software brings all parts of your business together. Finance, inventory, HR, and sales are seamlessly managed to boost efficiency and reduce errors.
+  </p>
+  <div class="module-grid">
+    <div class="module-card">
+      <h3>ERP Integration</h3>
+      <p>Seamless integration across all departments.</p>
+      <button onclick="openModal('erpModal')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- ERP Modal -->
+<div id="erpModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('erpModal')">&times;</span>
+    <h3>ERP Features</h3>
+    <ul>
+      <li>Finance & Accounting management</li>
+      <li>Inventory & Supply Chain tracking</li>
+      <li>HR & Payroll integration</li>
+      <li>Sales & Customer management</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== POS SECTION ===== -->
+<section id="pos" class="container">
+  <h2>POS Software</h2>
+  <p style="text-align:center; max-width:700px; margin:auto; margin-bottom:40px;">
+    Point of Sale software simplifies transactions, manages inventory, and provides insights into customer behavior to fuel business growth.
+  </p>
+  <div class="module-grid">
+    <div class="module-card">
+      <h3>Sales Management</h3>
+      <p>Streamline sales, track inventory, and enhance customer experience.</p>
+      <button onclick="openModal('posModal')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- POS Modal -->
+<div id="posModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('posModal')">&times;</span>
+    <h3>POS Features</h3>
+    <ul>
+      <li>Quick billing and invoicing</li>
+      <li>Inventory updates in real-time</li>
+      <li>Customer behavior analytics</li>
+      <li>Sales performance reports</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== CUSTOMIZED SOFTWARE SECTION ===== -->
+<section id="custom" class="container">
+  <h2>Customized Software</h2>
+  <p style="text-align:center; max-width:700px; margin:auto; margin-bottom:40px;">
+    Tailored solutions to automate processes, boost productivity, and simplify workflows.
+  </p>
+  <div class="module-grid">
+    <div class="module-card">
+      <h3>Process Automation</h3>
+      <p>Automate repetitive tasks and improve efficiency.</p>
+      <button onclick="openModal('customModal')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- Customized Software Modal -->
+<div id="customModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('customModal')">&times;</span>
+    <h3>Customized Software Features</h3>
+    <ul>
+      <li>Workflow automation</li>
+      <li>Custom dashboards & reporting</li>
+      <li>Data management & analytics</li>
+      <li>HR, finance, and inventory modules</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== DAY BOOK SECTION ===== -->
+<section id="daybook" class="container">
+  <h2>Day Book Software</h2>
+  <p style="text-align:center; max-width:700px; margin:auto; margin-bottom:40px;">
+    Day Book software records, tracks, and manages all daily transactions automatically, reducing errors and simplifying workflows.
+  </p>
+  <div class="module-grid">
+    <div class="module-card">
+      <h3>Automated Transaction Recording</h3>
+      <p>Log sales, purchases, receipts, and payments automatically.</p>
+      <button onclick="openModal('transactionModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Categorized Entries</h3>
+      <p>Organize transactions by type, client, or project.</p>
+      <button onclick="openModal('categorizedModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Summaries & Reports</h3>
+      <p>Generate daily, weekly, and monthly summaries.</p>
+      <button onclick="openModal('summaryModal')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- Day Book Modals -->
+<div id="transactionModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('transactionModal')">&times;</span>
+    <h3>Automated Transaction Recording</h3>
+    <ul>
+      <li>Log sales, purchases, receipts, and payments automatically</li>
+      <li>Reduces manual entry errors</li>
+      <li>Saves time on bookkeeping</li>
+    </ul>
+  </div>
+</div>
+
+<div id="categorizedModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('categorizedModal')">&times;</span>
+    <h3>Categorized Entries</h3>
+    <ul>
+      <li>Organize transactions by type, client, or project</li>
+      <li>Easy tracking and reporting</li>
+      <li>Quick search and filtering</li>
+    </ul>
+  </div>
+</div>
+
+<div id="summaryModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('summaryModal')">&times;</span>
+    <h3>Summaries & Reports</h3>
+    <ul>
+      <li>Generate daily, weekly, and monthly summaries</li>
+      <li>Visual charts and graphs</li>
+      <li>Export reports in PDF or Excel</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== JS FOR MODALS ===== -->
+<script>
+function openModal(id){ document.getElementById(id).style.display="block";}
+function closeModal(id){ document.getElementById(id).style.display="none";}
+window.onclick = function(event){
+  document.querySelectorAll('.modal').forEach(modal=>{
+    if(event.target==modal) modal.style.display="none";
+  });
+}
+</script>
+
+<script src="product-hero.js"></script>
+</body>
+</html>

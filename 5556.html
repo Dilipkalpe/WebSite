@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pallet Transfer System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------- GLOBAL ---------- */
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f9;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* ---------- NAV ---------- */
+nav {
+    background: #34495e;
+    display: flex;
+}
+
+nav button {
+    flex: 1;
+    padding: 14px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button.active {
+    background: #1abc9c;
+}
+
+/* ---------- PAGE ---------- */
+.page {
+    display: none;
+    padding: 25px;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ---------- CARDS ---------- */
+.card {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+/* ---------- FORM ---------- */
+.row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.field {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+input:disabled {
+    background: #eee;
+}
+
+/* ---------- BUTTONS ---------- */
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn.primary { background: #27ae60; color: #fff; }
+.btn.secondary { background: #f1c40f; }
+.btn.danger { background: #e74c3c; color: #fff; }
+
+/* ---------- QUICK ACTIONS ---------- */
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+}
+
+.quick {
+    background: #ecf0f1;
+    padding: 18px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.quick:hover {
+    background: #dfe6e9;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+th {
+    background: #ecf0f1;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .actions {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Pallet Transfer System</h1>
+    <div>Operator: OP-01 | Station: ST-01</div>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home')">Home</button>
+    <button onclick="showPage('transfer')">Pallet Transfer</button>
+    <button onclick="showPage('history')">Transfer History</button>
+</nav>
+
+<!-- ================= HOME PAGE ================= -->
+<div id="home" class="page active">
+
+    <div class="card">
+        <h2>Quick Transfers</h2>
+
+        <div class="quick-grid">
+            <div class="quick" onclick="quick('Storage','Buffer')">Storage → Buffer</div>
+            <div class="quick" onclick="quick('Buffer','Storage')">Buffer → Storage</div>
+            <div class="quick" onclick="quick('Infeed 01','Buffer')">Infeed 01 → Buffer</div>
+            <div class="quick" onclick="quick('Buffer','Infeed 01')">Buffer → Infeed 01</div>
+            <div class="quick" onclick="quick('Infeed 02','Buffer')">Infeed 02 → Buffer</div>
+            <div class="quick" onclick="quick('Buffer','Infeed 02')">Buffer → Infeed 02</div>
+            <div class="quick" onclick="quick('Storage','Infeed 01')">Storage → Infeed 01</div>
+            <div class="quick" onclick="quick('Storage','Infeed 02')">Storage → Infeed 02</div>
+            <div class="quick" onclick="quick('Infeed 01','Storage')">Infeed 01 → Storage</div>
+            <div class="quick" onclick="quick('Infeed 02','Storage')">Infeed 02 → Storage</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= TRANSFER PAGE ================= -->
+<div id="transfer" class="page">
+
+    <div class="card">
+        <h2>Transfer Details</h2>
+        <div class="row">
+            <div class="field">
+                <label>Source</label>
+                <select id="source">
+                    <option>Storage</option>
+                    <option>Buffer</option>
+                    <option>Infeed 01</option>
+                    <option>Infeed 02</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Destination</label>
+                <select id="destination">
+                    <option>Buffer</option>
+                    <option>Storage</option>
+                    <option>Infeed 01</option>
+                    <option>Infeed 02</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Pallet Information</h2>
+        <div class="row">
+            <div class="field">
+                <label>Pallet ID</label>
+                <input placeholder="Scan Pallet ID">
+            </div>
+            <div class="field">
+                <label>SKU</label>
+                <input disabled>
+            </div>
+            <div class="field">
+                <label>Quantity</label>
+                <input disabled>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Location Details</h2>
+        <div class="row">
+            <div class="field"><label>Aisle</label><input></div>
+            <div class="field"><label>Rack</label><input></div>
+            <div class="field"><label>Level</label><input></div>
+            <div class="field"><label>Position</label><input></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Summary</h2>
+        <p><strong>Status:</strong> Ready for transfer</p>
+    </div>
+
+    <div class="actions">
+        <button class="btn primary">Confirm Transfer</button>
+        <button class="btn secondary">Reset</button>
+        <button class="btn danger">Cancel</button>
+    </div>
+
+</div>
+
+<!-- ================= HISTORY PAGE ================= -->
+<div id="history" class="page">
+
+    <div class="card">
+        <h2>Transfer History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Pallet ID</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2025-01-12</td>
+                    <td>PLT-00123</td>
+                    <td>Storage</td>
+                    <td>Buffer</td>
+                    <td>Completed</td>
+                </tr>
+                <tr>
+                    <td>2025-01-12</td>
+                    <td>PLT-00124</td>
+                    <td>Buffer</td>
+                    <td>Infeed 01</td>
+                    <td>Completed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function quick(src, dest) {
+    showPage('transfer');
+    document.getElementById('source').value = src;
+    document.getElementById('destination').value = dest;
+}
+</script>
+
+</body>
+</html>

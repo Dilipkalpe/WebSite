@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP Software | Enterprise Resource Planning</title>
+<style>
+/* ======== GLOBAL STYLES ======== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f6f9fc;
+  color: #333;
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  color: #004aad;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ======== HERO SECTION ======== */
+.hero {
+  
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+.hero h1 {
+  font-size: 2.8rem;
+  animation: fadeInDown 1s ease;
+}
+.hero p {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 1.1rem;
+  animation: fadeIn 2s ease;
+}
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: #004aad;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #00c6ff;
+  color: #fff;
+}
+#preview { padding: 60px 0 20px; background: #fff; border-bottom: 1px solid #e8eef5; }
+#preview h2 { text-align: center; margin-bottom: 10px; }
+#preview .sub { text-align: center; color: #666; max-width: 640px; margin: 0 auto 36px; font-size: 0.98rem; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.preview-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+.preview-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,74,173,0.12); }
+.preview-card img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+.preview-card figcaption { padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: #004aad; text-align: center; }
+
+/* ======== MODULE SECTION ======== */
+#modules {
+  padding: 60px 0;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.module-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.module-card {
+  background: #fff;
+  width: 300px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.3s;
+}
+.module-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+.module-card h3 {
+  margin-bottom: 10px;
+  color: #004aad;
+}
+.module-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+.module-card button {
+  background: #004aad;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.module-card button:hover {
+  background: #00c6ff;
+}
+
+/* ======== POPUP MODAL ======== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.6);
+  animation: fadeIn 0.5s ease;
+}
+.modal-content {
+  background: #fff;
+  margin: 8% auto;
+  padding: 30px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 600px;
+  position: relative;
+  animation: slideUp 0.6s ease;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #004aad;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover {
+  color: #00c6ff;
+}
+.modal-content h3 {
+  margin-top: 0;
+  color: #004aad;
+}
+.modal-content ul {
+  margin-left: 20px;
+  list-style: disc;
+}
+
+/* ======== ANIMATIONS ======== */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+@keyframes slideUp {
+  from {transform: translateY(40px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+  .module-card {width: 90%;}
+  .hero h1 {font-size: 2rem;}
+}
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #004aad;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  z-index: 9999;
+  transition: 0.3s;
+}
+.back-btn:hover { background: #00c6ff; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" data-bg="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" data-bg-fallback="./images/ERP.jpg">
+  <h1>ERP Software</h1>
+  <p>Enterprise Resource Planning (ERP) software integrates every aspect of your business—finance, inventory, HR, and sales—into a single intelligent system. Gain visibility, reduce errors, and make smarter decisions in real-time.</p>
+  <a href="#modules" class="btn">Explore Modules</a>
+</section>
+<section id="preview" class="container">
+  <h2>Software Preview</h2>
+  <p class="sub">Real ERP Software Software screens — dashboard, Invoice list, and analytics at full size so you can see exactly how it works.</p>
+  <div class="preview-grid">
+    <figure class="preview-card">
+      <img src="./images/ims-dashboard.png" alt="dashboard overview">
+      <figcaption>Dashboard Overview</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/ims-invoices-list.png" alt="Invoice list">
+      <figcaption>Invoice &amp; List</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/ims-payrollreport.png" alt="analytics">
+      <figcaption>Payroll &amp; Reports</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ===== MODULE SECTION ===== -->
+<section id="modules" class="container">
+  <h2>ERP Modules</h2>
+  <div class="module-grid">
+
+    <!-- Module 1 -->
+    <div class="module-card">
+      <h3>Finance & Accounting</h3>
+      <p>Automate financial processes, track transactions, and ensure compliance.</p>
+      <button onclick="openModal('financeModal')">View Details</button>
+    </div>
+
+    <!-- Module 2 -->
+    <div class="module-card">
+      <h3>Inventory Management</h3>
+      <p>Manage real-time stock levels, track movements, and forecast demand.</p>
+      <button onclick="openModal('inventoryModal')">View Details</button>
+    </div>
+
+    <!-- Module 3 -->
+    <div class="module-card">
+      <h3>Human Resource</h3>
+      <p>Centralize employee records, payroll, and performance management.</p>
+      <button onclick="openModal('hrModal')">View Details</button>
+    </div>
+
+    <!-- Module 4 -->
+    <div class="module-card">
+      <h3>Sales & CRM</h3>
+      <p>Enhance customer engagement and optimize your sales pipeline.</p>
+      <button onclick="openModal('salesModal')">View Details</button>
+    </div>
+
+    <!-- Module 5 -->
+    <div class="module-card">
+      <h3>Production</h3>
+      <p>Plan, monitor, and optimize your manufacturing operations efficiently.</p>
+      <button onclick="openModal('productionModal')">View Details</button>
+    </div>
+
+    <!-- Module 6 -->
+    <div class="module-card">
+      <h3>Reporting & Analytics</h3>
+      <p>Turn data into insights with intelligent, customizable reports.</p>
+      <button onclick="openModal('reportingModal')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== POPUP MODALS ===== -->
+
+<!-- Finance Modal -->
+<div id="financeModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('financeModal')">&times;</span>
+    <h3>Finance & Accounting</h3>
+    <ul>
+      <li>General Ledger, Accounts Payable/Receivable</li>
+      <li>Bank Reconciliation and Budget Control</li>
+      <li>Tax Compliance (GST, VAT, TDS)</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-based cash flow forecasting</li>
+      <li>Automated reconciliation</li>
+      <li>Real-time financial dashboards</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Inventory Modal -->
+<div id="inventoryModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('inventoryModal')">&times;</span>
+    <h3>Inventory Management</h3>
+    <ul>
+      <li>Stock tracking and warehouse management</li>
+      <li>Batch, Serial, and Expiry tracking</li>
+      <li>Auto reorder and low-stock alerts</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-driven demand prediction</li>
+      <li>Barcode & QR code integration</li>
+      <li>Smart stock analytics</li>
+    </ul>
+  </div>
+</div>
+
+<!-- HR Modal -->
+<div id="hrModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('hrModal')">&times;</span>
+    <h3>Human Resource Management</h3>
+    <ul>
+      <li>Employee profiles, payroll, and attendance</li>
+      <li>Leave & performance management</li>
+      <li>Recruitment & onboarding tools</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>Employee self-service portal</li>
+      <li>AI-based skill analysis</li>
+      <li>Integrated biometric support</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Sales Modal -->
+<div id="salesModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('salesModal')">&times;</span>
+    <h3>Sales & CRM</h3>
+    <ul>
+      <li>Quotation, order, and billing automation</li>
+      <li>Customer and lead tracking</li>
+      <li>Sales pipeline monitoring</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-based sales forecasting</li>
+      <li>e-Invoice & payment gateway integration</li>
+      <li>Customer engagement insights</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Production Modal -->
+<div id="productionModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('productionModal')">&times;</span>
+    <h3>Production Management</h3>
+    <ul>
+      <li>Bill of Materials (BOM) management</li>
+      <li>Production scheduling and tracking</li>
+      <li>Resource & machine utilization</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>IoT device integration</li>
+      <li>AI-based production optimization</li>
+      <li>Real-time efficiency reports</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Reporting Modal -->
+<div id="reportingModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('reportingModal')">&times;</span>
+    <h3>Reporting & Analytics</h3>
+    <ul>
+      <li>Custom report builder</li>
+      <li>Real-time business dashboards</li>
+      <li>Export to Excel, PDF, or email</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-powered business insights</li>
+      <li>Automated report scheduling</li>
+      <li>Predictive trend analysis</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+/* ===== POPUP CONTROL ===== */
+function openModal(id) {
+  document.getElementById(id).style.display = "block";
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+window.onclick = function(event) {
+  const modals = document.querySelectorAll('.modal');
+  modals.forEach(modal => {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  });
+}
+</script>
+
+<script src="product-hero.js"></script>
+</body>
+</html>

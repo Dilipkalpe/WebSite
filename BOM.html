@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bill Of Material - ERP Style (Corporate Blue)</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#0d6efd;
+      --muted:#6c757d;
+      --card-bg:#ffffff;
+      --page-bg:#f5f7fb;
+    }
+    body{font-family:'Poppins',sans-serif;background:var(--page-bg);}
+    .sidebar{width:260px;background:linear-gradient(180deg,#e9f1ff, #ffffff);min-height:100vh;border-right:1px solid #e6eefc}
+    .sidebar .nav-link{color:#0b2350;font-weight:600}
+    .topbar{height:64px;background:linear-gradient(90deg,#ffffff, #f8fbff);border-bottom:1px solid #eef4ff}
+    .card-compact{padding:16px;border-radius:10px;background:var(--card-bg);box-shadow:0 6px 18px rgba(13,110,253,0.06)}
+    .card-compact h6{font-weight:700;color:var(--primary)}
+    .section-title{font-size:1.05rem;font-weight:700;margin-bottom:10px}
+    .table-sm td,.table-sm th{padding:.35rem .5rem}
+    .btn-primary{background:var(--primary);border:none}
+    .muted{color:var(--muted)}
+    .logo-img{max-width:100%;height:48px;object-fit:contain}
+    .manufacturing-img{max-height:48px;object-fit:contain;border-radius:6px}
+    .form-control[readonly]{background:#f8f9fb}
+    /* responsive adjustments */
+    @media (max-width:991px){.sidebar{position:relative;width:100%;height:auto;border-right:none}.topbar{height:56px}}
+  </style>
+</head>
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <aside class="sidebar p-3">
+      <div class="d-flex align-items-center mb-4">
+        <img src="/mnt/data/33d0d6aa-d9d7-4a25-944d-40ff5281aab3.png" alt="logo" class="logo-img me-2" />
+        <div>
+          <div style="font-weight:700;color:#07307a">MyERP</div>
+          <small class="muted">Manufacturing Suite</small>
+        </div>
+      </div>
+
+      <nav class="nav flex-column">
+        <a class="nav-link mb-2" href="#"><i class="bi bi-house-door"></i> Dashboard</a>
+        <a class="nav-link mb-2" href="#">Sales</a>
+        <a class="nav-link mb-2" href="#">Purchases</a>
+        <a class="nav-link mb-2" href="#">Production</a>
+        <a class="nav-link mb-2" href="#">Inventory</a>
+        <a class="nav-link mb-2" href="#">Accounts</a>
+      </nav>
+
+      <hr />
+      <div>
+        <small class="muted">Quick Actions</small>
+        <div class="d-grid gap-2 mt-2">
+          <button class="btn btn-outline-primary btn-sm">New BOM</button>
+          <button class="btn btn-outline-secondary btn-sm">Import Items</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="flex-grow-1">
+      <!-- Topbar -->
+      <div class="topbar d-flex align-items-center px-4 justify-content-between">
+        <div class="d-flex align-items-center">
+          <h4 class="mb-0 me-3" style="color:#07307a">Bill Of Material</h4>
+          <div class="input-group" style="width:360px">
+            <span class="input-group-text bg-white border-0"><i class="bi bi-search"></i></span>
+            <input class="form-control form-control-sm" placeholder="Search item, code or material" />
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <div class="me-3 text-end">
+            <div style="font-weight:600">Admin User</div>
+            <small class="muted">Factory Manager</small>
+          </div>
+          <div>
+            <img src="/mnt/data/33d0d6aa-d9d7-4a25-944d-40ff5281aab3.png" alt="user" class="manufacturing-img" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Content area -->
+      <div class="container-fluid p-4">
+        <!-- Manufacturing Item Card -->
+        <div class="card-compact mb-4">
+          <div class="row align-items-center g-2">
+            <div class="col-lg-2">
+              <label class="form-label small muted">Manufacturing Item</label>
+              <input id="m_item_code" class="form-control form-control-sm" placeholder="Item Code" />
+            </div>
+            <div class="col-lg-1 d-grid">
+              <label class="form-label small text-white">.</label>
+              <button class="btn btn-outline-secondary btn-sm">Lookup</button>
+            </div>
+            <div class="col-lg-9">
+              <label class="form-label small text-white">.</label>
+              <input id="m_item_name" class="form-control form-control-sm" placeholder="Item Name" readonly />
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards Row -->
+        <div class="row mb-4">
+          <div class="col-md-3 mb-3">
+            <div class="card-compact">
+              <h6>Total Components</h6>
+              <div class="display-6" style="font-weight:700">0</div>
+              <small class="muted">Required + Consumable</small>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="card-compact">
+              <h6>Low Stock</h6>
+              <div class="display-6" style="font-weight:700;color:#dc3545">0</div>
+              <small class="muted">Items below reorder</small>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="card-compact">
+              <h6>Active Orders</h6>
+              <div class="display-6" style="font-weight:700;color:#198754">0</div>
+              <small class="muted">Open production orders</small>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="card-compact">
+              <h6>Last Updated</h6>
+              <div class="display-6" style="font-weight:700">-</div>
+              <small class="muted">Timestamp</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOM Sections: Two-card layout with inline add form and editable table -->
+        <div class="row">
+          <!-- Required Material -->
+          <div class="col-lg-6 mb-4">
+            <div class="card p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Required Material</div>
+                <div><button id="clearRequired" class="btn btn-sm btn-outline-secondary">Clear</button></div>
+              </div>
+
+              <!-- Add form -->
+              <div class="row g-2 align-items-end mb-3">
+                <div class="col-md-3">
+                  <label class="form-label small">Item Code</label>
+                  <input id="req_code" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label small">Item Name</label>
+                  <input id="req_name" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Unit</label>
+                  <input id="req_unit" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-1">
+                  <label class="form-label small">Qty</label>
+                  <input id="req_qty" type="number" class="form-control form-control-sm" min="0" />
+                </div>
+                <div class="col-md-1 d-grid">
+                  <button id="addReq" class="btn btn-primary btn-sm">Add</button>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm" id="req_table">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:48px">#</th>
+                      <th>Item Code</th>
+                      <th>Item Name</th>
+                      <th style="width:90px">Unit</th>
+                      <th style="width:90px">Qty</th>
+                      <th style="width:90px">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Consumable Material -->
+          <div class="col-lg-6 mb-4">
+            <div class="card p-3 shadow-sm">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title">Consumable Material</div>
+                <div><button id="clearCons" class="btn btn-sm btn-outline-secondary">Clear</button></div>
+              </div>
+
+              <!-- Add form -->
+              <div class="row g-2 align-items-end mb-3">
+                <div class="col-md-4">
+                  <label class="form-label small">Material</label>
+                  <input id="cons_name" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Qty</label>
+                  <input id="cons_qty" type="number" class="form-control form-control-sm" min="0" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label small">Rate</label>
+                  <input id="cons_rate" type="number" class="form-control form-control-sm" min="0" step="0.01" />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label small">Amount</label>
+                  <input id="cons_amount" class="form-control form-control-sm" readonly />
+                </div>
+                <div class="col-md-1 d-grid">
+                  <button id="addCons" class="btn btn-primary btn-sm">Add</button>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm" id="cons_table">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width:48px">#</th>
+                      <th>Material</th>
+                      <th style="width:90px">Qty</th>
+                      <th style="width:110px">Rate</th>
+                      <th style="width:120px">Amount</th>
+                      <th style="width:90px">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="4" class="text-end"><strong>Total</strong></td>
+                      <td id="cons_total">0.00</td>
+                      <td></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer save -->
+        <div class="d-flex justify-content-end mt-3">
+          <button id="saveBOM" class="btn btn-success btn-lg px-4">Save BOM</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bootstrap JS + icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+// Dynamic row add function
+let rmIndex = 1;
+const rmTableBody = document.querySelector("table tbody");
+
+function addRequiredMaterialRow(code, name, unit, qty){
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${rmIndex++}</td>
+        <td>${code}</td>
+        <td>${name}</td>
+        <td>${unit}</td>
+        <td>${qty}</td>
+        <td><button class="btn btn-sm btn-danger delete-row">X</button></td>`;
+    rmTableBody.appendChild(row);
+}
+
+// Save popup Add button
+const modalAddBtn = document.querySelector("#addMaterialModal .btn-success");
+modalAddBtn.addEventListener("click", ()=>{
+    const code = document.querySelector("#addMaterialModal input[placeholder='Enter code']").value;
+    const name = document.querySelector("#addMaterialModal input[placeholder='Enter name']").value;
+    const unit = document.querySelector("#addMaterialModal input[placeholder='Unit']").value;
+    const qty = document.querySelector("#addMaterialModal input[placeholder='Qty']").value;
+
+    addRequiredMaterialRow(code,name,unit,qty);
+
+    document.querySelector('#addMaterialModal input[placeholder="Enter code"]').value = '';
+    document.querySelector('#addMaterialModal input[placeholder="Enter name"]').value = '';
+    document.querySelector('#addMaterialModal input[placeholder="Unit"]').value = '';
+    document.querySelector('#addMaterialModal input[placeholder="Qty"]').value = '';
+
+    bootstrap.Modal.getInstance(document.getElementById('addMaterialModal')).hide();
+});
+
+// Delete row event delegation
+rmTableBody.addEventListener("click", (e)=>{
+    if(e.target.classList.contains("delete-row")){
+        e.target.closest("tr").remove();
+    }
+});
+
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+  <script>
+    // Simple client-side logic for add/remove rows + calculations
+    (function(){
+      let reqIndex = 0, consIndex = 0;
+
+      const reqTable = document.querySelector('#req_table tbody');
+      const consTable = document.querySelector('#cons_table tbody');
+      const consTotalEl = document.getElementById('cons_total');
+
+      function addReqRow(code,name,unit,qty){
+        reqIndex++;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${reqIndex}</td>
+          <td>${escapeHtml(code)}</td>
+          <td>${escapeHtml(name)}</td>
+          <td>${escapeHtml(unit)}</td>
+          <td class="text-end">${qty}</td>
+          <td class="text-center"><button class="btn btn-sm btn-danger btn-remove-req">Delete</button></td>
+        `;
+        reqTable.appendChild(tr);
+      }
+
+      function addConsRow(name,qty,rate,amount){
+        consIndex++;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${consIndex}</td>
+          <td>${escapeHtml(name)}</td>
+          <td class="text-end">${qty}</td>
+          <td class="text-end">${parseFloat(rate).toFixed(2)}</td>
+          <td class="text-end">${parseFloat(amount).toFixed(2)}</td>
+          <td class="text-center"><button class="btn btn-sm btn-danger btn-remove-cons">Delete</button></td>
+        `;
+        consTable.appendChild(tr);
+        recalcConsTotal();
+      }
+
+      function recalcConsTotal(){
+        let total = 0;
+        consTable.querySelectorAll('tr').forEach(r=>{
+          const v = parseFloat(r.children[4].textContent||0);
+          total += v;
+        });
+        consTotalEl.textContent = total.toFixed(2);
+      }
+
+      function escapeHtml(s){return s ? String(s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c];}) : ''}
+
+      document.getElementById('addReq').addEventListener('click', ()=>{
+        const code = document.getElementById('req_code').value.trim();
+        const name = document.getElementById('req_name').value.trim();
+        const unit = document.getElementById('req_unit').value.trim();
+        const qty = document.getElementById('req_qty').value || 0;
+        if(!code || !name || !unit || qty<=0){alert('Please enter valid required material');return}
+        addReqRow(code,name,unit,qty);
+        // clear fields
+        document.getElementById('req_code').value='';
+        document.getElementById('req_name').value='';
+        document.getElementById('req_unit').value='';
+        document.getElementById('req_qty').value='';
+      });
+
+      document.getElementById('addCons').addEventListener('click', ()=>{
+        const name = document.getElementById('cons_name').value.trim();
+        const qty = parseFloat(document.getElementById('cons_qty').value||0);
+        const rate = parseFloat(document.getElementById('cons_rate').value||0);
+        if(!name || qty<=0 || rate<0){alert('Please enter valid consumable material');return}
+        const amount = qty * rate;
+        addConsRow(name,qty,rate,amount);
+        // clear inputs
+        document.getElementById('cons_name').value='';
+        document.getElementById('cons_qty').value='';
+        document.getElementById('cons_rate').value='';
+        document.getElementById('cons_amount').value='';
+      });
+
+      // live calc amount
+      document.getElementById('cons_qty').addEventListener('input', ()=>{
+        const qty = parseFloat(document.getElementById('cons_qty').value||0);
+        const rate = parseFloat(document.getElementById('cons_rate').value||0);
+        document.getElementById('cons_amount').value = (qty*rate? (qty*rate).toFixed(2): '');
+      });
+      document.getElementById('cons_rate').addEventListener('input', ()=>{
+        const qty = parseFloat(document.getElementById('cons_qty').value||0);
+        const rate = parseFloat(document.getElementById('cons_rate').value||0);
+        document.getElementById('cons_amount').value = (qty*rate? (qty*rate).toFixed(2): '');
+      });
+
+      // remove handlers (event delegation)
+      document.addEventListener('click', (e)=>{
+        if(e.target.matches('.btn-remove-req')){
+          e.target.closest('tr').remove();
+        }
+        if(e.target.matches('.btn-remove-cons')){
+          e.target.closest('tr').remove();
+          recalcConsTotal();
+        }
+      });
+
+      // clear buttons
+      document.getElementById('clearRequired').addEventListener('click', ()=>{reqTable.innerHTML='';reqIndex=0});
+      document.getElementById('clearCons').addEventListener('click', ()=>{consTable.innerHTML='';consIndex=0;recalcConsTotal()});
+
+      // Save BOM (client-side demo)
+      document.getElementById('saveBOM').addEventListener('click', ()=>{
+        // gather data
+        const mItem = {code:document.getElementById('m_item_code').value, name:document.getElementById('m_item_name').value};
+        const required = Array.from(reqTable.querySelectorAll('tr')).map(r=>({code:r.children[1].textContent,name:r.children[2].textContent,unit:r.children[3].textContent,qty:parseFloat(r.children[4].textContent)}));
+        const consumable = Array.from(consTable.querySelectorAll('tr')).map(r=>({name:r.children[1].textContent,qty:parseFloat(r.children[2].textContent),rate:parseFloat(r.children[3].textContent),amount:parseFloat(r.children[4].textContent)}));
+        const payload = {mItem,required,consumable};
+        console.log('Save payload',payload);
+        alert('BOM data prepared in console. Integrate with backend API to persist.');
+      });
+
+    })();
+  </script>
+<!-- Modal Popup for Add Material -->
+<div class="modal fade" id="addMaterialModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Add Material</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Item Code</label>
+              <input type="text" class="form-control" placeholder="Enter code" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Item Name</label>
+              <input type="text" class="form-control" placeholder="Enter name" />
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">Unit</label>
+              <input type="text" class="form-control" placeholder="Unit" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" class="form-control" placeholder="Qty" />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-success">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// open modal from add button placeholder
+document.querySelectorAll('.btn-primary').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        const modal = new bootstrap.Modal(document.getElementById('addMaterialModal'));
+        modal.show();
+    });
+});
+</script>
+
+</body>
+</html>

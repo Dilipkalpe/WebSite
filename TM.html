@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invoice Modal with Print & PDF</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  
+  <!-- jsPDF & html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <style>
+    .section-header {
+      background-color: #f0e68c;
+      font-weight: bold;
+      padding: 8px;
+      margin-top: 20px;
+    }
+
+    .data-box {
+      background-color: #fff;
+      padding: 15px;
+      border: 1px solid #dee2e6;
+      border-radius: 5px;
+    }
+
+    .logo-header img {
+      max-width: 100px;
+      height: auto;
+    }
+
+    .invoice-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container text-center mt-5">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#invoiceModal">
+      Show Invoice
+    </button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="invoiceModal" tabindex="-1" aria-labelledby="invoiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Invoice Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        
+        <div class="modal-body" id="invoiceContent">
+          <div class="container">
+
+            <!-- Logo and Header -->
+            <div class="row align-items-center mb-4">
+              <div class="col-md-2 text-center logo-header">
+                <img src="https://via.placeholder.com/100x100?text=Logo" alt="Company Logo" class="img-fluid">
+              </div>
+              <div class="col-md-10">
+                <h3 class="mb-0">Brilliant Info Systems Pvt. Ltd.</h3>
+                <p class="mb-0">GST Invoice</p>
+              </div>
+            </div>
+
+            <!-- Bill Details -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="section-header">Bill/Dispatch From Details</div>
+                <div class="data-box">
+                  <p>BRILLIANT INFO SYSTEMS PRIVATE LIMITED<br>
+                    PUNEET YASH ARCADE FLAT NO 6 3<br>
+                    KOTRUD BUS STAND PUNE<br>
+                    PUNE - 411038<br>
+                    MAHARASHTRA</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="section-header">Bill/Ship To Details</div>
+                <div class="data-box">
+                  <p>PENVER PRODUCTS LIMITED<br>
+                    DOOR NO.285<br>
+                    PUNAPARAVARIPALEM ROAD<br>
+                    VODURU - 524410<br>
+                    ANDHRA PRADESH</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item Details -->
+            <div class="section-header">Item Details</div>
+            <div class="data-box">
+              <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Product Name</th>
+                      <th>Product Desc</th>
+                      <th>HSN Code</th>
+                      <th>Qty</th>
+                      <th>Unit</th>
+                      <th>Tax'ble Val.</th>
+                      <th>CGST</th>
+                      <th>SGST</th>
+                      <th>IGST</th>
+                      <th>CESS</th>
+                      <th>CESS Non.Advol</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>CHAINWAY C61</td>
+                      <td>C61</td>
+                      <td>84716050</td>
+                      <td>2</td>
+                      <td>0</td>
+                      <td>90250</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>18</td>
+                      <td>0</td>
+                      <td>0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Total Amt/Tax'ble Amt :</strong> ₹90,250.00</p>
+              <p><strong>CGST Amt :</strong> ₹0 | <strong>SGST Amt :</strong> ₹0 | <strong>IGST Amt :</strong> ₹16,245</p>
+              <p><strong>CESS Amt :</strong> ₹0 | <strong>Other Amt :</strong> ₹0 | <strong>Cess Non-Advol Amt :</strong> ₹0</p>
+              <p><strong>Total Invoice Amt :</strong> ₹106,495</p>
+            </div>
+
+            <!-- Transporter Details -->
+            <div class="section-header">Transporter Details</div>
+            <div class="data-box">
+              <p><strong>Transporter ID :</strong> 24AAUCS6355F1ZY</p>
+              <p><strong>Transporter Name :</strong> SHREE MAHAVIR EXPRESS SERVICES PRIVATE LIMITED</p>
+              <p><strong>Approximate Distance (in KM) :</strong> 1096</p>
+            </div>
+
+            <!-- Part B Details -->
+            <div class="section-header">Part B Details</div>
+            <div class="data-box">
+              <p><strong>Transporter Doc. No. & Date :</strong> 17/04/2025</p>
+              <p><strong>Mode :</strong> Road</p>
+              <p><strong>Vehicle No. :</strong> MH12JS6241</p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-success" onclick="printInvoice()">Print Invoice</button>
+          <button type="button" class="btn btn-danger" onclick="exportPDF()">Export PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Print Function -->
+  <script>
+    function printInvoice() {
+      const invoiceContent = document.getElementById('invoiceContent').innerHTML;
+      const printWindow = window.open('', '', 'width=800,height=700');
+      printWindow.document.write(`
+        <html>
+          <head>
+            <title>Invoice Print</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+            <style>
+              body { padding: 20px; }
+              .section-header {
+                background-color: #f0e68c;
+                font-weight: bold;
+                padding: 8px;
+                margin-top: 20px;
+              }
+              .data-box {
+                background-color: #fff;
+                padding: 15px;
+                border: 1px solid #dee2e6;
+                border-radius: 5px;
+                margin-bottom: 15px;
+              }
+              img { max-width: 100px; }
+            </style>
+          </head>
+          <body onload="window.print(); window.close();">
+            ${invoiceContent}
+          </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+  </script>
+
+  <!-- Export PDF Function -->
+  <script>
+    async function exportPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'pt', 'a4');
+      const invoice = document.getElementById('invoiceContent');
+
+      const canvas = await html2canvas(invoice, { scale: 2 });
+      const imgData = canvas.toDataURL('image/png');
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const imgProps = doc.getImageProperties(imgData);
+      const pdfWidth = pageWidth;
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+      doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      doc.save("invoice.pdf");
+    }
+  </script>
+</body>
+</html>

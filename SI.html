@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Invoice Modal - Modern Footer</title>
+<style>
+body { font-family: Arial, sans-serif; background: #eef2f7; padding: 20px; }
+
+/* MODALS */
+.modal-bg, .product-popup-bg, .customer-popup-bg { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.35); justify-content:center; align-items:center; z-index:10; }
+.modal { background:white; width:950px; height:92vh; border-radius:10px; display:flex; flex-direction:column; overflow:hidden; }
+
+/* HEADER */
+.invoice-header { padding:8px 12px; background:#f7f9fc; border-bottom:1px solid #ddd; font-size:13px; }
+.invoice-header h2 { margin:0; font-size:16px; }
+.header-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:6px; margin-top:4px; }
+.header-grid input { width:100%; padding:5px; border:1px solid #ccc; border-radius:5px; font-size:11px; }
+.top-actions { margin-top:5px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.close-btn { float:right; background:#e74c3c; color:white; padding:3px 10px; border-radius:5px; cursor:pointer; font-size:12px; }
+.btn { padding:5px 10px; border:none; border-radius:5px; cursor:pointer; font-size:12px; }
+.btn-add { background:#3498db; color:white; }
+.btn-del { background:#e74c3c; color:white; }
+.btn-print { background:#2ecc71; color:white; }
+
+/* BODY */
+.content { padding:10px 12px; overflow-y:auto; flex:1 1 auto; min-height:60vh; }
+table { width:100%; border-collapse:collapse; }
+table th, table td { border-bottom:1px solid #ddd; padding:6px; text-align:center; font-size:11px; }
+table th { background:#f1f4f8; }
+table td input { width:60px; padding:3px; font-size:11px; text-align:center; }
+
+/* FOOTER */
+.footer {
+    padding:10px 15px;
+    background:#f1f5f9;
+    border-top:1px solid #ddd;
+    font-family: 'Segoe UI', sans-serif;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.footer-grid { width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+
+/* Footer cards */
+.footer-card {
+    background:white;
+    padding:10px 12px;
+    border-radius:12px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.12);
+    display:flex;
+    flex-direction:column;
+    min-width:120px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.footer-card:hover {
+    transform: translateY(-3px);
+    box-shadow:0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Special footer cards */
+.footer-qty { background:#e3f2fd; color:#1565c0; }
+.footer-payment { background:#fff3e0; color:#e65100; }
+.footer-summary { background:#f3e5f5; color:#6a1b9a; min-width:220px; padding:12px 15px; }
+.footer-summary h4 { font-size:14px; margin-bottom:5px; }
+.footer-summary span { font-weight:600; }
+
+/* PRODUCT POPUP */
+.popup { background:white; width:350px; padding:20px; border-radius:8px; }
+.popup select, .popup input { width:100%; padding:7px; margin-top:8px; }
+
+/* CUSTOMER POPUP */
+.customer-popup-bg .popup { width:400px; }
+.customer-list { max-height:200px; overflow-y:auto; margin-top:10px; border:1px solid #ccc; padding:5px; border-radius:5px; }
+.customer-list div { padding:5px; cursor:pointer; }
+.customer-list div:hover { background:#eee; }
+
+</style>
+</head>
+<body>
+
+<button class="btn btn-add" onclick="openInvoice()">Open Invoice Modal</button>
+
+<!-- MAIN MODAL -->
+<div class="modal-bg" id="invoiceModal">
+    <div class="modal">
+
+        <!-- HEADER -->
+        <div class="invoice-header">
+            <span class="close-btn" onclick="closeInvoice()">Close</span>
+            <h2>SALE INVOICE</h2>
+
+            <div class="header-grid">
+                <input id="invNo" placeholder="Invoice No">
+                <input id="invDate" type="date">
+                <input id="customer" placeholder="Customer Name" onclick="openCustomerPopup()" readonly>
+                <input id="customerMob" placeholder="Mobile No" readonly>
+                <input id="customerAddress" placeholder="Address" readonly>
+                <input id="dueDays" placeholder="Due Days" oninput="calcDueDate()">
+                <input id="dueDate" type="date" readonly>
+            </div>
+
+            <!-- TOP ACTIONS: LEFT & RIGHT -->
+            <div class="top-actions">
+                <!-- LEFT SIDE -->
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <div>
+                        <label for="barcodeInput" style="font-size:12px; color:#333; margin-right:4px;">Scan / Enter Product Code:</label>
+                        <input id="barcodeInput" placeholder="Scan / Type Product Code" 
+                               style="padding:5px; border-radius:5px; border:1px solid #ccc; width:180px;" 
+                               oninput="scanProduct(event)">
+                    </div>
+                    <button class="btn btn-add" onclick="openProductPopup()">+ Add Product</button>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <button class="btn btn-print" onclick="printInvoice()">🖨 Print</button>
+                    <button class="btn btn-add" onclick="saveInvoice()">💾 Save</button>
+                    <button class="btn btn-del" onclick="cancelInvoice()">✖ Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div class="content">
+            <table id="productTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>SGST%</th>
+                        <th>CGST%</th>
+                        <th>IGST%</th>
+                        <th>Discount %</th>
+                        <th>Discount Amt</th>
+                        <th>Total</th>
+                        <th>Act</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-grid">
+
+                <!-- LEFT SIDE: Totals & Payment -->
+                <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:center;">
+                    <div class="footer-card footer-qty">
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <span style="font-size:18px;">📦</span>
+                            <div>
+                                <h4>Total Qty</h4>
+                                <p id="totalQty" style="font-size:16px; font-weight:bold;">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-card footer-payment">
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <span style="font-size:18px;">💰</span>
+                            <div>
+                                <h4>Payment</h4>
+                                <input id="amountPaid" placeholder="Paid Amount" 
+                                       style="padding:5px; font-size:13px; width:100px; border-radius:5px; border:1px solid #ccc;"
+                                       oninput="calcReturnAmt()">
+                                <p style="margin:2px 0;">Return: <strong id="returnAmt">0.00</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: Billing Summary -->
+                <div class="footer-card footer-summary">
+                    <h4>🧾 Billing Summary</h4>
+                    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:3px;">
+                        <span>Subtotal</span> <span id="subTotal">0.00</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:3px;">
+                        <span>Tax</span> <span id="taxTotal">0.00</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:bold; color:#2c3e50;">
+                        <span>Grand Total</span> <span id="grandTotal">0.00</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PRODUCT POPUP -->
+<div class="product-popup-bg" id="productPopup">
+    <div class="popup">
+        <h3>Select Product</h3>
+        <select id="productSelect"></select>
+        <input id="defaultRate" placeholder="Default Rate">
+        <button class="btn btn-add" style="width:100%; margin-top:15px;" onclick="addSelectedProduct()">Add</button>
+        <button class="btn btn-del" style="width:100%; margin-top:5px;" onclick="closeProductPopup()">Cancel</button>
+    </div>
+</div>
+
+<!-- CUSTOMER POPUP -->
+<div class="customer-popup-bg" id="customerPopup">
+    <div class="popup">
+        <h3>Select / Add Customer</h3>
+        <input id="customerSearch" placeholder="Search Customer" oninput="searchCustomer()">
+        <div class="customer-list" id="customerList"></div>
+        <input id="newCustomerName" placeholder="New Customer Name">
+        <input id="newCustomerMob" placeholder="Mobile No">
+        <input id="newCustomerAddress" placeholder="Address">
+        <button class="btn btn-add" style="width:100%; margin-top:10px;" onclick="addNewCustomer()">Add Customer</button>
+        <button class="btn btn-del" style="width:100%; margin-top:5px;" onclick="closeCustomerPopup()">Cancel</button>
+    </div>
+</div>
+
+<script>
+let productsDB = [
+    {code:"P001", name:"Laptop", rate:50000, sgst:9, cgst:9, igst:0},
+    {code:"P002", name:"Mouse", rate:500, sgst:9, cgst:9, igst:0},
+    {code:"P003", name:"Keyboard", rate:1200, sgst:9, cgst:9, igst:0}
+];
+let products = [];
+let customers = [
+    {name:"John Doe", mob:"1234567890", addr:"123 Street"},
+    {name:"Jane Smith", mob:"9876543210", addr:"456 Avenue"}
+];
+
+function openInvoice(){document.getElementById("invoiceModal").style.display="flex";document.getElementById("barcodeInput").focus();}
+function closeInvoice(){document.getElementById("invoiceModal").style.display="none";}
+
+// CANCEL BUTTON: CLEAR ALL WITHOUT CLOSING
+function cancelInvoice() {
+    document.getElementById("invNo").value = "";
+    document.getElementById("invDate").value = "";
+    document.getElementById("customer").value = "";
+    document.getElementById("customerMob").value = "";
+    document.getElementById("customerAddress").value = "";
+    document.getElementById("dueDays").value = "";
+    document.getElementById("dueDate").value = "";
+    products = [];
+    renderProducts();
+    document.getElementById("totalQty").innerText = "0";
+    document.getElementById("amountPaid").value = "";
+    document.getElementById("returnAmt").innerText = "0.00";
+    document.getElementById("subTotal").innerText = "0.00";
+    document.getElementById("taxTotal").innerText = "0.00";
+    document.getElementById("grandTotal").innerText = "0.00";
+    document.getElementById("barcodeInput").value = "";
+}
+
+// PRODUCT POPUP
+function openProductPopup(){
+    const select = document.getElementById("productSelect");
+    select.innerHTML = '<option value="">-- Choose Product --</option>';
+    productsDB.forEach(p=>{
+        const opt = document.createElement("option");
+        opt.value = p.name;
+        opt.text = `${p.name} (${p.code})`;
+        select.add(opt);
+    });
+    document.getElementById("defaultRate").value = "";
+    document.getElementById("productPopup").style.display = "flex";
+}
+function closeProductPopup(){document.getElementById("productPopup").style.display="none";}
+
+function openCustomerPopup(){document.getElementById("customerPopup").style.display="flex";}
+function closeCustomerPopup(){document.getElementById("customerPopup").style.display="none";}
+
+function scanProduct(e){
+    let code = e.target.value.trim();
+    if(!code) return;
+    let prod = productsDB.find(p=>p.code===code);
+    if(!prod){ alert("Product not found!"); e.target.value=""; return; }
+    let existing = products.find(p=>p.code===code);
+    if(existing){ existing.qty+=1; } 
+    else { products.push({code:prod.code,name:prod.name,qty:1,rate:prod.rate,sgst:prod.sgst,cgst:prod.cgst,igst:prod.igst,discountPct:0,discountAmt:0}); }
+    e.target.value="";
+    renderProducts();
+}
+
+function addSelectedProduct(){
+    let sel = document.getElementById("productSelect").value;
+    let rate = parseFloat(document.getElementById("defaultRate").value);
+    if(!sel || isNaN(rate)) return alert("Fill all fields");
+    let prod = productsDB.find(p=>p.name===sel);
+    if(!prod) return alert("Product not found");
+    let existing = products.find(p=>p.code===prod.code);
+    if(existing){ existing.qty+=1; } 
+    else { products.push({code:prod.code,name:prod.name,qty:1,rate:rate,sgst:prod.sgst,cgst:prod.cgst,igst:prod.igst,discountPct:0,discountAmt:0}); }
+    closeProductPopup();
+    renderProducts();
+}
+
+function updateField(i,field,value){ products[i][field]=parseFloat(value)||0; renderProducts(); }
+function deleteProduct(i){ products.splice(i,1); renderProducts(); }
+
+function renderProducts(){
+    const tbody=document.querySelector("#productTable tbody");
+    tbody.innerHTML="";
+    let subtotal=0, taxTotal=0, totalQty=0;
+    products.forEach((p,i)=>{
+        let base=p.qty*p.rate;
+        let tax=base*(p.sgst+p.cgst+p.igst)/100;
+        let discountValue=(p.discountPct>0)?(base*p.discountPct/100):p.discountAmt;
+        let total=base+tax-discountValue;
+        subtotal+=base;
+        taxTotal+=tax;
+        totalQty+=p.qty;
+
+        tbody.innerHTML+=`<tr>
+            <td>${i+1}</td>
+            <td>${p.name}</td>
+            <td><input type="number" value="${p.qty}" oninput="updateField(${i},'qty',this.value)"></td>
+            <td><input type="number" value="${p.rate}" oninput="updateField(${i},'rate',this.value)"></td>
+            <td><input type="number" value="${p.sgst}" oninput="updateField(${i},'sgst',this.value)"></td>
+            <td><input type="number" value="${p.cgst}" oninput="updateField(${i},'cgst',this.value)"></td>
+            <td><input type="number" value="${p.igst}" oninput="updateField(${i},'igst',this.value)"></td>
+            <td><input type="number" value="${p.discountPct}" placeholder="%" oninput="updateField(${i},'discountPct',this.value)"></td>
+            <td><input type="number" value="${p.discountAmt}" placeholder="Amt" oninput="updateField(${i},'discountAmt',this.value)"></td>
+            <td>${total.toFixed(2)}</td>
+            <td><button class="btn btn-del" onclick="deleteProduct(${i})">X</button></td>
+        </tr>`;
+    });
+
+    document.getElementById("subTotal").innerText=subtotal.toFixed(2);
+    document.getElementById("taxTotal").innerText=taxTotal.toFixed(2);
+    document.getElementById("grandTotal").innerText=(subtotal+taxTotal).toFixed(2);
+    document.getElementById("totalQty").innerText=totalQty;
+    calcReturnAmt();
+}
+
+function calcReturnAmt(){
+    let paid=parseFloat(document.getElementById("amountPaid").value)||0;
+    let grand=parseFloat(document.getElementById("grandTotal").innerText)||0;
+    document.getElementById("returnAmt").innerText=(paid-grand).toFixed(2);
+}
+
+function calcDueDate(){
+    let days=parseInt(document.getElementById("dueDays").value);
+    let invDate=document.getElementById("invDate").value;
+    if(!days||!invDate) return;
+    let date=new Date(invDate);
+    date.setDate(date.getDate()+days);
+    document.getElementById("dueDate").value=date.toISOString().slice(0,10);
+}
+
+function printInvoice(){
+    alert("Invoice printed (demo)");
+}
+
+function saveInvoice(){
+    alert("Invoice saved (demo)");
+}
+
+// CUSTOMER FUNCTIONS
+function searchCustomer(){
+    const val=document.getElementById("customerSearch").value.toLowerCase();
+    const list=document.getElementById("customerList");
+    list.innerHTML="";
+    customers.filter(c=>c.name.toLowerCase().includes(val)).forEach(c=>{
+        const div=document.createElement("div");
+        div.innerText=`${c.name} (${c.mob})`;
+        div.onclick=()=>selectCustomer(c);
+        list.appendChild(div);
+    });
+}
+function selectCustomer(c){
+    document.getElementById("customer").value=c.name;
+    document.getElementById("customerMob").value=c.mob;
+    document.getElementById("customerAddress").value=c.addr;
+    closeCustomerPopup();
+}
+function addNewCustomer(){
+    const name=document.getElementById("newCustomerName").value;
+    const mob=document.getElementById("newCustomerMob").value;
+    const addr=document.getElementById("newCustomerAddress").value;
+    if(!name || !mob) return alert("Name and Mobile required");
+    let c={name,mob,addr};
+    customers.push(c);
+    selectCustomer(c);
+}
+
+</script>
+</body>
+</html>

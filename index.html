@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codeestack | Business Software & Integration Solutions</title>
+<meta name="description" content="Codeestack delivers ERP, POS, WMS, accounting, and custom software with factory automation, GST compliance, and industrial integration for growing businesses in India.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #0066ff;
+    --primary-dark: #0050cc;
+    --accent: #00c8ff;
+    --gold: #ffc107;
+    --dark: #0f172a;
+    --text: #334155;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --surface: #ffffff;
+    --bg: #f4f7fc;
+    --bg-alt: #eef3fb;
+    --shadow: 0 4px 20px rgba(0, 80, 200, 0.07);
+    --shadow-lg: 0 16px 48px rgba(0, 80, 200, 0.13);
+    --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --radius-lg: 20px;
+    --max: 1200px;
+    --grad: linear-gradient(135deg, #0066ff 0%, #00c8ff 100%);
+    --grad-nav: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(0,102,255,0.15); color: var(--dark); }
+
+/* ── Navigation ── */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--grad-nav);
+    padding: 0 24px;
+    box-shadow: 0 4px 24px rgba(0,80,200,0.2);
+    transition: padding 0.3s, box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 6px 32px rgba(0,60,160,0.28); }
+.nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    transition: height 0.3s;
+}
+nav.scrolled .nav-inner { height: 64px; }
+nav .logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+nav .logo-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    backdrop-filter: blur(4px);
+}
+nav .logo span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+    color: rgba(255,255,255,0.92);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.25s;
+    position: relative;
+}
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,0.14); }
+.nav-links a.active { color: var(--gold); background: rgba(255,255,255,0.1); }
+.nav-cta {
+    background: #fff !important;
+    color: var(--primary) !important;
+    padding: 10px 22px !important;
+    border-radius: 50px !important;
+    margin-left: 10px;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.18) !important; background: #fff !important; }
+.nav-cta.active { color: var(--primary) !important; background: #fff !important; }
+.nav-toggle { display: none; background: none; border: none; font-size: 1.4rem; color: #fff; cursor: pointer; }
+
+/* ── Hero ── */
+#home { padding: 0; max-width: 100%; }
+.hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1s ease;
+}
+.hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(8,20,50,0.92) 0%, rgba(0,80,200,0.72) 60%, rgba(0,180,220,0.55) 100%);
+}
+.hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,200,255,0.15), transparent);
+    pointer-events: none;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    max-width: 860px;
+    padding: 40px 24px;
+    animation: heroFade 1s ease both;
+}
+@keyframes heroFade {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(8px);
+}
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 22px;
+    letter-spacing: -0.03em;
+}
+.hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #fff 30%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.92;
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+    background: #fff;
+    color: var(--primary);
+    padding: 15px 34px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    font-size: 0.95rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.22); }
+.btn-outline {
+    border: 2px solid rgba(255,255,255,0.55);
+    color: #fff;
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+    backdrop-filter: blur(4px);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.14); border-color: #fff; transform: translateY(-2px); }
+.slider-dots {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 3;
+}
+.slider-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.4); cursor: pointer; transition: 0.3s;
+}
+.slider-dots span.active { background: #fff; width: 28px; border-radius: 5px; }
+
+/* ── Trust Bar ── */
+.trust-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px;
+    margin-top: -1px;
+}
+.trust-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.trust-item {
+    text-align: center;
+    padding: 20px 16px;
+    border-radius: var(--radius);
+    transition: 0.3s;
+    border: 1px solid transparent;
+    opacity: 0;
+    transform: translateY(16px);
+}
+.trust-item.visible { opacity: 1; transform: translateY(0); }
+.trust-item:hover {
+    background: var(--bg);
+    border-color: var(--border);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+.trust-item .trust-icon {
+    width: 52px; height: 52px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, #e8f2ff, #d0e8ff);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+}
+.trust-item .trust-icon i { font-size: 1.35rem; color: var(--primary); }
+.trust-item strong { display: block; font-size: 0.95rem; color: var(--dark); margin-bottom: 4px; }
+.trust-item span { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+/* ── Sections ── */
+section { padding: 88px 24px; max-width: var(--max); margin: 0 auto; }
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 52px; }
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    background: rgba(0,102,255,0.08);
+    padding: 6px 16px;
+    border-radius: 50px;
+}
+.section-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--grad);
+    border-radius: 50%;
+}
+.section-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+    position: relative;
+    display: inline-block;
+}
+.section-header h2::after {
+    content: '';
+    display: block;
+    width: 60px; height: 4px;
+    background: var(--grad);
+    border-radius: 4px;
+    margin: 12px auto 0;
+}
+.section-header p { color: var(--text-light); font-size: 1.05rem; line-height: 1.75; max-width: 560px; margin: 0 auto; }
+#contact .section-header h2 { font-size: clamp(2.2rem, 5vw, 3rem); }
+
+/* ── Cards ── */
+.products-grid, .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+.product-card, .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 26px 26px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    opacity: 0;
+    transform: translateY(28px);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+.product-card::before, .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transition: transform 0.35s;
+    transform-origin: left;
+}
+.product-card:hover::before, .service-card:hover::before { transform: scaleX(1); }
+.product-card.visible:hover, .service-card.visible:hover {
+    border-color: rgba(0,102,255,0.2);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-6px);
+}
+.expertise-item.visible:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: rgba(0,102,255,0.15); }
+.card-icon {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, #e8f2ff 0%, #cce5ff 100%);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; flex-shrink: 0;
+    transition: 0.35s;
+    box-shadow: 0 4px 12px rgba(0,102,255,0.12);
+}
+.product-card:hover .card-icon, .service-card:hover .card-icon {
+    background: var(--grad);
+    transform: scale(1.08) rotate(-3deg);
+    box-shadow: 0 8px 20px rgba(0,102,255,0.25);
+}
+.card-icon i { font-size: 1.45rem; color: var(--primary); transition: 0.35s; }
+.product-card:hover .card-icon i, .service-card:hover .card-icon i { color: #fff; }
+.product-card h3, .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    min-height: 2.8em;
+    display: flex; align-items: center; justify-content: center;
+}
+.product-card p, .service-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+    margin: 0 0 20px;
+}
+.more-btn {
+    margin-top: auto;
+    padding: 10px 26px;
+    background: transparent;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.more-btn::after { content: '\2192'; transition: transform 0.3s; }
+.more-btn:hover { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 20px rgba(0,102,255,0.3); }
+.more-btn:hover::after { transform: translateX(4px); }
+
+/* ── Services alt bg ── */
+#services { background: var(--bg-alt); max-width: 100%; }
+#services .section-header, #services .services-grid { max-width: var(--max); margin-left: auto; margin-right: auto; }
+
+/* ── CTA Band ── */
+.cta-band {
+    background: var(--grad);
+    padding: 72px 24px;
+    text-align: center;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+.cta-band::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.6;
+}
+.cta-band > * { position: relative; z-index: 1; }
+.cta-band h2 { color: #fff; font-family: 'Poppins', sans-serif; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 14px; }
+.cta-band p { color: rgba(255,255,255,0.9); margin-bottom: 32px; font-size: 1.05rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+.cta-band .btn-primary { background: #fff; color: var(--primary); }
+
+/* ── About ── */
+#about { background: var(--surface); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#about > *:not(.section-header) { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.about-intro { text-align: center; color: var(--text); font-size: 1.05rem; line-height: 1.8; max-width: 780px; margin: 0 auto 48px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px; padding: 0 24px; }
+.about-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    transition: 0.3s;
+    box-shadow: var(--shadow-card);
+}
+.about-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(0,102,255,0.15); }
+.about-card h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; }
+.about-card h3 i { margin-right: 8px; }
+.about-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
+.about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 48px; padding: 0 24px; }
+.stat-item {
+    background: var(--grad);
+    color: #fff;
+    padding: 32px 16px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 8px 24px rgba(0,102,255,0.2);
+    opacity: 0;
+    transform: translateY(16px);
+}
+.stat-item.visible { opacity: 1; transform: translateY(0); }
+.stat-item:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 32px rgba(0,102,255,0.3); }
+.stat-item strong { display: block; font-size: 2rem; font-weight: 700; margin-bottom: 6px; }
+.stat-item span { font-size: 0.84rem; opacity: 0.92; }
+.about-expertise { padding: 0 24px; margin-bottom: 48px; }
+.about-expertise h3, .about-why h3 { text-align: center; color: var(--dark); font-size: 1.35rem; margin-bottom: 28px; font-family: 'Poppins', sans-serif; }
+.expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.expertise-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 20px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: var(--shadow-card);
+    opacity: 0;
+    transform: translateY(20px);
+}
+.product-card.visible, .service-card.visible, .expertise-item.visible { opacity: 1; transform: translateY(0); }
+.expertise-item i { font-size: 1.75rem; color: var(--primary); margin-bottom: 12px; }
+.expertise-item h4 { color: var(--dark); font-size: 0.95rem; margin-bottom: 8px; }
+.expertise-item p { color: var(--text-light); font-size: 0.85rem; line-height: 1.55; }
+.about-why { padding: 0 24px 24px; max-width: 800px !important; }
+.why-list { list-style: none; }
+.why-list li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+.why-list li:last-child { border-bottom: none; }
+.why-list i { color: var(--primary); margin-top: 3px; flex-shrink: 0; }
+
+/* Partner & Benefits */
+.partners-wrap {
+    max-width: var(--max);
+    margin: 0 auto 48px;
+    padding: 0 24px;
+}
+.partners-wrap > h3 {
+    text-align: center;
+    color: var(--dark);
+    font-size: 1.35rem;
+    margin-bottom: 24px;
+    font-family: 'Poppins', sans-serif;
+}
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+.partner-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 16px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    color: #fff;
+    transition: 0.35s;
+    box-shadow: 0 12px 40px rgba(15,23,42,0.2);
+}
+.partner-inner:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(15,23,42,0.28); }
+.partner-inner.jiva {
+    background: linear-gradient(135deg, #134e4a 0%, #0d9488 100%);
+}
+.partner-logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+.partner-logo span { color: var(--accent); }
+.partner-inner.jiva .partner-logo span { color: #5eead4; }
+.partner-text { display: flex; flex-direction: column; flex: 1; }
+.partner-text p { color: rgba(255,255,255,0.88); font-size: 0.92rem; line-height: 1.7; margin-bottom: 14px; }
+.partner-highlights { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.partner-highlight { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: rgba(255,255,255,0.9); }
+.partner-highlight i { color: var(--accent); width: 18px; }
+.partner-inner.jiva .partner-highlight i { color: #5eead4; }
+.partner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    background: #fff;
+    color: var(--primary);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: 0.25s;
+    margin-top: auto;
+}
+.partner-inner.jiva .partner-btn { color: #0f766e; }
+.partner-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+/* ── Contact ── */
+#contact {
+    background: var(--bg-alt);
+    max-width: 100%;
+    position: relative;
+}
+#contact::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--grad);
+}
+#contact .section-header, #contact .contact-wrap { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; padding: 0 24px; }
+.contact-info {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+}
+.contact-info h3 { font-size: 1.25rem; color: var(--dark); margin-bottom: 24px; font-family: 'Poppins', sans-serif; }
+.contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+.contact-item:hover { background: var(--bg); }
+.contact-item .ci-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: linear-gradient(135deg, #e8f2ff, #d0e8ff);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+}
+.contact-item .ci-icon i { color: var(--primary); font-size: 1rem; }
+.contact-item a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.contact-item a:hover { color: var(--primary-dark); }
+.contact-item p { color: var(--text); font-size: 0.93rem; margin: 0; line-height: 1.55; }
+.contact-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+.contact-form-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--grad);
+}
+.contact-form-card h3 { font-size: 1.2rem; color: var(--dark); margin-bottom: 28px; font-family: 'Poppins', sans-serif; }
+.input-group { position: relative; margin-bottom: 20px; }
+.input-group input, .input-group textarea {
+    width: 100%; padding: 15px 18px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    font-size: 0.95rem; font-family: inherit; outline: none;
+    background: var(--bg); transition: 0.25s; color: var(--dark);
+}
+.input-group textarea { resize: vertical; min-height: 120px; }
+.input-group label {
+    position: absolute; left: 14px; top: 14px;
+    font-size: 0.9rem; color: var(--text-light);
+    pointer-events: none; transition: 0.2s; background: transparent;
+}
+.input-group input:focus, .input-group textarea:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(29,78,216,0.1); }
+.input-group input:focus + label, .input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label, .input-group textarea:not(:placeholder-shown) + label {
+    top: -9px; left: 10px; font-size: 0.75rem; color: var(--primary);
+    background: var(--surface); padding: 0 6px; font-weight: 500;
+}
+.btn-submit {
+    width: 100%; padding: 16px;
+    background: var(--grad); color: #fff;
+    border: none; border-radius: 50px;
+    font-weight: 600; font-size: 0.97rem;
+    cursor: pointer; transition: 0.3s; font-family: inherit;
+    box-shadow: 0 6px 20px rgba(0,102,255,0.3);
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,102,255,0.4); }
+.social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.social-links a {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #e8f2ff, #d0e8ff);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: 0.3s;
+}
+.social-links a:hover { background: var(--grad); color: #fff; transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,102,255,0.25); }
+
+/* ── Float buttons ── */
+.scroll-top, .float-wa {
+    position: fixed; z-index: 999;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.2rem;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    transition: 0.3s;
+}
+.scroll-top { bottom: 96px; right: 24px; background: var(--grad); color: #fff; border: none; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(12px); }
+.float-wa { bottom: 28px; right: 24px; background: #25d366; color: #fff; }
+.scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.scroll-top:hover, .float-wa:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(0,0,0,0.22); }
+
+/* ── Footer ── */
+footer { background: var(--grad-nav); color: rgba(255,255,255,0.9); padding: 56px 24px 28px; }
+.footer-grid {
+    max-width: var(--max); margin: 0 auto 40px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+.footer-brand-name { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.footer-brand-name span { color: #ffd700; }
+.footer-desc { font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+footer .social-links a { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.2); }
+footer .social-links a:hover { background: #fff; color: #007bff; }
+.footer-col h4 { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+.footer-col a { display: block; color: rgba(255,255,255,0.88); text-decoration: none; font-size: 0.9rem; margin-bottom: 10px; transition: 0.2s; }
+.footer-col a:hover { color: #ffd700; }
+.footer-bottom {
+    max-width: var(--max); margin: 0 auto;
+    padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.25);
+    text-align: center; font-size: 0.85rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+        display: none; flex-direction: column; align-items: stretch;
+        position: absolute; top: 72px; left: 0; right: 0;
+        background: var(--grad-nav);
+        border-bottom: none;
+        padding: 16px 24px 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { margin: 0; }
+    .nav-cta { margin-left: 0 !important; text-align: center; }
+    nav { position: relative; padding: 0; }
+    .nav-inner { padding: 0 20px; }
+    .hero { min-height: 75vh; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .product-card h3 { min-height: auto; }
+    .partners-grid { grid-template-columns: 1fr; }
+    section { padding: 64px 20px; }
+    .scroll-top, .float-wa { right: 16px; }
+    .float-wa { bottom: 20px; }
+    .scroll-top { bottom: 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#home" class="logo"><span class="logo-icon"><i class="fas fa-layer-group"></i></span>Code<span>estack</span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#products" class="nav-link">Products</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#integration" class="nav-link">Integration</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="Career.html" class="nav-link">Careers</a>
+            <a href="#contact" class="nav-link nav-cta">Contact Us</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="home">
+    <div class="hero">
+        <div class="hero-bg banner-slider"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-code"></i> &nbsp;Business Software &amp; Factory Integration</div>
+            <h1><em>Smart Software Solutions</em> for Growing Businesses</h1>
+            <p>ERP, POS, warehouse management, and factory automation — built to streamline operations, ensure GST compliance, and scale with your business.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn-primary">Explore Products</a>
+                <a href="#contact" class="btn-outline">Request a Demo</a>
+            </div>
+        </div>
+        <div class="slider-dots"></div>
+    </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+    <div class="trust-inner">
+        <div class="trust-item"><div class="trust-icon"><i class="fas fa-shield-alt"></i></div><strong>GST Compliant</strong><span>E-Way Bill &amp; tax-ready modules</span></div>
+        <div class="trust-item"><div class="trust-icon"><i class="fas fa-industry"></i></div><strong>Factory Integration</strong><span>PLC, SCADA &amp; IoT connectivity</span></div>
+        <div class="trust-item"><div class="trust-icon"><i class="fas fa-cloud"></i></div><strong>Cloud &amp; On-Premise</strong><span>Flexible deployment options</span></div>
+        <div class="trust-item"><div class="trust-icon"><i class="fas fa-headset"></i></div><strong>Dedicated Support</strong><span>Implementation &amp; ongoing AMC</span></div>
+    </div>
+</div>
+
+<!-- Products -->
+<section id="products">
+    <div class="section-header">
+        <div class="section-label">Our Products</div>
+        <h2>Complete Business Software Suite</h2>
+        <p>Integrated modules designed for retail, manufacturing, warehousing, and corporate operations.</p>
+    </div>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-calculator"></i></div>
+            <h3>Accounting &amp; Inventory</h3>
+            <p>Automate bookkeeping, invoicing, batch tracking, and multi-branch stock management.</p>
+            <button class="more-btn" data-href="Accounting.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+            <h3>ERP Software</h3>
+            <p>Unify finance, inventory, HR, and sales in one platform with real-time insights.</p>
+            <button class="more-btn" data-href="ERP.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-cash-register"></i></div>
+            <h3>POS Software</h3>
+            <p>Fast billing, inventory sync, and sales analytics for retail and hospitality.</p>
+            <button class="more-btn" data-href="POS.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-cogs"></i></div>
+            <h3>Custom Software</h3>
+            <p>Tailored applications built around your unique workflows and business rules.</p>
+            <button class="more-btn" data-href="CustSoft.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-user-check"></i></div>
+            <h3>Visitor Desk</h3>
+            <p>Digital check-in, badge printing, host alerts, and secure visitor logs.</p>
+            <button class="more-btn" data-href="VisitorDesk.html">Learn More</button>
+        </div>
+       
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-industry"></i></div>
+            <h3>Production Management</h3>
+            <p>Work orders, BOM, material issue, and full shop-floor traceability.</p>
+            <button class="more-btn" data-href="Manufacturing.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-warehouse"></i></div>
+            <h3>Stack WMS</h3>
+            <p>Barcode-ready warehouse management with mobile workers and real-time stock control.</p>
+            <button class="more-btn" data-href="StackWMS.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-truck"></i></div>
+            <h3>TMS Pro</h3>
+            <p>Transport management for bookings, LR, fleet, drivers, freight billing, and trip analytics.</p>
+            <button class="more-btn" data-href="TMS.html">Learn More</button>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="section-header">
+        <div class="section-label">Our Services</div>
+        <h2>Development &amp; Integration Services</h2>
+        <p>From web applications to shop-floor automation — we build and connect systems end to end.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+            <h3>Website Development</h3>
+            <p>Responsive, high-performance websites designed for engagement and conversion.</p>
+        </div>
+        <div class="service-card">
+            <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h3>App Development</h3>
+            <p>Cross-platform mobile apps for field teams, warehouses, and front-line staff.</p>
+        </div>
+        <div class="service-card">
+            <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+            <h3>System Integration</h3>
+            <p>Connect ERP, POS, and third-party platforms with seamless data flow.</p>
+        </div>
+        <div class="service-card">
+            <div class="card-icon"><i class="fas fa-industry"></i></div>
+            <h3>Factory Automation</h3>
+            <p>PLC, SCADA, and sensor integration for smarter, safer production lines.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Integration -->
+<section id="integration">
+    <div class="section-header">
+        <div class="section-label">Integration</div>
+        <h2>Industrial &amp; Compliance Integration</h2>
+        <p>Bridge the gap between your business software and shop-floor devices, legacy equipment, and government systems.</p>
+    </div>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-industry"></i></div>
+            <h3>Factory Automation</h3>
+            <p>PLC, robotics, sensors, and SCADA for efficient production control.</p>
+            <button class="more-btn" data-href="FactoryAutomation.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>Communication Protocols</h3>
+            <p>Modbus, MQTT, OPC-UA, S7, and RS-232 device connectivity.</p>
+            <button class="more-btn" data-href="CommunicationProtocols.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-file-invoice"></i></div>
+            <h3>E-Way Bill Generation</h3>
+            <p>Automated GST E-Way Bill creation with validation and audit trail.</p>
+            <button class="more-btn" data-href="EWayBill.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-plug"></i></div>
+            <h3>Port Reading Services</h3>
+            <p>S7 and RS-232 bi-directional data transfer for legacy devices.</p>
+            <button class="more-btn" data-href="PortReading.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-qrcode"></i></div>
+            <h3>Barcode &amp; QR Generation</h3>
+            <p>Automated label generation for inventory and supply chain tracking.</p>
+            <button class="more-btn" data-href="BarcodeQR.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-fingerprint"></i></div>
+            <h3>Identity Authentication</h3>
+            <p>Thumb and iris scanning for access control and attendance.</p>
+            <button class="more-btn" data-href="IdentityAuth.html">Learn More</button>
+        </div>
+        <div class="product-card">
+            <div class="card-icon"><i class="fas fa-tower-broadcast"></i></div>
+            <h3>Data Broadcasting</h3>
+            <p>Offline-to-online sync for uninterrupted business continuity.</p>
+            <button class="more-btn" data-href="DataBroadcasting.html">Learn More</button>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+    <h2>Ready to Transform Your Business?</h2>
+    <p>Get a free consultation and see how Codeestack can streamline your operations.</p>
+    <a href="#contact" class="btn-primary">Get Started Today</a>
+</div>
+
+<!-- About -->
+<section id="about">
+    <div class="section-header">
+        <div class="section-label">About Us</div>
+        <h2>Your Technology Partner</h2>
+        <p>Codeestack, VS Automation, and Jiva Software — together delivering software, ERP, and industrial automation excellence.</p>
+    </div>
+    <p class="about-intro"><strong>Codeestack</strong> specializes in ERP, POS, WMS, accounting, and custom software. We partner with <a href="https://vsautomation.tech/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">VS Automation</a> for factory automation and control panel engineering, and <a href="https://www.jivasoftware.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Jiva Software</a> for trusted ERP &amp; CRM solutions with 25+ years of industry experience across India.</p>
+
+    <div class="partners-wrap">
+        <h3>Our Technology Partners</h3>
+        <div class="partners-grid">
+            <div class="partner-inner">
+                <div class="partner-logo">VS<span>Automation</span></div>
+                <div class="partner-text">
+                    <p>Innovative automation engineering — control panel designing, PLC integration, and digital transformation. 24/7 support empowering industrial operations worldwide.</p>
+                    <div class="partner-highlights">
+                        <div class="partner-highlight"><i class="fas fa-cogs"></i> Automation Services</div>
+                        <div class="partner-highlight"><i class="fas fa-microchip"></i> Control Panel Design</div>
+                        <div class="partner-highlight"><i class="fas fa-digital-tachograph"></i> Digital Transformation</div>
+                    </div>
+                    <a href="https://vsautomation.tech/" class="partner-btn" target="_blank" rel="noopener noreferrer">Visit VS Automation <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+            <div class="partner-inner jiva">
+                <div class="partner-logo">JIVA<span> Software</span></div>
+                <div class="partner-text">
+                    <p>Simple, powerful ERP &amp; CRM software for small and medium businesses across India — billing, accounting, stock management, and customer handling with 25+ years of trust.</p>
+                    <div class="partner-highlights">
+                        <div class="partner-highlight"><i class="fas fa-project-diagram"></i> JIVA ERP</div>
+                        <div class="partner-highlight"><i class="fas fa-star"></i> Jiva Prime</div>
+                        <div class="partner-highlight"><i class="fas fa-users"></i> CRM &amp; Business Solutions</div>
+                    </div>
+                    <a href="https://www.jivasoftware.com/" class="partner-btn" target="_blank" rel="noopener noreferrer">Visit Jiva Software <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="about-grid">
+        <div class="about-card">
+            <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+            <p>Deliver reliable, user-friendly software that eliminates manual processes, reduces errors, and gives businesses the visibility they need to make better decisions.</p>
+        </div>
+        <div class="about-card">
+            <h3><i class="fas fa-eye"></i> Our Vision</h3>
+            <p>Become the most trusted software and integration partner for manufacturing, retail, and logistics companies — known for quality, support, and innovation.</p>
+        </div>
+    </div>
+    <div class="about-stats">
+        <div class="stat-item"><strong>9+</strong><span>Software Products</span></div>
+        <div class="stat-item"><strong>7+</strong><span>Integration Services</span></div>
+        <div class="stat-item"><strong>100%</strong><span>Customizable</span></div>
+        <div class="stat-item"><strong>AMC</strong><span>Support &amp; Updates</span></div>
+    </div>
+    <div class="about-expertise">
+        <h3>What We Do</h3>
+        <div class="expertise-grid">
+            <div class="expertise-item"><i class="fas fa-calculator"></i><h4>Business Software</h4><p>ERP, POS, accounting, inventory, and visitor management.</p></div>
+            <div class="expertise-item"><i class="fas fa-warehouse"></i><h4>Warehouse &amp; Production</h4><p>WMS, manufacturing, BOM, and shop-floor tracking.</p></div>
+            <div class="expertise-item"><i class="fas fa-industry"></i><h4>Factory Automation</h4><p>PLC, SCADA, sensors, and protocol integration.</p></div>
+            <div class="expertise-item"><i class="fas fa-plug"></i><h4>System Integration</h4><p>E-Way Bill, barcodes, biometrics, and data sync.</p></div>
+            <div class="expertise-item"><i class="fas fa-laptop-code"></i><h4>Custom Development</h4><p>Web, mobile apps, dashboards, and REST APIs.</p></div>
+            <div class="expertise-item"><i class="fas fa-network-wired"></i><h4>Device Connectivity</h4><p>Modbus, MQTT, OPC-UA, S7, and RS-232.</p></div>
+        </div>
+    </div>
+    <div class="about-why">
+        <h3>Why Choose Codeestack</h3>
+        <ul class="why-list">
+            <li><i class="fas fa-check-circle"></i><span><strong>End-to-end solutions</strong> — Software, custom development, and hardware integration under one roof.</span></li>
+            <li><i class="fas fa-check-circle"></i><span><strong>Built for your business</strong> — Solutions designed around your processes, not generic templates.</span></li>
+            <li><i class="fas fa-check-circle"></i><span><strong>Scalable architecture</strong> — From single branch to multi-location enterprise operations.</span></li>
+            <li><i class="fas fa-check-circle"></i><span><strong>Industry experience</strong> — Retail, manufacturing, warehousing, and logistics across India.</span></li>
+            <li><i class="fas fa-check-circle"></i><span><strong>GST &amp; compliance ready</strong> — E-Way Bill, e-invoicing, and tax modules built in.</span></li>
+            <li><i class="fas fa-check-circle"></i><span><strong>Dedicated partnership</strong> — From analysis to deployment, training, and ongoing AMC support.</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <div class="section-header">
+        <div class="section-label">Contact</div>
+        <h2>Get In Touch</h2>
+        <p>Have a question or want a demo? We'd love to hear from you.</p>
+    </div>
+    <div class="contact-wrap">
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact-item">
+                <div class="ci-icon"><i class="fas fa-phone"></i></div>
+                <div><a href="tel:+919923262489">+91 99232 62489</a></div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <p><strong style="color:var(--dark);">Branch 1 — Karvar Nagar</strong><br>Flat No. 1, Thorat Colony, Near TJSB Bank, Karvar Nagar</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <p><strong style="color:var(--dark);">Branch 2 — Chhatrapati Sambhaji Nagar</strong><br>Shop No. 1, N4, Near Saraswati Bank, High Court Backside, Chhatrapati Sambhaji Nagar</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+                <div><a href="mailto:info@codeestack.com">info@codeestack.com</a></div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon"><i class="fas fa-globe"></i></div>
+                <div><p>Serving clients across India and internationally</p></div>
+            </div>
+            <div class="contact-item">
+                <div class="ci-icon"><i class="fas fa-clock"></i></div>
+                <div><p>Mon – Sat, 9:00 AM – 6:00 PM IST</p></div>
+            </div>
+            <p style="margin-top:24px; font-weight:600; color:var(--dark); font-size:0.9rem;">Follow Us</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/company/codeestack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://twitter.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/@codeestack" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/919923262489?text=Hello%20Codeestack" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="contact-form-card">
+            <h3>Send an Enquiry</h3>
+            <form id="enquiry-form" action="#" method="POST">
+                <div class="input-group">
+                    <input type="text" name="name" placeholder=" " required>
+                    <label>Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder=" " required>
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" name="subject" placeholder=" " required>
+                    <label>Subject</label>
+                </div>
+                <div class="input-group">
+                    <textarea name="message" rows="5" placeholder=" " required></textarea>
+                    <label>Your Message</label>
+                </div>
+                <button type="submit" class="btn-submit">Send Enquiry <i class="fas fa-paper-plane" style="margin-left:6px;"></i></button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <div class="footer-brand-name">Code<span>estack</span></div>
+            <p class="footer-desc">Business software and integration solutions. Partners: <a href="https://vsautomation.tech/" target="_blank" rel="noopener noreferrer" style="color:#ffd700; text-decoration:none;">VS Automation</a> &amp; <a href="https://www.jivasoftware.com/" target="_blank" rel="noopener noreferrer" style="color:#ffd700; text-decoration:none;">Jiva Software</a> — ERP, POS, WMS, and factory automation built in India, for the world.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/company/codeestack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://twitter.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.youtube.com/@codeestack" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/919923262489?text=Hello%20Codeestack" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Products</h4>
+            <a href="ERP.html">ERP Software</a>
+            <a href="POS.html">POS Software</a>
+            <a href="Accounting.html">Accounting</a>
+            <a href="StackWMS.html">Stack WMS</a>
+            <a href="TMS.html">TMS Pro</a>
+            <a href="Manufacturing.html">Production Mgmt</a>
+        </div>
+        <div class="footer-col">
+            <h4>Partners</h4>
+            <a href="https://vsautomation.tech/" target="_blank" rel="noopener noreferrer">VS Automation</a>
+            <a href="https://www.jivasoftware.com/" target="_blank" rel="noopener noreferrer">Jiva Software</a>
+            <a href="FactoryAutomation.html">Factory Automation</a>
+            <a href="Career.html">Careers</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:info@codeestack.com">info@codeestack.com</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Codeestack. All Rights Reserved.</div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+<a href="https://wa.me/919923262489?text=Hello%20Codeestack" class="float-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+const banners = [
+    'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1600&q=80',
+    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80',
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80'
+];
+const bannerFallbacks = ['./images/b1.jpg', './images/b2.jpg', './images/b3.jpg'];
+const slider = document.querySelector('.banner-slider');
+const dotsContainer = document.querySelector('.slider-dots');
+let currentSlide = 0;
+
+banners.forEach((_, i) => {
+    const dot = document.createElement('span');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+});
+
+function goToSlide(index) {
+    currentSlide = index;
+    const img = new Image();
+    img.onload = () => { slider.style.backgroundImage = `url(${banners[index]})`; };
+    img.onerror = () => { slider.style.backgroundImage = `url(${bannerFallbacks[index]})`; };
+    img.src = banners[index];
+    document.querySelectorAll('.slider-dots span').forEach((d, i) => d.classList.toggle('active', i === index));
+}
+goToSlide(0);
+setInterval(() => goToSlide((currentSlide + 1) % banners.length), 8000);
+
+document.getElementById('navToggle')?.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => document.getElementById('navLinks')?.classList.remove('open'));
+});
+
+document.querySelectorAll('.more-btn').forEach(btn => {
+    btn.addEventListener('click', () => { if (btn.dataset.href) window.location.href = btn.dataset.href; });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.product-card, .service-card, .trust-item, .stat-item, .expertise-item').forEach(el => observer.observe(el));
+
+const nav = document.querySelector('nav');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    scrollTopBtn?.classList.toggle('visible', window.scrollY > 400);
+});
+scrollTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinkItems = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 140;
+    let current = 'home';
+    sections.forEach(sec => {
+        if (pos >= sec.offsetTop) current = sec.id;
+    });
+    navLinkItems.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === `#${current}`);
+    });
+});
+</script>
+</body>
+</html>

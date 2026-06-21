@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP User Registration - Tree Menu</title>
+
+<style>
+body {
+    background: #f1f4f9;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+.erp-container {
+    background: #fff;
+    width: 1000px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e0e0e0;
+}
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: 600;
+}
+.section-title {
+    font-size: 18px;
+    margin: 20px 0 10px;
+    font-weight: bold;
+    color: #333;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.input-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd2dd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.input-group input:focus, .input-group select:focus {
+    border-color: #0078d4;
+    outline: none;
+}
+.tree-menu, .tree-menu ul {
+    list-style: none;
+    padding-left: 20px;
+}
+.tree-menu li {
+    margin: 5px 0;
+}
+.tree-menu label {
+    cursor: pointer;
+}
+.btn {
+    width: 100%;
+    background: #0078d4;
+    color: white;
+    border: none;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.btn:hover {
+    background: #005fa3;
+}
+#msg {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="erp-container">
+<h2>ERP User Registration</h2>
+
+<form id="registrationForm">
+
+    <!-- Personal Information -->
+    <div class="section-title">Personal Information</div>
+    <div class="grid">
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="fullname" required>
+        </div>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="input-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" required>
+        </div>
+    </div>
+
+    <!-- Department & Role -->
+    <div class="section-title">Department & User Role</div>
+    <div class="grid">
+        <div class="input-group">
+            <label>Department</label>
+            <select id="department" required>
+                <option value="">Select</option>
+                <option>HR</option>
+                <option>Sales</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Operations</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>User Role</label>
+            <select id="role" required onchange="autoAssignMenus()">
+                <option value="">Select</option>
+                <option value="Admin">Admin</option>
+                <option value="Manager">Manager</option>
+                <option value="Supervisor">Supervisor</option>
+                <option value="Employee">Employee</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Account Expiry</label>
+            <input type="date" id="expiry" required>
+        </div>
+    </div>
+
+    <!-- Login Credentials -->
+    <div class="section-title">Login Credentials</div>
+    <div class="grid">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="username" required>
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" required>
+        </div>
+    </div>
+
+    <!-- Tree-View Menu Access -->
+    <div class="section-title">Menu Access</div>
+    <ul class="tree-menu">
+        <li>
+            <label><input type="checkbox" class="parent Admin Manager Supervisor Employee"> Dashboard</label>
+            <ul>
+                <li><label><input type="checkbox" class="child Admin Manager Supervisor Employee"> View Stats</label></li>
+                <li><label><input type="checkbox" class="child Admin Manager"> Edit Widgets</label></li>
+            </ul>
+        </li>
+        <li>
+            <label><input type="checkbox" class="parent Admin Manager"> Users</label>
+            <ul>
+                <li><label><input type="checkbox" class="child Admin Manager"> View Users</label></li>
+                <li><label><input type="checkbox" class="child Admin"> Create Users</label></li>
+                <li><label><input type="checkbox" class="child Admin Manager"> Edit Users</label></li>
+                <li><label><input type="checkbox" class="child Admin"> Delete Users</label></li>
+            </ul>
+        </li>
+        <li>
+            <label><input type="checkbox" class="parent Admin Manager Supervisor Employee"> Inventory</label>
+            <ul>
+                <li><label><input type="checkbox" class="child Admin Manager Supervisor Employee"> View Inventory</label></li>
+                <li><label><input type="checkbox" class="child Admin Manager"> Edit Inventory</label></li>
+            </ul>
+        </li>
+        <li>
+            <label><input type="checkbox" class="parent Admin Manager Supervisor"> Reports</label>
+            <ul>
+                <li><label><input type="checkbox" class="child Admin Manager Supervisor"> View Reports</label></li>
+                <li><label><input type="checkbox" class="child Admin Manager"> Edit Reports</label></li>
+            </ul>
+        </li>
+    </ul>
+
+    <button class="btn" type="submit">Register User</button>
+    <p id="msg"></p>
+
+</form>
+</div>
+
+<script>
+// Parent-Child Checkbox Toggle
+document.querySelectorAll('.parent').forEach(parent => {
+    parent.addEventListener('change', () => {
+        const children = parent.closest('li').querySelectorAll('.child');
+        children.forEach(c => c.checked = parent.checked);
+    });
+});
+
+// Auto-assign menus by Role
+function autoAssignMenus() {
+    const role = document.getElementById("role").value;
+
+    document.querySelectorAll(".tree-menu input").forEach(cb => {
+        cb.checked = false;
+        cb.disabled = true;
+    });
+
+    if(!role) return;
+
+    document.querySelectorAll("." + role).forEach(cb => {
+        cb.checked = true;
+        cb.disabled = false;
+    });
+}
+
+// Form Submission & Expiry Validation
+const form = document.getElementById("registrationForm");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const expiry = new Date(document.getElementById("expiry").value);
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    if(expiry < today) {
+        msg.style.color = "red";
+        msg.textContent = "❌ Expiry date cannot be in the past!";
+        return;
+    }
+
+    msg.style.color = "green";
+    msg.textContent = "✅ User Registered Successfully with Menu Permissions!";
+});
+</script>
+
+</body>
+</html>

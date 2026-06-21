@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing & Production Management | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+#preview { padding: 60px 0 20px; background: #fff; border-bottom: 1px solid #e8eef5; }
+#preview h2 { text-align: center; margin-bottom: 10px; }
+#preview .sub { text-align: center; color: #666; max-width: 640px; margin: 0 auto 36px; font-size: 0.98rem; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.preview-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+.preview-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,74,173,0.12); }
+.preview-card img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+.preview-card figcaption { padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: #004aad; text-align: center; }
+
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+.module-card h3 { color: #004aad; margin-bottom: 10px; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #004aad; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80">
+  <h1>Manufacturing & Production Management</h1>
+  <p>Manage your entire production lifecycle — from planning and work orders to material issue, BOM management, and shop-floor traceability.</p>
+  <a href="#modules" class="btn">Explore Modules</a>
+</section>
+<section id="preview" class="container">
+  <h2>Software Preview</h2>
+  <p class="sub">Real Production Software Software screens — dashboard, BOM list, and analytics at full size so you can see exactly how it works.</p>
+  <div class="preview-grid">
+    <figure class="preview-card">
+      <img src="./images/ims-dashboard.png" alt="dashboard overview">
+      <figcaption>Dashboard Overview</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/ims-prdorder.png" alt="Invoice list">
+      <figcaption>Producation &amp; List</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/imsweb-reorderlevel.png" alt="analytics">
+      <figcaption>Low stock &amp; Reports</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="modules" class="container">
+  <h2>Production Modules</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>Production Planning</h3><p>Plan schedules based on demand and capacity.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>Work Orders</h3><p>Create, assign, and track work orders on the shop floor.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>BOM Management</h3><p>Multi-level bill of materials with version control.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>Material Issue</h3><p>Issue raw materials to production with full traceability.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>Shop Floor Tracking</h3><p>Real-time monitoring of production progress and routes.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>Production Costing</h3><p>Track costs per batch, order, and finished goods.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Production Planning</h3><ul><li>Demand-based scheduling</li><li>Capacity planning</li><li>MRP integration</li><li>Production calendar view</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>Work Orders</h3><ul><li>Work order creation and assignment</li><li>Stage-wise progress tracking</li><li>Operator and machine allocation</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>BOM Management</h3><ul><li>Multi-level BOM structures</li><li>Version and revision control</li><li>Substitute material support</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>Material Issue</h3><ul><li>Auto material requisition from BOM</li><li>Batch-wise material tracking</li><li>Return and scrap recording</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Shop Floor Tracking</h3><ul><li>Route master and operation tracking</li><li>WIP monitoring</li><li>Quality checkpoints</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Production Costing</h3><ul><li>Standard vs actual cost analysis</li><li>Labor and overhead allocation</li><li>Per-unit cost reports</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

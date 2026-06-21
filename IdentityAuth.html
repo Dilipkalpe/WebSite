@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identity Authentication | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+.module-card h3 { color: #004aad; margin-bottom: 10px; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #004aad; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80">
+  <h1>Identity Authentication Platform</h1>
+  <p>Secure thumb and iris scanning solutions for authentication, access control, attendance, and identity verification workflows.</p>
+  <a href="#modules" class="btn">Explore Solutions</a>
+</section>
+<section id="modules" class="container">
+  <h2>Authentication Features</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>Thumb Scanning</h3><p>Fingerprint-based identity verification.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>Iris Recognition</h3><p>High-accuracy iris pattern matching.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>Access Control</h3><p>Door and gate access management.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>Attendance Integration</h3><p>Biometric attendance with HR systems.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>Secure Verification</h3><p>Multi-factor authentication support.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>Audit Logs</h3><p>Complete authentication event history.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Thumb Scanning</h3><ul><li>1:N and 1:1 fingerprint matching</li><li>Multiple device vendor support</li><li>Template encryption and storage</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>Iris Recognition</h3><ul><li>Contactless iris capture</li><li>High accuracy in varied lighting</li><li>Anti-spoofing measures</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Access Control</h3><ul><li>Zone-based access permissions</li><li>Time-based access rules</li><li>Integration with door controllers</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>Attendance Integration</h3><ul><li>Shift-wise attendance marking</li><li>Late and overtime calculation</li><li>HR and payroll system sync</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Secure Verification</h3><ul><li>Combined biometric + PIN</li><li>Encrypted data transmission</li><li>GDPR-compliant data handling</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Audit Logs</h3><ul><li>Timestamped authentication events</li><li>Failed attempt alerts</li><li>Exportable compliance reports</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS Software | Smart Point of Sale System</title>
+<style>
+/* ====== BASIC STYLES ====== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f6f9fc;
+  color: #333;
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  color: #004aad;
+}
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ====== HERO SECTION ====== */
+.hero {
+  
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+}
+.hero h1 {
+  font-size: 2.8rem;
+  animation: fadeInDown 1s ease;
+}
+.hero p {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 1.1rem;
+  animation: fadeIn 2s ease;
+}
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: #004aad;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #00c6ff;
+  color: #fff;
+}
+#preview { padding: 60px 0 20px; background: #fff; border-bottom: 1px solid #e8eef5; }
+#preview h2 { text-align: center; margin-bottom: 10px; }
+#preview .sub { text-align: center; color: #666; max-width: 640px; margin: 0 auto 36px; font-size: 0.98rem; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.preview-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+.preview-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,74,173,0.12); }
+.preview-card img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+.preview-card figcaption { padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: #004aad; text-align: center; }
+
+/* ====== MODULES SECTION ====== */
+#modules {
+  padding: 60px 0;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.module-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.module-card {
+  background: #fff;
+  width: 300px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.3s;
+}
+.module-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+.module-card h3 {
+  margin-bottom: 10px;
+  color: #004aad;
+}
+.module-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+.module-card button {
+  background: #004aad;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.module-card button:hover {
+  background: #00c6ff;
+}
+
+/* ====== POPUP MODALS ====== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.6);
+  animation: fadeIn 0.5s ease;
+}
+.modal-content {
+  background: #fff;
+  margin: 8% auto;
+  padding: 30px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 600px;
+  position: relative;
+  animation: slideUp 0.6s ease;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #004aad;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover {
+  color: #00c6ff;
+}
+.modal-content h3 {
+  margin-top: 0;
+  color: #004aad;
+}
+.modal-content ul {
+  margin-left: 20px;
+  list-style: disc;
+}
+
+/* ====== ANIMATIONS ====== */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+@keyframes slideUp {
+  from {transform: translateY(40px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .module-card {width: 90%;}
+  .hero h1 {font-size: 2rem;}
+}
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  z-index: 9999;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: #00cfff;
+}
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+
+<!-- ===== HERO SECTION ===== -->
+ <button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80">
+  <h1>POS Software</h1>
+  <p>A powerful Point of Sale (POS) system is the backbone of today’s successful businesses. 
+  It not only simplifies transactions and manages inventory but also provides valuable insights into customer behavior and sales performance. 
+  With the right POS solution, you can streamline daily operations, enhance customer satisfaction, and make data-driven decisions that fuel growth.</p>
+  <a href="#modules" class="btn">Explore Modules</a>
+</section>
+<section id="preview" class="container">
+  <h2>Software Preview</h2>
+  <p class="sub">Real POS Software Software screens — dashboard, Purchase list, and analytics at full size so you can see exactly how it works.</p>
+  <div class="preview-grid">
+    <figure class="preview-card">
+      <img src="./images/imsweb-dashboard.png" alt="dashboard overview">
+      <figcaption>Dashboard Overview</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/imsweb-PI.png" alt="Invoice list">
+      <figcaption>Purchase &amp; List</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/imsweb-reorderlevel.png" alt="analytics">
+      <figcaption>Low stock &amp; Reports</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ===== MODULES SECTION ===== -->
+<section id="modules" class="container">
+  <h2>POS Modules</h2>
+  <div class="module-grid">
+
+    <div class="module-card">
+      <h3>Billing & Checkout</h3>
+      <p>Fast and accurate billing with barcode scanning and receipt printing.</p>
+      <button onclick="openModal('billingModal')">View Details</button>
+    </div>
+
+    <div class="module-card">
+      <h3>Inventory Management</h3>
+      <p>Monitor real-time stock, product variants, and supplier records.</p>
+      <button onclick="openModal('inventoryModal')">View Details</button>
+    </div>
+
+    <div class="module-card">
+      <h3>Customer Management (CRM)</h3>
+      <p>Build stronger relationships through personalized customer data insights.</p>
+      <button onclick="openModal('crmModal')">View Details</button>
+    </div>
+
+    <div class="module-card">
+      <h3>Reports & Analytics</h3>
+      <p>Track sales, profits, and trends with intelligent reporting dashboards.</p>
+      <button onclick="openModal('reportsModal')">View Details</button>
+    </div>
+
+    <div class="module-card">
+      <h3>Payments & Integrations</h3>
+      <p>Support for all payment modes and integration with external systems.</p>
+      <button onclick="openModal('paymentModal')">View Details</button>
+    </div>
+
+    <div class="module-card">
+      <h3>Staff & Security</h3>
+      <p>Manage users, roles, and secure access to your POS system.</p>
+      <button onclick="openModal('staffModal')">View Details</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== POPUPS ===== -->
+
+<!-- Billing Modal -->
+<div id="billingModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('billingModal')">&times;</span>
+    <h3>Billing & Checkout</h3>
+    <ul>
+      <li>Barcode scanning and quick product lookup</li>
+      <li>Discounts, promotions, and loyalty point application</li>
+      <li>Receipt printing and digital invoicing</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>Touch-screen optimized interface</li>
+      <li>Offline billing support</li>
+      <li>Multi-counter synchronization in real-time</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Inventory Modal -->
+<div id="inventoryModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('inventoryModal')">&times;</span>
+    <h3>Inventory Management</h3>
+    <ul>
+      <li>Stock tracking by SKU, batch, and expiry</li>
+      <li>Supplier management and purchase order generation</li>
+      <li>Low-stock and expiry alerts</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-based demand forecasting</li>
+      <li>Multi-branch warehouse management</li>
+      <li>Smart reorder automation</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CRM Modal -->
+<div id="crmModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('crmModal')">&times;</span>
+    <h3>Customer Management (CRM)</h3>
+    <ul>
+      <li>Customer profile & purchase history tracking</li>
+      <li>Loyalty programs & reward points</li>
+      <li>SMS/email campaigns</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-driven customer segmentation</li>
+      <li>Personalized offer recommendations</li>
+      <li>Feedback tracking and satisfaction reports</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Reports Modal -->
+<div id="reportsModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('reportsModal')">&times;</span>
+    <h3>Reports & Analytics</h3>
+    <ul>
+      <li>Daily, weekly, and monthly sales reports</li>
+      <li>Profit and loss analysis</li>
+      <li>Staff performance and shift summaries</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>AI-driven business insights</li>
+      <li>Custom report builder with export options</li>
+      <li>Real-time performance dashboards</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+    <h3>Payments & Integrations</h3>
+    <ul>
+      <li>Accept card, UPI, and wallet payments</li>
+      <li>Integrated payment gateway support</li>
+      <li>Multi-currency and split payments</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>Seamless accounting software integration</li>
+      <li>API connectivity with ERP/CRM</li>
+      <li>Secure encrypted payment processing</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Staff Modal -->
+<div id="staffModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('staffModal')">&times;</span>
+    <h3>Staff & Security</h3>
+    <ul>
+      <li>User role management and access control</li>
+      <li>Shift scheduling and time tracking</li>
+      <li>Activity logs and audit trails</li>
+    </ul>
+    <h4>Advanced Features:</h4>
+    <ul>
+      <li>Biometric/Pin-based login</li>
+      <li>Role-based POS screen customization</li>
+      <li>Automated attendance reports</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== JS FOR POPUPS ===== -->
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = "block";
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+window.onclick = function(event) {
+  const modals = document.querySelectorAll('.modal');
+  modals.forEach(modal => {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  });
+}
+</script>
+
+<script src="product-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounting & Inventory Software | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+.btn:hover { background: #00c6ff; color: #fff; }
+#preview { padding: 60px 0 20px; background: #fff; border-bottom: 1px solid #e8eef5; }
+#preview h2 { text-align: center; margin-bottom: 10px; }
+#preview .sub { text-align: center; color: #666; max-width: 640px; margin: 0 auto 36px; font-size: 0.98rem; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.preview-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+.preview-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,74,173,0.12); }
+.preview-card img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+.preview-card figcaption { padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: #004aad; text-align: center; }
+
+
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; transition: 0.3s; }
+.module-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.module-card h3 { margin-bottom: 10px; color: #004aad; }
+.module-card p { font-size: 0.95rem; color: #555; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.module-card button:hover { background: #00c6ff; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; color: #004aad; font-size: 28px; cursor: pointer; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+.back-btn:hover { background: #00c6ff; }
+@media (max-width: 768px) { .module-card { width: 90%; } .hero h1 { font-size: 2rem; } }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80" data-bg-fallback="./images/AC.jpg">
+  <h1>Accounting & Inventory Software</h1>
+  <p>Automate over 90% of your bookkeeping, manage multi-branch stock in real time, create professional invoices, and keep your business finances accurate and efficient.</p>
+  <a href="#modules" class="btn">Explore Modules</a>
+</section>
+<section id="preview" class="container">
+  <h2>Software Preview</h2>
+  <p class="sub">Real Accounting & Inventory Software screens — dashboard, bookings, and analytics at full size so you can see exactly how it works.</p>
+  <div class="preview-grid">
+    <figure class="preview-card">
+      <img src="./images/ims-dashboard.png" alt="dashboard overview">
+      <figcaption>Dashboard Overview</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/ims-invoices-list.png" alt="Invoice list">
+      <figcaption>Invoice &amp; List</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/ims-INVSYS.png" alt="analytics">
+      <figcaption>Analytics &amp; Reports</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="modules" class="container">
+  <h2>Key Modules</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>Invoicing & Billing</h3><p>Create professional invoices and manage billing cycles.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>Inventory Management</h3><p>Real-time stock tracking across branches and warehouses.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>Batch & Expiry Tracking</h3><p>Track batches, serial numbers, and expiry dates.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>GST & Tax Compliance</h3><p>Automated tax calculations and compliance reporting.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>Multi-branch Control</h3><p>Centralized control with branch-wise stock and accounts.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>Reports & Analytics</h3><p>Profit & loss, balance sheet, and custom business reports.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Invoicing & Billing</h3><ul><li>Professional invoice templates</li><li>Recurring billing and payment reminders</li><li>Credit notes and debit notes</li><li>Multi-currency support</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>Inventory Management</h3><ul><li>Real-time stock updates</li><li>Reorder level alerts</li><li>Multi-pack and unit conversion</li><li>Stock transfer between locations</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Batch & Expiry Tracking</h3><ul><li>Batch-wise stock management</li><li>Expiry date alerts</li><li>Serial number tracking</li><li>FIFO / FEFO support</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>GST & Tax Compliance</h3><ul><li>GST invoicing and returns</li><li>TDS / TCS management</li><li>Tax summary reports</li><li>e-Invoice ready</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Multi-branch Control</h3><ul><li>Branch-wise accounts and stock</li><li>Consolidated reporting</li><li>Inter-branch transfers</li><li>Role-based access per branch</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Reports & Analytics</h3><ul><li>P&L, balance sheet, cash flow</li><li>Stock valuation reports</li><li>Export to Excel and PDF</li><li>Custom report builder</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

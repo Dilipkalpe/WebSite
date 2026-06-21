@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Port Reading Services | Codeestack</title>
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero {  color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { max-width: 700px; margin: 20px auto; font-size: 1.1rem; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; }
+.module-card h3 { color: #004aad; margin-bottom: 10px; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; margin-top: 15px; cursor: pointer; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #004aad; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<section class="hero" data-bg="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80">
+  <h1>Port Reading Services</h1>
+  <p>Bi-directional data transfer between devices connected via S7 Port and RS-232 COM ports — bridging legacy equipment with modern business software.</p>
+  <a href="#modules" class="btn">Explore Services</a>
+</section>
+<section id="modules" class="container">
+  <h2>Port Reading Capabilities</h2>
+  <div class="module-grid">
+    <div class="module-card"><h3>S7 Port Reading</h3><p>Read and write Siemens PLC data blocks.</p><button onclick="openModal('m1')">View Details</button></div>
+    <div class="module-card"><h3>RS-232 Integration</h3><p>Serial port communication with legacy devices.</p><button onclick="openModal('m2')">View Details</button></div>
+    <div class="module-card"><h3>Bi-directional Transfer</h3><p>Send and receive data in both directions.</p><button onclick="openModal('m3')">View Details</button></div>
+    <div class="module-card"><h3>Legacy Device Support</h3><p>Connect older machines to modern systems.</p><button onclick="openModal('m4')">View Details</button></div>
+    <div class="module-card"><h3>Real-time Monitoring</h3><p>Live data streaming from connected ports.</p><button onclick="openModal('m5')">View Details</button></div>
+    <div class="module-card"><h3>Data Logging</h3><p>Historical records of all port communications.</p><button onclick="openModal('m6')">View Details</button></div>
+  </div>
+</section>
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>S7 Port Reading</h3><ul><li>S7-300, S7-400, S7-1200, S7-1500 support</li><li>Data block and memory area access</li><li>Scheduled polling intervals</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>RS-232 Integration</h3><ul><li>COM port configuration</li><li>Baud rate and parity settings</li><li>Custom protocol parsing</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Bi-directional Transfer</h3><ul><li>Read and write operations</li><li>Command-response handling</li><li>Buffer management</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>Legacy Device Support</h3><ul><li>Weighing scales, printers, scanners</li><li>Custom device drivers</li><li>Protocol translation layers</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Real-time Monitoring</h3><ul><li>Live tag value display</li><li>Connection status alerts</li><li>Dashboard integration</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Data Logging</h3><ul><li>Timestamped communication logs</li><li>Error and retry records</li><li>Export for analysis</li></ul></div></div>
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack WMS - Warehouse Management System</title>
+<style>
+/* ===== BASIC STYLES ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #f4f7f9;
+  color: #333;
+  line-height: 1.6;
+}
+h1,h2,h3 { color: #0066cc; margin:0;}
+p { color: #555; }
+.container { width: 90%; max-width: 1200px; margin:auto; }
+
+/* ===== HERO SECTION ===== */
+.hero {
+  
+  color: #fff;
+  text-align:center;
+  padding:100px 20px;
+}
+.hero h1 { font-size:2.8rem; animation:fadeInDown 1s ease;}
+.hero p { max-width:700px; margin:20px auto; font-size:1.1rem; animation:fadeIn 2s ease;}
+#preview { padding: 60px 0 20px; background: #fff; border-bottom: 1px solid #e8eef5; }
+#preview h2 { text-align: center; margin-bottom: 10px; }
+#preview .sub { text-align: center; color: #666; max-width: 640px; margin: 0 auto 36px; font-size: 0.98rem; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.preview-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+.preview-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,74,173,0.12); }
+.preview-card img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+.preview-card figcaption { padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: #004aad; text-align: center; }
+
+/* ===== MODULE CARDS ===== */
+section { padding:60px 0; }
+h2 { text-align:center; margin-bottom:30px; }
+.module-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.module-card {
+  background:#fff; width:300px; padding:25px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.08); text-align:center; transition:.3s;
+}
+.module-card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.12);}
+.module-card h3 { margin-bottom:10px; }
+.module-card p { font-size:.95rem; color:#555;}
+.module-card button {
+  background:#0066cc; color:#fff; border:none; padding:10px 25px; border-radius:25px; font-size:.9rem; margin-top:15px; cursor:pointer; transition:.3s;
+}
+.module-card button:hover { background:#00cfff; }
+
+/* ===== MODALS ===== */
+.modal {
+  display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto;
+  background: rgba(0,0,0,0.6); animation:fadeIn 0.5s ease;
+}
+.modal-content {
+  background:#fff; margin:8% auto; padding:30px; border-radius:10px; width:80%; max-width:600px; position:relative; animation:slideUp 0.6s ease;
+}
+.close { position:absolute; top:10px; right:15px; color:#0066cc; font-size:28px; font-weight:bold; cursor:pointer;}
+.close:hover { color:#00cfff;}
+.modal-content h3 { margin-top:0;}
+.modal-content ul { margin-left:20px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;}}
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-30px);} to {opacity:1; transform:translateY(0);}}
+@keyframes slideUp { from {transform:translateY(40px); opacity:0;} to {transform:translateY(0); opacity:1;}}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){.module-card{width:90%;}.hero h1{font-size:2rem;}}
+.back-btn {
+  position: fixed; top: 20px; left: 20px; background: #0066cc; color: #fff;
+  border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer;
+  font-size: 0.9rem; z-index: 9999; transition: 0.3s;
+}
+.back-btn:hover { background: #00cfff; }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" data-bg="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80">
+  <h1>Stack WMS – Warehouse Management System</h1>
+  <p>Optimize warehouse operations, improve efficiency, and enhance customer service with a scalable, fully integrated Warehouse Management System.</p>
+</section>
+<section id="preview" class="container">
+  <h2>Software Preview</h2>
+  <p class="sub">Real Stack WMS Software Software screens — dashboard, generate barcode list, and analytics at full size so you can see exactly how it works.</p>
+  <div class="preview-grid">
+    <figure class="preview-card">
+      <img src="./images/wms-Dashboard.png" alt="dashboard overview">
+      <figcaption>Dashboard Overview</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/wms-barcode.png" alt="Invoice list">
+      <figcaption>Generate Barcode &amp; List</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/wms-product.png" alt="analytics">
+      <figcaption>product &amp; Reports</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ===== STACK WMS MODULES ===== -->
+<section id="wms" class="container">
+  <h2>Advanced WMS Features</h2>
+  <div class="module-grid">
+    <div class="module-card">
+      <h3>Inventory Tracking & Management</h3>
+      <p>Monitor stock levels, locations, and movements in real-time.</p>
+      <button onclick="openModal('inventoryModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Barcode & RFID Integration</h3>
+      <p>Speed up scanning, picking, and packing processes.</p>
+      <button onclick="openModal('barcodeModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Mobile Workforce Management</h3>
+      <p>Assign tasks and track inventory on mobile devices.</p>
+      <button onclick="openModal('mobileModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Order Fulfillment Optimization</h3>
+      <p>Efficiently manage picking, packing, and shipping workflows.</p>
+      <button onclick="openModal('fulfillmentModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Scalability & Integration</h3>
+      <p>Add new modules and integrate with ERP, POS, or other systems.</p>
+      <button onclick="openModal('integrationWMSModal')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Reporting & Analytics</h3>
+      <p>Generate reports to monitor warehouse performance and reduce errors.</p>
+      <button onclick="openModal('analyticsModal')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STACK WMS MODALS ===== -->
+<div id="inventoryModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('inventoryModal')">&times;</span>
+    <h3>Inventory Tracking & Management</h3>
+    <ul>
+      <li>Real-time stock monitoring and location tracking</li>
+      <li>Alerts for low stock or discrepancies</li>
+      <li>Efficient movement and storage tracking</li>
+    </ul>
+  </div>
+</div>
+
+<div id="barcodeModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('barcodeModal')">&times;</span>
+    <h3>Barcode & RFID Integration</h3>
+    <ul>
+      <li>Quick scanning for faster operations</li>
+      <li>Accurate picking and packing</li>
+      <li>Seamless inventory updates</li>
+    </ul>
+  </div>
+</div>
+
+<div id="mobileModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('mobileModal')">&times;</span>
+    <h3>Mobile Workforce Management</h3>
+    <ul>
+      <li>Assign and track tasks in real-time</li>
+      <li>Update inventory on the go</li>
+      <li>Empower mobile workers for efficiency</li>
+    </ul>
+  </div>
+</div>
+
+<div id="fulfillmentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('fulfillmentModal')">&times;</span>
+    <h3>Order Fulfillment Optimization</h3>
+    <ul>
+      <li>Streamlined picking, packing, and shipping</li>
+      <li>Reduced processing time</li>
+      <li>Improved customer satisfaction</li>
+    </ul>
+  </div>
+</div>
+
+<div id="integrationWMSModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('integrationWMSModal')">&times;</span>
+    <h3>Scalability & Integration</h3>
+    <ul>
+      <li>Expand modules as business grows</li>
+      <li>Integrate with ERP, POS, and other systems</li>
+      <li>Future-proof warehouse management</li>
+    </ul>
+  </div>
+</div>
+
+<div id="analyticsModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('analyticsModal')">&times;</span>
+    <h3>Reporting & Analytics</h3>
+    <ul>
+      <li>Generate detailed performance reports</li>
+      <li>Analyze trends and reduce errors</li>
+      <li>Make data-driven operational decisions</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== JS FOR MODALS ===== -->
+<script>
+function openModal(id){ document.getElementById(id).style.display="block";}
+function closeModal(id){ document.getElementById(id).style.display="none";}
+window.onclick = function(event){
+  document.querySelectorAll('.modal').forEach(modal=>{
+    if(event.target==modal) modal.style.display="none";
+  });
+}
+</script>
+
+<script src="product-hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers | Codeestack</title>
+<meta name="description" content="Join Codeestack — build ERP, POS, WMS, and factory automation solutions. Explore open roles in software development, integration, and support across India.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #0066ff;
+    --primary-dark: #0050cc;
+    --dark: #0f172a;
+    --text: #334155;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --surface: #ffffff;
+    --bg: #f4f7fc;
+    --grad: linear-gradient(135deg, #0066ff 0%, #00c8ff 100%);
+    --grad-nav: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
+    --radius: 14px;
+    --radius-lg: 20px;
+    --shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 16px 48px rgba(0, 80, 200, 0.13);
+    --max: 1100px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+.back-btn {
+    position: fixed; top: 20px; left: 20px; z-index: 100;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.95); color: var(--primary);
+    border: none; padding: 10px 20px; border-radius: 50px;
+    font-family: inherit; font-weight: 600; font-size: 0.88rem;
+    cursor: pointer; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+.back-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+.hero {
+    color: #fff;
+    text-align: center;
+    padding: 115px 24px 95px;
+    position: relative;
+    overflow: hidden;
+    background-color: #004aad;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, rgba(0, 25, 70, 0.9) 0%, rgba(0, 74, 173, 0.78) 45%, rgba(0, 140, 200, 0.72) 100%);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    padding: 8px 18px; border-radius: 50px; font-size: 0.82rem;
+    margin-bottom: 22px; backdrop-filter: blur(6px);
+}
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin-bottom: 16px;
+    letter-spacing: -0.03em; text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.hero p { max-width: 640px; margin: 0 auto 28px; font-size: 1.05rem; color: rgba(255,255,255,0.93); line-height: 1.75; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+    background: #fff; color: var(--primary); padding: 13px 30px;
+    border-radius: 50px; font-weight: 600; text-decoration: none; font-size: 0.93rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12); transition: 0.3s;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+.btn-outline {
+    border: 2px solid rgba(255,255,255,0.55); color: #fff; padding: 11px 28px;
+    border-radius: 50px; font-weight: 600; text-decoration: none; font-size: 0.93rem; transition: 0.3s;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0; }
+.section-head { text-align: center; max-width: 580px; margin: 0 auto 44px; }
+.section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--primary); font-weight: 600; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    background: rgba(0,102,255,0.08); padding: 6px 14px; border-radius: 50px; margin-bottom: 12px;
+}
+.section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--dark); font-weight: 700; margin-bottom: 12px; }
+.section-head h2::after {
+    content: ''; display: block; width: 50px; height: 4px;
+    background: var(--grad); border-radius: 4px; margin: 12px auto 0;
+}
+.section-head p { color: var(--text-light); font-size: 1rem; }
+
+/* Why join */
+.perks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+.perk-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+.perk-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(0,102,255,0.15); }
+.perk-icon {
+    width: 54px; height: 54px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, #e8f2ff, #cce5ff);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+}
+.perk-icon i { font-size: 1.35rem; color: var(--primary); }
+.perk-card h3 { font-size: 1rem; color: var(--dark); margin-bottom: 8px; }
+.perk-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.55; }
+
+/* Jobs */
+#jobs { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.jobs-list { display: flex; flex-direction: column; gap: 16px; }
+.job-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+    transition: 0.3s;
+    box-shadow: var(--shadow);
+}
+.job-card:hover { border-color: rgba(0,102,255,0.2); box-shadow: var(--shadow-lg); transform: translateX(4px); }
+.job-card h3 { font-size: 1.05rem; color: var(--dark); margin-bottom: 6px; }
+.job-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+.job-tag {
+    font-size: 0.78rem; font-weight: 500; color: var(--primary);
+    background: rgba(0,102,255,0.08); padding: 4px 12px; border-radius: 50px;
+}
+.job-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.55; }
+.apply-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--grad); color: #fff; padding: 10px 22px;
+    border-radius: 50px; font-weight: 600; font-size: 0.86rem;
+    text-decoration: none; white-space: nowrap; transition: 0.3s;
+    box-shadow: 0 4px 14px rgba(0,102,255,0.25);
+}
+.apply-link:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,102,255,0.35); }
+
+/* Apply form */
+.apply-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    align-items: start;
+}
+.apply-info {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow);
+}
+.apply-info h3 { color: var(--dark); font-size: 1.15rem; margin-bottom: 20px; }
+.info-item { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+.info-item i { color: var(--primary); margin-top: 4px; width: 18px; }
+.info-item a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.info-item p { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.55; }
+.apply-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-lg);
+    position: relative; overflow: hidden;
+}
+.apply-form::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--grad);
+}
+.apply-form h3 { color: var(--dark); font-size: 1.15rem; margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    font-family: inherit; font-size: 0.93rem; color: var(--dark);
+    background: var(--bg); outline: none; transition: 0.25s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--primary); background: #fff;
+    box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 110px; }
+.file-note { font-size: 0.78rem; color: var(--text-light); margin-top: 4px; }
+.btn-submit {
+    width: 100%; padding: 15px; border: none; border-radius: 50px;
+    background: var(--grad); color: #fff; font-family: inherit;
+    font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,102,255,0.3); transition: 0.3s;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,102,255,0.4); }
+
+footer {
+    background: var(--grad-nav); color: rgba(255,255,255,0.9);
+    text-align: center; padding: 28px 24px; font-size: 0.88rem;
+}
+footer a { color: #ffd700; text-decoration: none; }
+
+@media (max-width: 768px) {
+    .job-card { grid-template-columns: 1fr; }
+    .apply-wrap { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero { padding: 100px 20px 70px; }
+    .back-btn { top: 12px; left: 12px; font-size: 0.82rem; padding: 8px 14px; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+<section class="hero" data-bg="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80">
+    <div class="hero-badge"><i class="fas fa-briefcase"></i> We're Hiring</div>
+    <h1>Build the Future of Business &amp; Factory Software</h1>
+    <p>Join Codeestack and work on ERP, POS, warehouse systems, and industrial automation projects that help real businesses across India grow smarter.</p>
+    <div class="hero-btns">
+        <a href="#jobs" class="btn-white">View Open Roles</a>
+        <a href="#apply" class="btn-outline">Apply Now</a>
+    </div>
+</section>
+
+<section id="culture">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">Life at Codeestack</div>
+            <h2>Why Work With Us</h2>
+            <p>We're a growing team of developers, integrators, and problem-solvers — building software that connects offices to the shop floor.</p>
+        </div>
+        <div class="perks-grid">
+            <div class="perk-card">
+                <div class="perk-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Real Impact</h3>
+                <p>Work on live ERP, WMS, and automation projects used by manufacturing and retail businesses.</p>
+            </div>
+            <div class="perk-card">
+                <div class="perk-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Learn &amp; Grow</h3>
+                <p>Exposure to PLC, SCADA, GST compliance, APIs, and full-stack development.</p>
+            </div>
+            <div class="perk-card">
+                <div class="perk-icon"><i class="fas fa-users"></i></div>
+                <h3>Collaborative Team</h3>
+                <p>Work closely with developers, field engineers, and partners like VS Automation &amp; Jiva Software.</p>
+            </div>
+            <div class="perk-card">
+                <div class="perk-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Based in Maharashtra</h3>
+                <p>Offices in Karvar Nagar &amp; Chhatrapati Sambhaji Nagar with opportunities across India for site visits and client projects.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="jobs">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">Open Positions</div>
+            <h2>Current Openings</h2>
+            <p>Don't see your role? Send us your resume anyway — we're always looking for talented people.</p>
+        </div>
+        <div class="jobs-list">
+            <div class="job-card">
+                <div>
+                    <h3>Software Developer</h3>
+                    <div class="job-meta">
+                        <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Karvar Nagar / CS Nagar</span>
+                        <span class="job-tag"><i class="fas fa-clock"></i> Full-time</span>
+                        <span class="job-tag">2+ years exp.</span>
+                    </div>
+                    <p>Build and maintain ERP, POS, and web applications using modern stacks. Experience with databases, REST APIs, and business logic is a plus.</p>
+                </div>
+                <a href="#apply" class="apply-link" data-role="Software Developer">Apply <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="job-card">
+                <div>
+                    <h3>ERP Implementation Consultant</h3>
+                    <div class="job-meta">
+                        <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Maharashtra / Remote</span>
+                        <span class="job-tag"><i class="fas fa-clock"></i> Full-time</span>
+                        <span class="job-tag">1+ years exp.</span>
+                    </div>
+                    <p>Guide clients through ERP setup, training, and go-live. Strong understanding of accounting, inventory, and GST workflows required.</p>
+                </div>
+                <a href="#apply" class="apply-link" data-role="ERP Implementation Consultant">Apply <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="job-card">
+                <div>
+                    <h3>Factory Automation Engineer</h3>
+                    <div class="job-meta">
+                        <span class="job-tag"><i class="fas fa-map-marker-alt"></i> On-site / Field</span>
+                        <span class="job-tag"><i class="fas fa-clock"></i> Full-time</span>
+                        <span class="job-tag">PLC / SCADA</span>
+                    </div>
+                    <p>Integrate PLCs, sensors, and SCADA systems with business software. Knowledge of Modbus, MQTT, OPC-UA, or RS-232 preferred.</p>
+                </div>
+                <a href="#apply" class="apply-link" data-role="Factory Automation Engineer">Apply <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="job-card">
+                <div>
+                    <h3>Technical Support Engineer</h3>
+                    <div class="job-meta">
+                        <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Karvar Nagar / CS Nagar</span>
+                        <span class="job-tag"><i class="fas fa-clock"></i> Full-time</span>
+                        <span class="job-tag">Fresher welcome</span>
+                    </div>
+                    <p>Provide AMC support, troubleshoot software issues, and assist clients with day-to-day system usage. Good communication skills essential.</p>
+                </div>
+                <a href="#apply" class="apply-link" data-role="Technical Support Engineer">Apply <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="job-card">
+                <div>
+                    <h3>Business Development Executive</h3>
+                    <div class="job-meta">
+                        <span class="job-tag"><i class="fas fa-map-marker-alt"></i> Maharashtra</span>
+                        <span class="job-tag"><i class="fas fa-clock"></i> Full-time</span>
+                        <span class="job-tag">Sales / IT</span>
+                    </div>
+                    <p>Identify and engage SME clients for ERP, POS, and automation solutions. Experience in software or industrial sales is an advantage.</p>
+                </div>
+                <a href="#apply" class="apply-link" data-role="Business Development Executive">Apply <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="apply">
+    <div class="container">
+        <div class="section-head">
+            <div class="section-label">Apply</div>
+            <h2>Send Your Application</h2>
+            <p>Fill in the form below or email your resume directly. We'll get back to you within 3–5 business days.</p>
+        </div>
+        <div class="apply-wrap">
+            <div class="apply-info">
+                <h3>HR Contact</h3>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div><a href="mailto:info@codeestack.com?subject=Job%20Application">info@codeestack.com</a></div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div><a href="tel:+919923262489">+91 99232 62489</a></div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <p><strong>Branch 1 — Karvar Nagar</strong><br>Flat No. 1, Thorat Colony, Near TJSB Bank, Karvar Nagar</p>
+                        <p style="margin-top:14px;"><strong>Branch 2 — Chhatrapati Sambhaji Nagar</strong><br>Shop No. 1, N4, Near Saraswati Bank, High Court Backside, Chhatrapati Sambhaji Nagar</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div><p>Mon – Sat, 9:00 AM – 6:00 PM IST</p></div>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div><a href="https://wa.me/919923262489?text=Hello%2C%20I%20am%20interested%20in%20a%20career%20at%20Codeestack" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+                </div>
+            </div>
+            <div class="apply-form">
+                <h3>Application Form</h3>
+                <form id="career-form" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position Applying For *</label>
+                        <select id="position" name="position" required>
+                            <option value="">Select a role</option>
+                            <option>Software Developer</option>
+                            <option>ERP Implementation Consultant</option>
+                            <option>Factory Automation Engineer</option>
+                            <option>Technical Support Engineer</option>
+                            <option>Business Development Executive</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resume">Resume (PDF / DOC)</label>
+                        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                        <p class="file-note">Max 5 MB. You can also email your resume to info@codeestack.com</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Cover Letter / Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your experience and why you'd like to join Codeestack..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Application <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 <strong>Codeestack</strong>. <a href="index.html">Back to Home</a> &nbsp;|&nbsp; <a href="index.html#contact">Contact Us</a>
+</footer>
+
+<script>
+document.querySelectorAll('.apply-link').forEach(link => {
+    link.addEventListener('click', () => {
+        const role = link.dataset.role;
+        if (role) {
+            const sel = document.getElementById('position');
+            for (const opt of sel.options) {
+                if (opt.value === role) { sel.value = role; break; }
+            }
+        }
+    });
+});
+
+document.getElementById('career-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const position = document.getElementById('position').value;
+    const message = document.getElementById('message').value;
+    const subject = encodeURIComponent(`Job Application: ${position}`);
+    const body = encodeURIComponent(
+        `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nPosition: ${position}\n\n${message}\n\n(Please attach your resume when sending this email.)`
+    );
+    window.location.href = `mailto:info@codeestack.com?subject=${subject}&body=${body}`;
+});
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>

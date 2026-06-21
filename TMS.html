@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMS Pro | Transport Management System | Codeestack</title>
+<meta name="description" content="TMS Pro — transport and logistics ERP for booking, LR management, fleet, drivers, freight billing, and trip tracking across India.">
+<style>
+body { font-family: "Poppins", sans-serif; margin: 0; background: #f6f9fc; color: #333; line-height: 1.6; }
+h1, h2, h3 { color: #004aad; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+.hero { color: #fff; text-align: center; padding: 100px 20px; }
+.hero h1 { font-size: 2.8rem; animation: fadeInDown 1s ease; }
+.hero p { max-width: 720px; margin: 20px auto; font-size: 1.1rem; animation: fadeIn 2s ease; }
+.btn { display: inline-block; background: #fff; color: #004aad; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+.btn:hover { background: #00c6ff; color: #fff; }
+#preview { padding: 60px 0 20px; background: #fff; border-bottom: 1px solid #e8eef5; }
+#preview h2 { text-align: center; margin-bottom: 10px; }
+#preview .sub { text-align: center; color: #666; max-width: 640px; margin: 0 auto 36px; font-size: 0.98rem; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.preview-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06); transition: 0.3s; }
+.preview-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,74,173,0.12); }
+.preview-card img { width: 100%; display: block; border-bottom: 1px solid #e2e8f0; }
+.preview-card figcaption { padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: #004aad; text-align: center; }
+#modules { padding: 60px 0; }
+h2 { text-align: center; margin-bottom: 30px; }
+.module-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.module-card { background: #fff; width: 300px; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); text-align: center; transition: 0.3s; }
+.module-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+.module-card h3 { margin-bottom: 10px; color: #004aad; }
+.module-card p { font-size: 0.95rem; color: #555; }
+.module-card button { background: #004aad; color: #fff; border: none; padding: 10px 25px; border-radius: 25px; font-size: 0.9rem; margin-top: 15px; cursor: pointer; transition: 0.3s; }
+.module-card button:hover { background: #00c6ff; }
+.modal { display: none; position: fixed; z-index: 1000; inset: 0; background: rgba(0,0,0,0.6); }
+.modal-content { background: #fff; margin: 8% auto; padding: 30px; border-radius: 10px; width: 80%; max-width: 600px; position: relative; }
+.close { position: absolute; top: 10px; right: 15px; color: #004aad; font-size: 28px; cursor: pointer; }
+.modal-content ul { margin-left: 20px; list-style: disc; }
+.back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; font-size: 0.9rem; }
+.back-btn:hover { background: #00c6ff; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 768px) { .module-card { width: 90%; } .hero h1 { font-size: 2rem; } }
+</style>
+<link rel="stylesheet" href="product-hero.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="window.location.href='index.html'">⟵ Back to Home</button>
+
+<section class="hero" data-bg="https://images.unsplash.com/photo-1601584115197-04b19ec1a946?auto=format&fit=crop&w=1600&q=80">
+  <h1>TMS Pro — Transport Management System</h1>
+  <p>Manage bookings, lorry receipts (LR), fleet, drivers, freight, expenses, and trip tracking in one powerful transport ERP — built for logistics companies and transporters across India.</p>
+  <a href="#preview" class="btn">See Live Screens</a>
+</section>
+
+<section id="preview" class="container">
+  <h2>Software Preview</h2>
+  <p class="sub">Real TMS Pro screens — dashboard, bookings, and analytics at full size so you can see exactly how it works.</p>
+  <div class="preview-grid">
+    <figure class="preview-card">
+      <img src="./images/tms-dashboard.png" alt="TMS Pro dashboard overview">
+      <figcaption>Dashboard Overview</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/tms-booking.png" alt="TMS Pro booking list">
+      <figcaption>Booking &amp; LR Management</figcaption>
+    </figure>
+    <figure class="preview-card">
+      <img src="./images/tms-analytics.png" alt="TMS Pro analytics">
+      <figcaption>Analytics &amp; Reports</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="modules" class="container">
+  <h2>TMS Modules</h2>
+  <div class="module-grid">
+    <div class="module-card">
+      <h3>Booking Management</h3>
+      <p>Create and track transport bookings with customer, route, freight, and status updates.</p>
+      <button onclick="openModal('m1')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>LR Management</h3>
+      <p>Generate lorry receipts, manage pending LR alerts, and link bookings to trips.</p>
+      <button onclick="openModal('m2')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Vehicles &amp; Drivers</h3>
+      <p>Maintain fleet records, driver profiles, assignments, and utilization tracking.</p>
+      <button onclick="openModal('m3')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Freight &amp; Billing</h3>
+      <p>Freight calculation, invoicing, payment status — paid, partial, and outstanding.</p>
+      <button onclick="openModal('m4')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Expenses &amp; Accounting</h3>
+      <p>Track fuel, toll, salary, and trip expenses with income vs expense reports.</p>
+      <button onclick="openModal('m5')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Analytics Dashboard</h3>
+      <p>Trip status, revenue vs expense, fleet utilization, and route performance charts.</p>
+      <button onclick="openModal('m6')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>Customers &amp; Vendors</h3>
+      <p>Manage shippers, consignees, vendors, and receivable alerts in one place.</p>
+      <button onclick="openModal('m7')">View Details</button>
+    </div>
+    <div class="module-card">
+      <h3>E-Way Bill Ready</h3>
+      <p>GST-compliant e-way bill integration for seamless logistics compliance.</p>
+      <button onclick="openModal('m8')">View Details</button>
+    </div>
+  </div>
+</section>
+
+<div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Booking Management</h3><ul><li>Booking ID with date and customer</li><li>Route from / to cities</li><li>Freight amount and status tracking</li><li>Pending, confirmed, in transit, delivered</li><li>Print, edit, and export booking data</li></ul></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>LR Management</h3><ul><li>Auto LR generation from bookings</li><li>Pending LR alerts on dashboard</li><li>LR print and reprint</li><li>Trip-wise LR linking</li></ul></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Vehicles &amp; Drivers</h3><ul><li>Vehicle master with registration details</li><li>Driver assignment per trip</li><li>Fleet status — active, on trip, maintenance</li><li>Driver performance tracking</li></ul></div></div>
+<div id="m4" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m4')">&times;</span><h3>Freight &amp; Billing</h3><ul><li>Freight rate management</li><li>Customer-wise billing</li><li>Payment status — paid, partial, unpaid</li><li>Receivable alerts for overdue accounts</li></ul></div></div>
+<div id="m5" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m5')">&times;</span><h3>Expenses &amp; Accounting</h3><ul><li>Fuel, toll, salary expense tracking</li><li>Cash and bank balance overview</li><li>Net profit calculation</li><li>Monthly expense breakdown charts</li></ul></div></div>
+<div id="m6" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m6')">&times;</span><h3>Analytics Dashboard</h3><ul><li>Revenue vs expense vs profit trends</li><li>Trip status donut charts</li><li>Weekly bookings and route performance</li><li>Top drivers and vehicle utilization</li></ul></div></div>
+<div id="m7" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m7')">&times;</span><h3>Customers &amp; Vendors</h3><ul><li>Customer and vendor master</li><li>Booking history per customer</li><li>Outstanding receivable tracking</li><li>Vendor bill management</li></ul></div></div>
+<div id="m8" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m8')">&times;</span><h3>E-Way Bill Ready</h3><ul><li>GST e-way bill generation</li><li>Validation and audit trail</li><li>Integration with transport documents</li><li>Compliance-ready for Indian logistics</li></ul></div></div>
+
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+</script>
+<script src="product-hero.js"></script>
+</body>
+</html>
