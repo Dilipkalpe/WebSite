@@ -477,71 +477,6 @@ section { padding: 88px 24px; max-width: var(--max); margin: 0 auto; }
 .why-list li:last-child { border-bottom: none; }
 .why-list i { color: var(--primary); margin-top: 3px; flex-shrink: 0; }
 
-/* Partner & Benefits */
-.partners-wrap {
-    max-width: var(--max);
-    margin: 0 auto 48px;
-    padding: 0 24px;
-}
-.partners-wrap > h3 {
-    text-align: center;
-    color: var(--dark);
-    font-size: 1.35rem;
-    margin-bottom: 24px;
-    font-family: 'Poppins', sans-serif;
-}
-.partners-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
-}
-.partner-inner {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    gap: 16px;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    border-radius: var(--radius-lg);
-    padding: 32px 28px;
-    color: #fff;
-    transition: 0.35s;
-    box-shadow: 0 12px 40px rgba(15,23,42,0.2);
-}
-.partner-inner:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(15,23,42,0.28); }
-.partner-inner.jiva {
-    background: linear-gradient(135deg, #134e4a 0%, #0d9488 100%);
-}
-.partner-logo {
-    font-family: 'Poppins', sans-serif;
-    font-size: 1.45rem;
-    font-weight: 700;
-}
-.partner-logo span { color: var(--accent); }
-.partner-inner.jiva .partner-logo span { color: #5eead4; }
-.partner-text { display: flex; flex-direction: column; flex: 1; }
-.partner-text p { color: rgba(255,255,255,0.88); font-size: 0.92rem; line-height: 1.7; margin-bottom: 14px; }
-.partner-highlights { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.partner-highlight { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: rgba(255,255,255,0.9); }
-.partner-highlight i { color: var(--accent); width: 18px; }
-.partner-inner.jiva .partner-highlight i { color: #5eead4; }
-.partner-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    align-self: flex-start;
-    background: #fff;
-    color: var(--primary);
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.88rem;
-    text-decoration: none;
-    transition: 0.25s;
-    margin-top: auto;
-}
-.partner-inner.jiva .partner-btn { color: #0f766e; }
-.partner-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
-
 /* ── Contact ── */
 #contact {
     background: var(--bg-alt);
@@ -689,7 +624,6 @@ footer .social-links a:hover { background: #fff; color: #007bff; }
     .contact-wrap { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; gap: 32px; }
     .product-card h3 { min-height: auto; }
-    .partners-grid { grid-template-columns: 1fr; }
     section { padding: 64px 20px; }
     .scroll-top, .float-wa { right: 16px; }
     .float-wa { bottom: 20px; }
@@ -899,39 +833,10 @@ footer .social-links a:hover { background: #fff; color: #007bff; }
     <div class="section-header">
         <div class="section-label">About Us</div>
         <h2>Your Technology Partner</h2>
-        <p>Codeestack, VS Automation, and Jiva Software — together delivering software, ERP, and industrial automation excellence.</p>
+        <p>Codeestack delivers software, ERP, and industrial automation excellence for growing businesses across India.</p>
     </div>
-    <p class="about-intro"><strong>Codeestack</strong> specializes in ERP, POS, WMS, accounting, and custom software. We partner with <a href="https://vsautomation.tech/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">VS Automation</a> for factory automation and control panel engineering, and <a href="https://www.jivasoftware.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Jiva Software</a> for trusted ERP &amp; CRM solutions with 25+ years of industry experience across India.</p>
+    <p class="about-intro"><strong>Codeestack</strong> specializes in ERP, POS, WMS, accounting, custom software, and factory automation — helping businesses streamline operations, ensure GST compliance, and scale with confidence.</p>
 
-    <div class="partners-wrap">
-        <h3>Our Technology Partners</h3>
-        <div class="partners-grid">
-            <div class="partner-inner">
-                <div class="partner-logo">VS<span>Automation</span></div>
-                <div class="partner-text">
-                    <p>Innovative automation engineering — control panel designing, PLC integration, and digital transformation. 24/7 support empowering industrial operations worldwide.</p>
-                    <div class="partner-highlights">
-                        <div class="partner-highlight"><i class="fas fa-cogs"></i> Automation Services</div>
-                        <div class="partner-highlight"><i class="fas fa-microchip"></i> Control Panel Design</div>
-                        <div class="partner-highlight"><i class="fas fa-digital-tachograph"></i> Digital Transformation</div>
-                    </div>
-                    <a href="https://vsautomation.tech/" class="partner-btn" target="_blank" rel="noopener noreferrer">Visit VS Automation <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="partner-inner jiva">
-                <div class="partner-logo">JIVA<span> Software</span></div>
-                <div class="partner-text">
-                    <p>Simple, powerful ERP &amp; CRM software for small and medium businesses across India — billing, accounting, stock management, and customer handling with 25+ years of trust.</p>
-                    <div class="partner-highlights">
-                        <div class="partner-highlight"><i class="fas fa-project-diagram"></i> JIVA ERP</div>
-                        <div class="partner-highlight"><i class="fas fa-star"></i> Jiva Prime</div>
-                        <div class="partner-highlight"><i class="fas fa-users"></i> CRM &amp; Business Solutions</div>
-                    </div>
-                    <a href="https://www.jivasoftware.com/" class="partner-btn" target="_blank" rel="noopener noreferrer">Visit Jiva Software <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
     <div class="about-grid">
         <div class="about-card">
             <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
@@ -989,13 +894,14 @@ footer .social-links a:hover { background: #fff; color: #007bff; }
             <div class="contact-item">
                 <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <div>
-                    <p><strong style="color:var(--dark);">Branch 1 — Karvar Nagar</strong><br>Flat No. 1, Thorat Colony, Near TJSB Bank, Karvar Nagar</p>
+                    <p><strong style="color:var(--dark);">Branch 1 — Pune</strong><br>
+first floor ,Bhagirathi Prestige Ingale Corner,ingale colony Opposite minrwa hospital behind rudra hotel NDA ROAD Shivane , pune 411023</p>
                 </div>
             </div>
             <div class="contact-item">
                 <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <div>
-                    <p><strong style="color:var(--dark);">Branch 2 — Chhatrapati Sambhaji Nagar</strong><br>Shop No. 1, N4, Near Saraswati Bank, High Court Backside, Chhatrapati Sambhaji Nagar</p>
+                    <p><strong style="color:var(--dark);">Branch 2 — Chhatrapati Sambhaji Nagar</strong><br>Shop No. 1, Near Saraswati Bank, N-4 CIDCO, Behind High Court, Maharashtra – 431007</p>
                 </div>
             </div>
             <div class="contact-item">
@@ -1050,7 +956,7 @@ footer .social-links a:hover { background: #fff; color: #007bff; }
     <div class="footer-grid">
         <div>
             <div class="footer-brand-name">Code<span>estack</span></div>
-            <p class="footer-desc">Business software and integration solutions. Partners: <a href="https://vsautomation.tech/" target="_blank" rel="noopener noreferrer" style="color:#ffd700; text-decoration:none;">VS Automation</a> &amp; <a href="https://www.jivasoftware.com/" target="_blank" rel="noopener noreferrer" style="color:#ffd700; text-decoration:none;">Jiva Software</a> — ERP, POS, WMS, and factory automation built in India, for the world.</p>
+            <p class="footer-desc">Business software and integration solutions — ERP, POS, WMS, and factory automation built in India, for the world.</p>
             <div class="social-links">
                 <a href="https://www.linkedin.com/company/codeestack" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 <a href="https://www.facebook.com/codeestack" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -1070,11 +976,10 @@ footer .social-links a:hover { background: #fff; color: #007bff; }
             <a href="Manufacturing.html">Production Mgmt</a>
         </div>
         <div class="footer-col">
-            <h4>Partners</h4>
-            <a href="https://vsautomation.tech/" target="_blank" rel="noopener noreferrer">VS Automation</a>
-            <a href="https://www.jivasoftware.com/" target="_blank" rel="noopener noreferrer">Jiva Software</a>
+            <h4>Company</h4>
             <a href="FactoryAutomation.html">Factory Automation</a>
             <a href="Career.html">Careers</a>
+            <a href="#about">About Us</a>
             <a href="#contact">Contact</a>
             <a href="mailto:info@codeestack.com">info@codeestack.com</a>
         </div>
