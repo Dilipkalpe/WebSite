@@ -37,9 +37,67 @@ h2 { text-align: center; margin-bottom: 30px; }
 .modal-content ul { margin-left: 20px; list-style: disc; }
 .back-btn { position: fixed; top: 20px; left: 20px; background: #004aad; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; z-index: 9999; font-size: 0.9rem; }
 .back-btn:hover { background: #00c6ff; }
+#pricing { padding: 60px 0 80px; background: #fff; border-top: 1px solid #e8eef5; }
+#pricing .sub { text-align: center; color: #666; max-width: 720px; margin: 0 auto 12px; font-size: 0.98rem; }
+.pricing-meta { text-align: center; font-size: 0.82rem; color: #888; margin-bottom: 32px; }
+.pricing-toggles { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-bottom: 36px; }
+.toggle-group { display: inline-flex; background: #eef4fc; border-radius: 50px; padding: 4px; border: 1px solid #c8daf5; }
+.toggle-btn { border: none; background: transparent; color: #004aad; padding: 10px 22px; border-radius: 50px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: 0.25s; font-family: inherit; }
+.toggle-btn.active { background: #004aad; color: #fff; box-shadow: 0 4px 12px rgba(0,74,173,0.25); }
+.save-badge { background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 50px; margin-left: 4px; }
+.plan-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-bottom: 48px; }
+.plan-card { background: #f6f9fc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 28px 24px; text-align: center; transition: 0.3s; position: relative; cursor: pointer; }
+.plan-card:hover { border-color: #004aad; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,74,173,0.1); }
+.plan-card.selected { border-color: #004aad; background: #fff; box-shadow: 0 12px 36px rgba(0,74,173,0.15); }
+.plan-card.featured { border-color: #004aad; }
+.plan-card.featured::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #004aad; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 14px; border-radius: 50px; letter-spacing: 0.04em; }
+.plan-card h3 { margin: 0 0 8px; font-size: 1.2rem; color: #004aad; }
+.plan-card .price { font-size: 2rem; font-weight: 700; color: #222; line-height: 1.2; margin: 12px 0 4px; }
+.plan-card .price small { font-size: 0.85rem; font-weight: 500; color: #777; }
+.plan-card .price-note { font-size: 0.82rem; color: #888; min-height: 1.2em; margin-bottom: 14px; }
+.plan-card .plan-desc { font-size: 0.88rem; color: #555; line-height: 1.55; margin-bottom: 16px; text-align: left; }
+.plan-card ul { list-style: none; text-align: left; margin: 0 0 18px; padding: 0; }
+.plan-card ul li { font-size: 0.84rem; color: #444; padding: 5px 0 5px 22px; position: relative; }
+.plan-card ul li::before { content: '✓'; position: absolute; left: 0; color: #16a34a; font-weight: 700; }
+.plan-select-btn { width: 100%; padding: 11px 20px; border-radius: 25px; border: 2px solid #004aad; background: transparent; color: #004aad; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.25s; font-family: inherit; }
+.plan-card.selected .plan-select-btn, .plan-select-btn:hover { background: #004aad; color: #fff; }
+.plan-card[data-plan="enterprise"] .price, .plan-card[data-plan="lifetime-enterprise"] .price { font-size: 1.5rem; }
+#lifetimePanel { display: none; }
+.compare-section { margin-top: 12px; }
+.compare-section h3 { text-align: center; margin-bottom: 8px; font-size: 1.25rem; }
+.compare-hint { text-align: center; font-size: 0.88rem; color: #666; margin-bottom: 20px; }
+.compare-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
+.compare-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.88rem; }
+.compare-table th, .compare-table td { padding: 12px 14px; border-bottom: 1px solid #f0f4f8; text-align: center; }
+.compare-table th { background: #eef4fc; color: #004aad; font-weight: 600; font-size: 0.82rem; }
+.compare-table th:first-child, .compare-table td:first-child { text-align: left; font-weight: 500; color: #333; position: sticky; left: 0; background: #fff; z-index: 1; }
+.compare-table thead th:first-child { background: #eef4fc; }
+.compare-table tbody tr:hover { background: #f8fbff; }
+.compare-table tbody tr:hover td:first-child { background: #f8fbff; }
+.feat-check { width: 17px; height: 17px; accent-color: #004aad; cursor: pointer; vertical-align: middle; margin-right: 8px; }
+.cell-yes { color: #16a34a; font-weight: 700; font-size: 1rem; }
+.cell-no { color: #cbd5e1; }
+.cell-addon { color: #d97706; font-weight: 600; font-size: 0.8rem; }
+.recommend-bar { display: none; background: linear-gradient(135deg, #004aad, #00c6ff); color: #fff; border-radius: 12px; padding: 16px 22px; margin: 24px 0; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.recommend-bar.visible { display: flex; }
+.recommend-bar p { margin: 0; font-size: 0.92rem; }
+.recommend-bar strong { font-size: 1.05rem; }
+.recommend-bar a { background: #fff; color: #004aad; padding: 10px 22px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.88rem; white-space: nowrap; }
+.lifetime-addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+.addon-card { background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+.addon-card strong { display: block; color: #004aad; margin-bottom: 4px; font-size: 0.92rem; }
+.addon-card span { font-size: 0.82rem; color: #666; line-height: 1.5; }
+.pricing-notes { margin-top: 36px; background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px 28px; }
+.pricing-notes h4 { margin: 0 0 12px; color: #004aad; font-size: 1rem; }
+.pricing-notes ul { margin: 0; padding-left: 20px; color: #555; font-size: 0.85rem; line-height: 1.7; }
+.included-box { margin-top: 32px; }
+.included-box h4 { text-align: center; color: #004aad; margin-bottom: 16px; }
+.included-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.included-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; font-size: 0.84rem; color: #444; display: flex; gap: 10px; align-items: flex-start; }
+.included-item::before { content: '✓'; color: #16a34a; font-weight: 700; flex-shrink: 0; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 768px) { .module-card { width: 90%; } .hero h1 { font-size: 2rem; } }
+@media (max-width: 768px) { .module-card { width: 90%; } .hero h1 { font-size: 2rem; } .plan-card .price { font-size: 1.6rem; } }
 </style>
 <link rel="stylesheet" href="product-hero.css">
 </head>
@@ -51,6 +109,7 @@ h2 { text-align: center; margin-bottom: 30px; }
   <h1>TMS Pro — Transport Management System</h1>
   <p>Manage bookings, lorry receipts (LR), fleet, drivers, freight, expenses, and trip tracking in one powerful transport ERP — built for logistics companies and transporters across India.</p>
   <a href="#preview" class="btn">See Live Screens</a>
+  <a href="#pricing" class="btn" style="margin-left:12px;background:transparent;border:2px solid #fff;color:#fff;">View Price List</a>
 </section>
 
 <section id="preview" class="container">
@@ -118,6 +177,245 @@ h2 { text-align: center; margin-bottom: 30px; }
   </div>
 </section>
 
+<section id="pricing" class="container">
+  <h2>TMS Pro Price List</h2>
+  <p class="sub">Enterprise Transport · Freight · Fleet ERP — available as cloud SaaS subscription or lifetime (perpetual) licence for on-prem / private-cloud deployment.</p>
+  <p class="pricing-meta">Effective 26 July 2026 · Prices in INR · GST extra as applicable</p>
+
+  <div class="pricing-toggles">
+    <div class="toggle-group" id="modelToggle">
+      <button type="button" class="toggle-btn active" data-model="saas">SaaS Subscription</button>
+      <button type="button" class="toggle-btn" data-model="lifetime">Lifetime Licence</button>
+    </div>
+    <div class="toggle-group" id="billingToggle">
+      <button type="button" class="toggle-btn active" data-billing="monthly">Monthly</button>
+      <button type="button" class="toggle-btn" data-billing="annual">Annual <span class="save-badge">Save ~17%</span></button>
+    </div>
+  </div>
+
+  <div id="saasPanel">
+    <div class="plan-cards">
+      <div class="plan-card" data-plan="starter" data-monthly="999" data-annual="9990">
+        <h3>Starter</h3>
+        <div class="price" data-price-el>₹999<small>/mo</small></div>
+        <p class="price-note">2 users · 500 bookings/month</p>
+        <p class="plan-desc">Small transporters getting started with booking, LR, billing &amp; outstanding.</p>
+        <ul>
+          <li>Booking &amp; LR management</li>
+          <li>Billing &amp; outstanding</li>
+          <li>Document numbering (FY/branch)</li>
+          <li>Up to 2 users</li>
+        </ul>
+        <button type="button" class="plan-select-btn">Select Starter</button>
+      </div>
+      <div class="plan-card featured selected" data-plan="professional" data-monthly="2499" data-annual="24990">
+        <h3>Professional</h3>
+        <div class="price" data-price-el>₹2,499<small>/mo</small></div>
+        <p class="price-note">Unlimited users · Unlimited bookings</p>
+        <p class="plan-desc">Growing fleets with full accounting, dashboard, exports, and GPS/fuel/POD modules.</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Dashboard &amp; operational reports</li>
+          <li>Full accounting (P&amp;L, BS, GST)</li>
+          <li>Export / print formats</li>
+          <li>GPS / fuel / trips / POD</li>
+        </ul>
+        <button type="button" class="plan-select-btn">Select Professional</button>
+      </div>
+      <div class="plan-card" data-plan="enterprise">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <p class="price-note">Unlimited users · Unlimited bookings</p>
+        <p class="plan-desc">Multi-branch / multi-company groups with API, WhatsApp/SMS, and priority support.</p>
+        <ul>
+          <li>Everything in Professional</li>
+          <li>Multi-branch isolation</li>
+          <li>WhatsApp / SMS notifications</li>
+          <li>API access &amp; HR / payroll</li>
+          <li>Priority support</li>
+        </ul>
+        <button type="button" class="plan-select-btn">Request Custom Quote</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lifetimePanel">
+    <div class="plan-cards">
+      <div class="plan-card" data-plan="lifetime-standard" data-price="74999">
+        <h3>Standard</h3>
+        <div class="price">₹74,999</div>
+        <p class="price-note">One-time · Up to 5 users</p>
+        <p class="plan-desc">1 company · 1 branch · 1 year updates &amp; email support included.</p>
+        <ul>
+          <li>Permanent on-prem licence</li>
+          <li>Installation package &amp; schema</li>
+          <li>All core TMS modules</li>
+          <li>Year-1 product updates</li>
+        </ul>
+        <button type="button" class="plan-select-btn">Select Standard</button>
+      </div>
+      <div class="plan-card featured selected" data-plan="lifetime-business" data-price="149999">
+        <h3>Business</h3>
+        <div class="price">₹1,49,999</div>
+        <p class="price-note">One-time · Up to 15 users</p>
+        <p class="plan-desc">1 company · up to 5 branches · 1 year updates &amp; priority support.</p>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Up to 5 branches</li>
+          <li>Multi-branch isolation</li>
+          <li>Priority email support</li>
+        </ul>
+        <button type="button" class="plan-select-btn">Select Business</button>
+      </div>
+      <div class="plan-card" data-plan="lifetime-enterprise" data-price="299999">
+        <h3>Enterprise</h3>
+        <div class="price">₹2,99,999</div>
+        <p class="price-note">One-time · Unlimited users</p>
+        <p class="plan-desc">Multi-company · unlimited branches · onboarding assistance included.</p>
+        <ul>
+          <li>Everything in Business</li>
+          <li>Multi-company setup</li>
+          <li>Unlimited branches &amp; users</li>
+          <li>Onboarding assistance</li>
+        </ul>
+        <button type="button" class="plan-select-btn">Select Enterprise</button>
+      </div>
+    </div>
+    <div class="lifetime-addons">
+      <div class="addon-card"><strong>Annual AMC (after year 1)</strong><span>18% of licence fee / year — updates + email support</span></div>
+      <div class="addon-card"><strong>Extra user pack</strong><span>₹7,500 per 5 users (one-time) — Standard / Business</span></div>
+      <div class="addon-card"><strong>Extra branch pack</strong><span>₹25,000 per additional branch (one-time) — Business</span></div>
+      <div class="addon-card"><strong>Implementation &amp; migration</strong><span>From ₹35,000 — scoped quote</span></div>
+      <div class="addon-card"><strong>Custom development</strong><span>₹2,500–₹3,500 per hour</span></div>
+    </div>
+  </div>
+
+  <div class="recommend-bar visible" id="recommendBar">
+    <p>Selected: <strong id="selectedPlanLabel">SaaS Professional — ₹2,499/mo</strong></p>
+    <a href="index.html#contact" id="requestQuote">Request Quote</a>
+  </div>
+
+  <div class="compare-section">
+    <h3>Feature Comparison</h3>
+    <p class="compare-hint">Check the capabilities you need — we will recommend the lowest plan that covers them.</p>
+    <div class="compare-wrap">
+      <table class="compare-table" id="featureTable">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>I need this</th>
+            <th>Starter</th>
+            <th>Professional</th>
+            <th>Enterprise</th>
+            <th>Lifetime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-feat="quotations" data-min="professional">
+            <td>Quotations &amp; rate masters</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need quotations"></td>
+            <td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="booking" data-min="starter">
+            <td>Booking management</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need booking"></td>
+            <td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="lr" data-min="starter">
+            <td>LR / consignment notes</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need LR"></td>
+            <td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="numbering" data-min="starter">
+            <td>Document numbering (FY/branch)</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need numbering"></td>
+            <td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="billing" data-min="starter">
+            <td>Billing &amp; outstanding</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need billing"></td>
+            <td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="dashboard" data-min="professional">
+            <td>Dashboard &amp; operational reports</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need dashboard"></td>
+            <td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="accounting" data-min="professional">
+            <td>Full accounting (ledger, P&amp;L, BS, GST)</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need accounting"></td>
+            <td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="export" data-min="professional">
+            <td>Export / print formats</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need export"></td>
+            <td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="hr" data-min="enterprise">
+            <td>HR &amp; attendance</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need HR"></td>
+            <td class="cell-no">—</td><td class="cell-addon">Add-on</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="payroll" data-min="enterprise">
+            <td>Payroll</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need payroll"></td>
+            <td class="cell-no">—</td><td class="cell-addon">Add-on</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="gps" data-min="professional">
+            <td>GPS / fuel / trips / POD</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need GPS"></td>
+            <td class="cell-no">—</td><td class="cell-yes">✓*</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="multibranch" data-min="enterprise">
+            <td>Multi-branch isolation</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need multi-branch"></td>
+            <td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="whatsapp" data-min="enterprise">
+            <td>WhatsApp / SMS notifications</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need WhatsApp"></td>
+            <td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="api" data-min="enterprise">
+            <td>API access</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need API"></td>
+            <td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+          <tr data-feat="support" data-min="enterprise">
+            <td>Priority support</td>
+            <td><input type="checkbox" class="feat-check" aria-label="Need priority support"></td>
+            <td class="cell-no">—</td><td class="cell-no">—</td><td class="cell-yes">✓</td><td class="cell-yes">✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-hint" style="margin-top:12px;">* GPS / fuel / POD modules included where enabled; SMS/WhatsApp channels need customer gateway keys.</p>
+  </div>
+
+  <div class="included-box">
+    <h4>Included in Every Paid Plan</h4>
+    <div class="included-grid">
+      <div class="included-item">Quotations, bookings, LR with company/branch/FY document numbering</div>
+      <div class="included-item">Customer / vendor / vehicle / driver masters</div>
+      <div class="included-item">Role-based access (Admin, Branch Manager, Accountant, Operator)</div>
+      <div class="included-item">Branch isolation &amp; staff user management</div>
+      <div class="included-item">Print-ready documents with company logo</div>
+      <div class="included-item">Web application (desktop + mobile browser)</div>
+    </div>
+  </div>
+
+  <div class="pricing-notes">
+    <h4>Commercial Notes</h4>
+    <ul>
+      <li>All prices exclude GST (18% or as applicable).</li>
+      <li>SaaS: payment in advance; invoices monthly or annually. Annual SaaS is prepaid for 12 months (≈ 2 months free vs monthly).</li>
+      <li>Lifetime: 50% on order, 50% on go-live (or 100% prepaid for discount).</li>
+      <li>Training: 2 remote sessions included with Professional annual &amp; all Lifetime editions.</li>
+      <li>Prices valid for 30 days from effective date; enterprise quotes may vary.</li>
+    </ul>
+  </div>
+</section>
+
 <div id="m1" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m1')">&times;</span><h3>Booking Management</h3><ul><li>Booking ID with date and customer</li><li>Route from / to cities</li><li>Freight amount and status tracking</li><li>Pending, confirmed, in transit, delivered</li><li>Print, edit, and export booking data</li></ul></div></div>
 <div id="m2" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m2')">&times;</span><h3>LR Management</h3><ul><li>Auto LR generation from bookings</li><li>Pending LR alerts on dashboard</li><li>LR print and reprint</li><li>Trip-wise LR linking</li></ul></div></div>
 <div id="m3" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('m3')">&times;</span><h3>Vehicles &amp; Drivers</h3><ul><li>Vehicle master with registration details</li><li>Driver assignment per trip</li><li>Fleet status — active, on trip, maintenance</li><li>Driver performance tracking</li></ul></div></div>
@@ -131,6 +429,140 @@ h2 { text-align: center; margin-bottom: 30px; }
 function openModal(id){ document.getElementById(id).style.display='block'; }
 function closeModal(id){ document.getElementById(id).style.display='none'; }
 window.onclick=function(e){ document.querySelectorAll('.modal').forEach(m=>{ if(e.target===m) m.style.display='none'; }); };
+
+(function(){
+  var fmt = function(n){ return '₹' + n.toLocaleString('en-IN'); };
+  var model = 'saas';
+  var billing = 'monthly';
+  var selectedPlan = 'professional';
+  var selectedLifetime = 'lifetime-business';
+
+  var planRank = { starter: 1, professional: 2, enterprise: 3 };
+  var planLabels = {
+    starter: 'SaaS Starter',
+    professional: 'SaaS Professional',
+    enterprise: 'SaaS Enterprise',
+    'lifetime-standard': 'Lifetime Standard',
+    'lifetime-business': 'Lifetime Business',
+    'lifetime-enterprise': 'Lifetime Enterprise'
+  };
+
+  var saasPanel = document.getElementById('saasPanel');
+  var lifetimePanel = document.getElementById('lifetimePanel');
+  var billingToggle = document.getElementById('billingToggle');
+  var selectedPlanLabel = document.getElementById('selectedPlanLabel');
+  var quoteBtn = document.getElementById('requestQuote');
+  var featChecks = document.querySelectorAll('.feat-check');
+
+  function updateSaasPrices(){
+    saasPanel.querySelectorAll('.plan-card[data-monthly]').forEach(function(card){
+      var el = card.querySelector('[data-price-el]');
+      if(!el) return;
+      var monthly = parseInt(card.dataset.monthly, 10);
+      var annual = parseInt(card.dataset.annual, 10);
+      if(billing === 'monthly'){
+        el.innerHTML = fmt(monthly) + '<small>/mo</small>';
+      } else {
+        el.innerHTML = fmt(annual) + '<small>/yr</small>';
+      }
+    });
+  }
+
+  function getPlanPriceLabel(planKey){
+    if(model === 'lifetime'){
+      var card = lifetimePanel.querySelector('[data-plan="' + planKey + '"]');
+      return card ? fmt(parseInt(card.dataset.price, 10)) + ' one-time' : 'Custom';
+    }
+    if(planKey === 'enterprise') return 'Custom quote';
+    var card = saasPanel.querySelector('[data-plan="' + planKey + '"]');
+    if(!card) return '';
+    var amt = billing === 'monthly' ? parseInt(card.dataset.monthly, 10) : parseInt(card.dataset.annual, 10);
+    return fmt(amt) + (billing === 'monthly' ? '/mo' : '/yr');
+  }
+
+  function selectPlan(planKey){
+    if(model === 'saas'){
+      selectedPlan = planKey;
+      saasPanel.querySelectorAll('.plan-card').forEach(function(c){
+        c.classList.toggle('selected', c.dataset.plan === planKey);
+      });
+    } else {
+      selectedLifetime = planKey;
+      lifetimePanel.querySelectorAll('.plan-card').forEach(function(c){
+        c.classList.toggle('selected', c.dataset.plan === planKey);
+      });
+    }
+    updateSummary();
+  }
+
+  function recommendFromFeatures(){
+    var maxRank = 0;
+    var names = [];
+    featChecks.forEach(function(cb){
+      if(cb.checked){
+        var row = cb.closest('tr');
+        var min = row.dataset.min;
+        names.push(row.cells[0].textContent.trim());
+        if(planRank[min] > maxRank) maxRank = planRank[min];
+      }
+    });
+    if(maxRank > 0 && model === 'saas'){
+      var rec = maxRank === 1 ? 'starter' : maxRank === 2 ? 'professional' : 'enterprise';
+      selectPlan(rec);
+    }
+    return names;
+  }
+
+  function updateSummary(){
+    var planKey = model === 'saas' ? selectedPlan : selectedLifetime;
+    var label = planLabels[planKey] || planKey;
+    var priceLabel = getPlanPriceLabel(planKey);
+    selectedPlanLabel.textContent = label + ' — ' + priceLabel;
+
+    quoteBtn.href = 'index.html#contact';
+  }
+
+  document.querySelectorAll('#modelToggle .toggle-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      model = btn.dataset.model;
+      document.querySelectorAll('#modelToggle .toggle-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      saasPanel.style.display = model === 'saas' ? 'block' : 'none';
+      lifetimePanel.style.display = model === 'lifetime' ? 'block' : 'none';
+      billingToggle.style.display = model === 'saas' ? 'inline-flex' : 'none';
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#billingToggle .toggle-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      billing = btn.dataset.billing;
+      document.querySelectorAll('#billingToggle .toggle-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      updateSaasPrices();
+      updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#pricing .plan-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      selectPlan(card.dataset.plan);
+    });
+    card.querySelector('.plan-select-btn').addEventListener('click', function(e){
+      e.stopPropagation();
+      selectPlan(card.dataset.plan);
+      quoteBtn.click();
+    });
+  });
+
+  featChecks.forEach(function(cb){
+    cb.addEventListener('change', function(){
+      recommendFromFeatures();
+      updateSummary();
+    });
+  });
+
+  updateSaasPrices();
+  updateSummary();
+})();
 </script>
 <script src="product-hero.js"></script>
 </body>
