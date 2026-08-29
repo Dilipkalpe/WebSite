@@ -91,6 +91,90 @@ find_tms_subdomain_root() {
   find_app_root "TMS" ""
 }
 
+resolve_nginx_upstream_server() {
+  local name="$1"
+  local f server
+
+  for f in /etc/nginx/sites-enabled/* /etc/nginx/sites-available/* /etc/nginx/conf.d/*; do
+    [[ -f "$f" ]] || continue
+    server=$(awk -v n="$name" '
+      $1 == "upstream" && $2 == n { found=1; next }
+      found && $1 == "server" { gsub(";", "", $2); print $2; exit }
+    ' "$f")
+    if [[ -n "$server" ]]; then
+      echo "$server"
+      return 0
+    fi
+  done
+  return 1
+}
+
+detect_wms_api_proxy() {
+  local override="${WMS_API_PROXY:-}"
+  local f pass host port
+
+  if [[ -n "$override" ]]; then
+    echo "$override"
+    return 0
+  fi
+
+  if [[ -n "${WMS_API_PORT:-}" ]]; then
+    echo "http://127.0.0.1:${WMS_API_PORT}/api/"
+    return 0
+  fi
+
+  for f in /etc/nginx/sites-enabled/* /etc/nginx/sites-available/*; do
+    [[ -f "$f" ]] || continue
+    if grep -qE 'location[[:space:]]+(\^~[[:space:]]+)?/WMS/api/' "$f"; then
+      pass=$(awk '
+        /location[[:space:]]+(\^~[[:space:]]+)?\/WMS\/api\// { in_wms=1 }
+        in_wms && /proxy_pass/ { gsub(";", "", $2); print $2; exit }
+      ' "$f")
+      if [[ -n "$pass" ]]; then
+        if [[ "$pass" =~ ^https?://([^/:]+)(/.*)?$ ]]; then
+          host="${BASH_REMATCH[1]}"
+          if [[ "$host" == "127.0.0.1" || "$host" == "localhost" ]]; then
+            echo "$pass"
+            return 0
+          fi
+          if server=$(resolve_nginx_upstream_server "$host"); then
+            echo "http://${server}/api/"
+            return 0
+          fi
+        fi
+        echo "$pass"
+        return 0
+      fi
+    fi
+  done
+
+  echo "http://127.0.0.1:8081/api/"
+}
+
+curl_local() {
+  local host="$1"
+  local path="$2"
+  local base="http://127.0.0.1"
+
+  if ssl_cert_path "$host" >/dev/null; then
+    base="https://127.0.0.1"
+  fi
+
+  curl -sS -k -H "Host: ${host}" "${base}${path}"
+}
+
+curl_local_status() {
+  local host="$1"
+  local path="$2"
+  local base="http://127.0.0.1"
+
+  if ssl_cert_path "$host" >/dev/null; then
+    base="https://127.0.0.1"
+  fi
+
+  curl -sS -k -o /dev/null -w '%{http_code}' -H "Host: ${host}" "${base}${path}" || echo "000"
+}
+
 ssl_cert_path() {
   local domain="$1"
   if [[ -f "/etc/letsencrypt/live/${domain}/fullchain.pem" ]]; then
@@ -223,9 +307,9 @@ EOF
 write_wms_vhost() {
   local domain="wms.codeestack.com"
   local app_root="$1"
+  local wms_api_proxy="$2"
   local app_parent ssl_block="" cert_dir scheme="http"
   local outfile="$NGINX_AVAILABLE/${domain}.conf"
-  local api_port="${WMS_API_PORT:-8081}"
 
   app_parent="$(dirname "$app_root")"
 
@@ -236,11 +320,6 @@ write_wms_vhost() {
 
   cat >"$outfile" <<EOF
 # Warehouse360 — ${domain}
-upstream wms_subdomain_api {
-    server 127.0.0.1:${api_port};
-    keepalive 32;
-}
-
 server {
     listen 80;
     listen [::]:80;
@@ -256,7 +335,7 @@ ${ssl_block}
 
     # WMS frontend calls /WMS/api/v1/* (basename + /api/v1)
     location /WMS/api/ {
-        proxy_pass http://wms_subdomain_api/api/;
+        proxy_pass ${wms_api_proxy};
         proxy_http_version 1.1;
         proxy_set_header Connection "";
         proxy_set_header Host \$host;
@@ -307,15 +386,15 @@ verify_subdomain() {
   local api_body asset_status
 
   echo "    ${host}:"
-  api_body=$(curl -sS -H "Host: ${host}" "http://127.0.0.1${api_path}" | head -c 120 || true)
-  if echo "$api_body" | grep -q '"status":"healthy"\|"ok":true\|"service"'; then
+  api_body=$(curl_local "$host" "$api_path" | head -c 200 || true)
+  if echo "$api_body" | grep -qiE '"status":"healthy"|"status":"Healthy"|"ok":true|"service"'; then
     echo "      API OK  ${api_path}"
   else
     echo "      API FAIL ${api_path} -> ${api_body}"
   fi
 
   if [[ -n "$asset_hint" ]]; then
-    asset_status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Host: ${host}" "http://127.0.0.1${asset_hint}" || echo "000")
+    asset_status=$(curl_local_status "$host" "$asset_hint")
     echo "      asset ${asset_hint} -> HTTP ${asset_status}"
   fi
 }
@@ -323,9 +402,11 @@ verify_subdomain() {
 echo "==> Detecting TMS and WMS install paths..."
 TMS_SUBDOMAIN_ROOT=$(find_tms_subdomain_root) || TMS_SUBDOMAIN_ROOT=""
 WMS_ROOT=$(find_app_root "WMS" "${WMS_ROOT:-}") || WMS_ROOT=""
+WMS_API_PROXY=$(detect_wms_api_proxy)
 
 echo "    TMS_SUBDOMAIN_ROOT: ${TMS_SUBDOMAIN_ROOT:-NOT FOUND}"
 echo "    WMS_ROOT: ${WMS_ROOT:-NOT FOUND}"
+echo "    WMS_API_PROXY: ${WMS_API_PROXY}"
 
 if [[ -z "$TMS_SUBDOMAIN_ROOT" || -z "$WMS_ROOT" ]]; then
   echo ""
@@ -353,7 +434,7 @@ fi
 
 echo "==> Writing nginx site configs..."
 write_tms_vhost "$TMS_SUBDOMAIN_ROOT"
-write_wms_vhost "$WMS_ROOT"
+write_wms_vhost "$WMS_ROOT" "$WMS_API_PROXY"
 
 ln -sf "$NGINX_AVAILABLE/tms.codeestack.com.conf" "$NGINX_ENABLED/tms.codeestack.com.conf"
 ln -sf "$NGINX_AVAILABLE/wms.codeestack.com.conf" "$NGINX_ENABLED/wms.codeestack.com.conf"
@@ -387,4 +468,6 @@ echo ""
 echo "Done."
 echo "  TMS: https://tms.codeestack.com  (files: $TMS_SUBDOMAIN_ROOT)"
 echo "  WMS: https://wms.codeestack.com/WMS/  (files: $WMS_ROOT)"
+echo ""
+echo "  TMS rebuild (NOT codeestack-web): bash /var/www/tms/deploy/deploy-on-server.sh"
 echo "  Hard-refresh browser (Ctrl+Shift+R) after deploy."
