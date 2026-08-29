@@ -560,8 +560,10 @@ else
 fi
 
 echo "==> Local checks..."
-tms_asset=$(grep -oE '/(?:TMS/)?assets/[^" ]+' "$TMS_SUBDOMAIN_ROOT/index.html" | head -1 || true)
-wms_asset=$(grep -oEi '/(?:WMS/)?assets/[^" ]+' "$WMS_SUBDOMAIN_ROOT/index.html" | head -1 || true)
+tms_asset=$(grep -oE '/TMS/assets/[^" ]+' "$TMS_SUBDOMAIN_ROOT/index.html" 2>/dev/null | head -1 || true)
+[[ -z "$tms_asset" ]] && tms_asset=$(grep -oE '/assets/[^" ]+' "$TMS_SUBDOMAIN_ROOT/index.html" 2>/dev/null | head -1 || true)
+wms_asset=$(grep -oE '/WMS/assets/[^" ]+' "$WMS_SUBDOMAIN_ROOT/index.html" 2>/dev/null | head -1 || true)
+[[ -z "$wms_asset" ]] && wms_asset=$(grep -oE '/assets/[^" ]+' "$WMS_SUBDOMAIN_ROOT/index.html" 2>/dev/null | head -1 || true)
 verify_subdomain "tms.codeestack.com" "/api/health" "$tms_asset"
 wms_api_path="/api/v1/health"
 if [[ "$WMS_SUBPATH_BUILD" == "true" ]]; then
@@ -575,5 +577,5 @@ echo "  TMS: https://tms.codeestack.com  (files: $TMS_SUBDOMAIN_ROOT)"
 echo "  WMS: https://wms.codeestack.com  (files: $WMS_SUBDOMAIN_ROOT)"
 echo ""
 echo "  TMS rebuild: bash /var/www/tms/deploy/deploy-on-server.sh"
-echo "  WMS rebuild: build with VITE_BASE_PATH=/ and deploy to /var/www/wms/web"
+echo "  WMS rebuild: bash /var/www/html/deploy/wms-rebuild-subdomain.sh"
 echo "  Hard-refresh browser (Ctrl+Shift+R) after deploy."
