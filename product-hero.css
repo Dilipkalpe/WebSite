@@ -54,3 +54,72 @@
     .hero { padding: 100px 20px 85px; }
     .hero h1 { font-size: 1.9rem; }
 }
+
+/* Site brand bar — product pages */
+.site-brand-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 20px;
+    background: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
+    box-shadow: 0 4px 20px rgba(0, 80, 200, 0.25);
+}
+.site-brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 4px 12px 4px 8px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    transition: background 0.25s, transform 0.25s;
+}
+.site-brand-link:hover {
+    background: rgba(15, 23, 42, 0.72);
+    transform: translateY(-1px);
+}
+.site-brand-logo {
+    height: 36px;
+    width: auto;
+    max-width: 180px;
+    display: block;
+    object-fit: contain;
+}
+.site-brand-home {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+    transition: 0.25s;
+    font-family: 'Poppins', 'Inter', sans-serif;
+}
+.site-brand-home:hover {
+    background: #fff;
+    color: #0066ff;
+    border-color: #fff;
+}
+body.has-site-brand-bar .back-btn {
+    display: none;
+}
+body.has-site-brand-bar .hero {
+    padding-top: 130px;
+}
+body.has-site-brand-bar .hero:first-of-type {
+    padding-top: 130px;
+}
+@media (max-width: 768px) {
+    .site-brand-bar { padding: 8px 14px; }
+    .site-brand-logo { height: 32px; max-width: 150px; }
+    .site-brand-home { padding: 7px 14px; font-size: 0.82rem; }
+}
