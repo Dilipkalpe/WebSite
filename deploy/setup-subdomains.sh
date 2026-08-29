@@ -60,46 +60,99 @@ find_app_root() {
   return 1
 }
 
-write_vhost() {
+ssl_cert_path() {
   local domain="$1"
-  local app_prefix="$2"   # TMS or WMS
-  local app_root="$3"
-  local app_parent
-  local outfile="$NGINX_AVAILABLE/${domain}.conf"
-  local ssl_block=""
-
-  app_parent="$(dirname "$app_root")"
-
+  if [[ -f "/etc/letsencrypt/live/${domain}/fullchain.pem" ]]; then
+    echo "/etc/letsencrypt/live/${domain}"
+    return 0
+  fi
   if [[ -f /etc/letsencrypt/live/tms.codeestack.com/fullchain.pem ]]; then
-    ssl_block=$(cat <<'SSL'
+    echo "/etc/letsencrypt/live/tms.codeestack.com"
+    return 0
+  fi
+  return 1
+}
 
+write_ssl_listen_block() {
+  local cert_dir="$1"
+  cat <<SSL
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    ssl_certificate /etc/letsencrypt/live/tms.codeestack.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/tms.codeestack.com/privkey.pem;
+    ssl_certificate ${cert_dir}/fullchain.pem;
+    ssl_certificate_key ${cert_dir}/privkey.pem;
     include /etc/letsencrypt/options-ssl-nginx.conf;
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
 SSL
+}
+
+write_tms_vhost() {
+  local domain="tms.codeestack.com"
+  local app_root="$1"
+  local app_parent uploads_dir ssl_block="" cert_dir scheme="http"
+  local outfile="$NGINX_AVAILABLE/${domain}.conf"
+  local api_port="${TMS_API_PORT:-5000}"
+  local uploads_block=""
+
+  app_parent="$(dirname "$app_root")"
+  uploads_dir="${TMS_UPLOADS:-/var/www/tms/api/wwwroot/uploads}"
+
+  if cert_dir=$(ssl_cert_path "$domain"); then
+    ssl_block=$(write_ssl_listen_block "$cert_dir")
+    scheme="https"
+  fi
+
+  if [[ -d "$uploads_dir" ]]; then
+    uploads_block=$(cat <<UP
+
+    location /uploads/ {
+        alias ${uploads_dir}/;
+        expires 7d;
+        add_header Cache-Control "public";
+    }
+UP
 )
   fi
 
   cat >"$outfile" <<EOF
-# ${app_prefix} app — ${domain}
+# TMS Pro — ${domain}
+upstream tms_subdomain_api {
+    server 127.0.0.1:${api_port};
+    keepalive 32;
+}
+
 server {
     listen 80;
-    listen [::]:80;${ssl_block}
+    listen [::]:80;
+${ssl_block}
     server_name ${domain};
 
     root ${app_root};
     index index.html;
+    client_max_body_size 20M;
 
     access_log /var/log/nginx/${domain}.access.log;
     error_log /var/log/nginx/${domain}.error.log;
 
-    # SPA built with base /${app_prefix}/ — serve assets from parent web root
-    location ^~ /${app_prefix}/ {
+    # API (SPA calls /api/* at host root, not under /TMS/)
+    location /api/ {
+        proxy_pass http://tms_subdomain_api;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 120s;
+    }
+${uploads_block}
+    # SPA built with base /TMS/ — serve static files from parent web root
+    location ^~ /TMS/ {
         root ${app_parent};
-        try_files \$uri \$uri/ /${app_prefix}/index.html;
+        try_files \$uri \$uri/ /TMS/index.html;
+    }
+
+    location = / {
+        return 301 /TMS/;
     }
 
     location / {
@@ -111,7 +164,7 @@ server {
     listen 80;
     listen [::]:80;
     server_name www.${domain};
-    return 301 http://${domain}\$request_uri;
+    return 301 ${scheme}://${domain}\$request_uri;
 }
 EOF
 
@@ -119,16 +172,111 @@ EOF
     cat >>"$outfile" <<EOF
 
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+${ssl_block}
     server_name www.${domain};
-    ssl_certificate /etc/letsencrypt/live/tms.codeestack.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/tms.codeestack.com/privkey.pem;
-    include /etc/letsencrypt/options-ssl-nginx.conf;
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
     return 301 https://${domain}\$request_uri;
 }
 EOF
+  fi
+}
+
+write_wms_vhost() {
+  local domain="wms.codeestack.com"
+  local app_root="$1"
+  local app_parent ssl_block="" cert_dir scheme="http"
+  local outfile="$NGINX_AVAILABLE/${domain}.conf"
+  local api_port="${WMS_API_PORT:-8081}"
+
+  app_parent="$(dirname "$app_root")"
+
+  if cert_dir=$(ssl_cert_path "$domain"); then
+    ssl_block=$(write_ssl_listen_block "$cert_dir")
+    scheme="https"
+  fi
+
+  cat >"$outfile" <<EOF
+# Warehouse360 — ${domain}
+upstream wms_subdomain_api {
+    server 127.0.0.1:${api_port};
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+${ssl_block}
+    server_name ${domain};
+
+    root ${app_root};
+    index index.html;
+    client_max_body_size 20M;
+
+    access_log /var/log/nginx/${domain}.access.log;
+    error_log /var/log/nginx/${domain}.error.log;
+
+    # WMS frontend calls /WMS/api/v1/* (basename + /api/v1)
+    location /WMS/api/ {
+        proxy_pass http://wms_subdomain_api/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 120s;
+    }
+
+    location ^~ /WMS/ {
+        root ${app_parent};
+        try_files \$uri \$uri/ /WMS/index.html;
+    }
+
+    location = / {
+        return 301 /WMS/;
+    }
+
+    location / {
+        try_files \$uri \$uri/ /index.html;
+    }
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.${domain};
+    return 301 ${scheme}://${domain}\$request_uri;
+}
+EOF
+
+  if [[ -n "$ssl_block" ]]; then
+    cat >>"$outfile" <<EOF
+
+server {
+${ssl_block}
+    server_name www.${domain};
+    return 301 https://${domain}\$request_uri;
+}
+EOF
+  fi
+}
+
+verify_subdomain() {
+  local host="$1"
+  local api_path="$2"
+  local asset_hint="$3"
+  local api_body asset_status
+
+  echo "    ${host}:"
+  api_body=$(curl -sS -H "Host: ${host}" "http://127.0.0.1${api_path}" | head -c 120 || true)
+  if echo "$api_body" | grep -q '"status":"healthy"\|"ok":true\|"service"'; then
+    echo "      API OK  ${api_path}"
+  else
+    echo "      API FAIL ${api_path} -> ${api_body}"
+  fi
+
+  if [[ -n "$asset_hint" ]]; then
+    asset_status=$(curl -sS -o /dev/null -w '%{http_code}' -H "Host: ${host}" "http://127.0.0.1${asset_hint}" || echo "000")
+    echo "      asset ${asset_hint} -> HTTP ${asset_status}"
   fi
 }
 
@@ -157,8 +305,8 @@ if $DIAGNOSE_ONLY; then
 fi
 
 echo "==> Writing nginx site configs..."
-write_vhost "tms.codeestack.com" "TMS" "$TMS_ROOT"
-write_vhost "wms.codeestack.com" "WMS" "$WMS_ROOT"
+write_tms_vhost "$TMS_ROOT"
+write_wms_vhost "$WMS_ROOT"
 
 ln -sf "$NGINX_AVAILABLE/tms.codeestack.com.conf" "$NGINX_ENABLED/tms.codeestack.com.conf"
 ln -sf "$NGINX_AVAILABLE/wms.codeestack.com.conf" "$NGINX_ENABLED/wms.codeestack.com.conf"
@@ -183,10 +331,13 @@ else
 fi
 
 echo "==> Local checks..."
-curl -sI -H "Host: tms.codeestack.com" http://127.0.0.1/ | head -n 1
-curl -sI -H "Host: wms.codeestack.com" http://127.0.0.1/ | head -n 1
+tms_asset=$(grep -oE '/TMS/assets/[^" ]+' "$TMS_ROOT/index.html" | head -1 || true)
+wms_asset=$(grep -oE '/WMS/assets/[^" ]+' "$WMS_ROOT/index.html" | head -1 || true)
+verify_subdomain "tms.codeestack.com" "/api/health" "$tms_asset"
+verify_subdomain "wms.codeestack.com" "/WMS/api/v1/health" "$wms_asset"
 
 echo ""
 echo "Done."
-echo "  TMS: http://tms.codeestack.com  (files: $TMS_ROOT)"
-echo "  WMS: http://wms.codeestack.com  (files: $WMS_ROOT)"
+echo "  TMS: https://tms.codeestack.com/TMS/  (files: $TMS_ROOT)"
+echo "  WMS: https://wms.codeestack.com/WMS/  (files: $WMS_ROOT)"
+echo "  Hard-refresh browser (Ctrl+Shift+R) after deploy."
