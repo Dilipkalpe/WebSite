@@ -64,8 +64,11 @@ write_vhost() {
   local domain="$1"
   local app_prefix="$2"   # TMS or WMS
   local app_root="$3"
+  local app_parent
   local outfile="$NGINX_AVAILABLE/${domain}.conf"
   local ssl_block=""
+
+  app_parent="$(dirname "$app_root")"
 
   if [[ -f /etc/letsencrypt/live/tms.codeestack.com/fullchain.pem ]]; then
     ssl_block=$(cat <<'SSL'
@@ -93,18 +96,14 @@ server {
     access_log /var/log/nginx/${domain}.access.log;
     error_log /var/log/nginx/${domain}.error.log;
 
-    location /${app_prefix}/ {
-        rewrite ^/${app_prefix}/(.*)\$ /\$1 last;
+    # SPA built with base /${app_prefix}/ — serve assets from parent web root
+    location ^~ /${app_prefix}/ {
+        root ${app_parent};
+        try_files \$uri \$uri/ /${app_prefix}/index.html;
     }
 
     location / {
         try_files \$uri \$uri/ /index.html;
-    }
-
-    location ~* \\.(js|css|svg|png|jpg|jpeg|gif|ico|woff2?|ttf|map|webp)\$ {
-        try_files \$uri =404;
-        expires 7d;
-        add_header Cache-Control "public, immutable";
     }
 }
 
