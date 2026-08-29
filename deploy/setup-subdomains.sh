@@ -350,8 +350,51 @@ write_wms_vhost() {
   local domain="wms.codeestack.com"
   local app_root="$1"
   local wms_api_proxy="$2"
-  local ssl_block="" cert_dir scheme="http"
+  local subpath_build="${3:-false}"
+  local app_parent="" ssl_block="" cert_dir scheme="http"
   local outfile="$NGINX_AVAILABLE/${domain}.conf"
+  local wms_static_block="" wms_legacy_redirect=""
+
+  if [[ "$subpath_build" == "true" ]]; then
+    app_parent="$(dirname "$app_root")"
+    wms_static_block=$(cat <<WMSSTATIC
+
+    # Current build uses /WMS/ asset paths — do not redirect these
+    location ^~ /WMS/ {
+        root ${app_parent};
+        try_files \$uri \$uri/ /WMS/index.html;
+    }
+
+    location /WMS/api/ {
+        proxy_pass ${wms_api_proxy};
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_read_timeout 120s;
+    }
+WMSSTATIC
+)
+    wms_legacy_redirect=$(cat <<WMSREDIR
+
+    # Legacy page URLs only — never redirect /WMS/api/ or /WMS/assets/
+    location ~* ^/WMS/(?!api/|assets/)(.*)\$ {
+        return 301 \$scheme://\$host/\$1\$is_args\$args;
+    }
+WMSREDIR
+)
+  else
+    wms_legacy_redirect=$(cat <<WMSREDIR
+
+    # Legacy /WMS/* URLs → clean root URLs
+    location ~* ^/WMS/?(.*)\$ {
+        return 301 \$scheme://\$host/\$1\$is_args\$args;
+    }
+WMSREDIR
+)
+  fi
 
   if cert_dir=$(ssl_cert_path "$domain"); then
     ssl_block=$(write_ssl_listen_block "$cert_dir")
@@ -378,7 +421,6 @@ ${ssl_block}
     gzip_min_length 1024;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
 
-    # Root-hosted SPA calls /api/v1/*
     location /api/ {
         proxy_pass ${wms_api_proxy};
         proxy_http_version 1.1;
@@ -389,7 +431,7 @@ ${ssl_block}
         proxy_set_header X-Forwarded-Proto \$scheme;
         proxy_read_timeout 120s;
     }
-
+${wms_static_block}
     location /assets/ {
         try_files \$uri =404;
         expires 30d;
@@ -400,12 +442,7 @@ ${ssl_block}
         add_header Cache-Control "no-cache, no-store, must-revalidate";
         try_files \$uri =404;
     }
-
-    # Legacy /WMS/* URLs → clean root URLs (case-insensitive path)
-    location ~* ^/WMS/?(.*)\$ {
-        return 301 \$scheme://\$host/\$1\$is_args\$args;
-    }
-
+${wms_legacy_redirect}
     location / {
         try_files \$uri \$uri/ /index.html;
     }
@@ -481,10 +518,14 @@ if grep -q '/TMS/assets' "$TMS_SUBDOMAIN_ROOT/index.html"; then
 fi
 
 if grep -qi '/WMS/assets' "$WMS_SUBDOMAIN_ROOT/index.html"; then
+  WMS_SUBPATH_BUILD=true
   echo ""
   echo "WARN: $WMS_SUBDOMAIN_ROOT is built for /WMS/ subpath."
-  echo "      For https://wms.codeestack.com rebuild with VITE_BASE_PATH=/ and deploy to /var/www/wms/web"
+  echo "      Login at /WMS/login will work after nginx fix, but https://wms.codeestack.com/"
+  echo "      needs a root build: VITE_BASE_PATH=/ deployed to /var/www/wms/web"
   echo ""
+else
+  WMS_SUBPATH_BUILD=false
 fi
 
 if $DIAGNOSE_ONLY; then
@@ -494,7 +535,7 @@ fi
 
 echo "==> Writing nginx site configs..."
 write_tms_vhost "$TMS_SUBDOMAIN_ROOT"
-write_wms_vhost "$WMS_SUBDOMAIN_ROOT" "$WMS_API_PROXY"
+write_wms_vhost "$WMS_SUBDOMAIN_ROOT" "$WMS_API_PROXY" "$WMS_SUBPATH_BUILD"
 
 ln -sf "$NGINX_AVAILABLE/tms.codeestack.com.conf" "$NGINX_ENABLED/tms.codeestack.com.conf"
 ln -sf "$NGINX_AVAILABLE/wms.codeestack.com.conf" "$NGINX_ENABLED/wms.codeestack.com.conf"
@@ -522,7 +563,11 @@ echo "==> Local checks..."
 tms_asset=$(grep -oE '/(?:TMS/)?assets/[^" ]+' "$TMS_SUBDOMAIN_ROOT/index.html" | head -1 || true)
 wms_asset=$(grep -oEi '/(?:WMS/)?assets/[^" ]+' "$WMS_SUBDOMAIN_ROOT/index.html" | head -1 || true)
 verify_subdomain "tms.codeestack.com" "/api/health" "$tms_asset"
-verify_subdomain "wms.codeestack.com" "/api/v1/health" "$wms_asset"
+wms_api_path="/api/v1/health"
+if [[ "$WMS_SUBPATH_BUILD" == "true" ]]; then
+  wms_api_path="/WMS/api/v1/health"
+fi
+verify_subdomain "wms.codeestack.com" "$wms_api_path" "$wms_asset"
 
 echo ""
 echo "Done."
