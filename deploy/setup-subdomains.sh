@@ -3,7 +3,7 @@
 #
 # Usage (on server as root):
 #   bash /var/www/html/deploy/setup-subdomains.sh
-#   TMS_SUBDOMAIN_ROOT=/var/www/tms/web WMS_ROOT=/path/to/WMS bash setup-subdomains.sh
+#   TMS_SUBDOMAIN_ROOT=/var/www/tms/web WMS_SUBDOMAIN_ROOT=/var/www/wms/web bash setup-subdomains.sh
 #   bash setup-subdomains.sh --diagnose   # only show detected paths
 
 set -euo pipefail
@@ -91,6 +91,38 @@ find_tms_subdomain_root() {
   find_app_root "TMS" ""
 }
 
+find_wms_subdomain_root() {
+  local override="${WMS_SUBDOMAIN_ROOT:-${WMS_ROOT:-}}"
+  local dir candidates=()
+
+  if [[ -n "$override" && -f "$override/index.html" ]]; then
+    echo "$override"
+    return 0
+  fi
+
+  candidates+=(
+    "/var/www/wms/web"
+    "/var/www/wms/frontend"
+    "/var/www/WMS/web"
+  )
+
+  for dir in "${candidates[@]}"; do
+    if [[ -f "$dir/index.html" ]] && ! grep -qi '/WMS/assets' "$dir/index.html"; then
+      echo "$dir"
+      return 0
+    fi
+  done
+
+  for dir in "${candidates[@]}"; do
+    if [[ -f "$dir/index.html" ]]; then
+      echo "$dir"
+      return 0
+    fi
+  done
+
+  find_app_root "WMS" ""
+}
+
 resolve_nginx_upstream_server() {
   local name="$1"
   local f server
@@ -142,6 +174,16 @@ detect_wms_api_proxy() {
             return 0
           fi
         fi
+        echo "$pass"
+        return 0
+      fi
+    fi
+    if grep -qE 'location[[:space:]]+/api/' "$f" && grep -q 'wms' "$f"; then
+      pass=$(awk '
+        /location[[:space:]]+\/api\// { in_api=1 }
+        in_api && /proxy_pass/ { gsub(";", "", $2); print $2; exit }
+      ' "$f")
+      if [[ -n "$pass" ]]; then
         echo "$pass"
         return 0
       fi
@@ -308,10 +350,8 @@ write_wms_vhost() {
   local domain="wms.codeestack.com"
   local app_root="$1"
   local wms_api_proxy="$2"
-  local app_parent ssl_block="" cert_dir scheme="http"
+  local ssl_block="" cert_dir scheme="http"
   local outfile="$NGINX_AVAILABLE/${domain}.conf"
-
-  app_parent="$(dirname "$app_root")"
 
   if cert_dir=$(ssl_cert_path "$domain"); then
     ssl_block=$(write_ssl_listen_block "$cert_dir")
@@ -319,7 +359,7 @@ write_wms_vhost() {
   fi
 
   cat >"$outfile" <<EOF
-# Warehouse360 — ${domain}
+# Warehouse360 — ${domain} (served at https://${domain}/)
 server {
     listen 80;
     listen [::]:80;
@@ -333,8 +373,13 @@ ${ssl_block}
     access_log /var/log/nginx/${domain}.access.log;
     error_log /var/log/nginx/${domain}.error.log;
 
-    # WMS frontend calls /WMS/api/v1/* (basename + /api/v1)
-    location /WMS/api/ {
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    # Root-hosted SPA calls /api/v1/*
+    location /api/ {
         proxy_pass ${wms_api_proxy};
         proxy_http_version 1.1;
         proxy_set_header Connection "";
@@ -345,13 +390,20 @@ ${ssl_block}
         proxy_read_timeout 120s;
     }
 
-    location ^~ /WMS/ {
-        root ${app_parent};
-        try_files \$uri \$uri/ /WMS/index.html;
+    location /assets/ {
+        try_files \$uri =404;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
     }
 
-    location = / {
-        return 301 /WMS/;
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        try_files \$uri =404;
+    }
+
+    # Legacy /WMS/* URLs → clean root URLs (case-insensitive path)
+    location ~* ^/WMS/?(.*)\$ {
+        return 301 \$scheme://\$host/\$1\$is_args\$args;
     }
 
     location / {
@@ -401,22 +453,23 @@ verify_subdomain() {
 
 echo "==> Detecting TMS and WMS install paths..."
 TMS_SUBDOMAIN_ROOT=$(find_tms_subdomain_root) || TMS_SUBDOMAIN_ROOT=""
-WMS_ROOT=$(find_app_root "WMS" "${WMS_ROOT:-}") || WMS_ROOT=""
+WMS_SUBDOMAIN_ROOT=$(find_wms_subdomain_root) || WMS_SUBDOMAIN_ROOT=""
 WMS_API_PROXY=$(detect_wms_api_proxy)
 
 echo "    TMS_SUBDOMAIN_ROOT: ${TMS_SUBDOMAIN_ROOT:-NOT FOUND}"
-echo "    WMS_ROOT: ${WMS_ROOT:-NOT FOUND}"
+echo "    WMS_SUBDOMAIN_ROOT: ${WMS_SUBDOMAIN_ROOT:-NOT FOUND}"
 echo "    WMS_API_PROXY: ${WMS_API_PROXY}"
 
-if [[ -z "$TMS_SUBDOMAIN_ROOT" || -z "$WMS_ROOT" ]]; then
+if [[ -z "$TMS_SUBDOMAIN_ROOT" || -z "$WMS_SUBDOMAIN_ROOT" ]]; then
   echo ""
   echo "Could not auto-detect app folders. Run on server:"
   echo "  ls -la /var/www/tms/web/index.html"
+  echo "  ls -la /var/www/wms/web/index.html"
   echo "  find /var/www -name index.html -path '*/WMS/*' 2>/dev/null"
-  echo "  grep -r 'TMS' /etc/nginx/sites-enabled/"
+  echo "  grep -r 'WMS' /etc/nginx/sites-enabled/"
   echo ""
   echo "Then re-run with explicit paths:"
-  echo "  TMS_SUBDOMAIN_ROOT=/var/www/tms/web WMS_ROOT=/your/wms/path bash $0"
+  echo "  TMS_SUBDOMAIN_ROOT=/var/www/tms/web WMS_SUBDOMAIN_ROOT=/var/www/wms/web bash $0"
   exit 1
 fi
 
@@ -427,6 +480,13 @@ if grep -q '/TMS/assets' "$TMS_SUBDOMAIN_ROOT/index.html"; then
   echo ""
 fi
 
+if grep -qi '/WMS/assets' "$WMS_SUBDOMAIN_ROOT/index.html"; then
+  echo ""
+  echo "WARN: $WMS_SUBDOMAIN_ROOT is built for /WMS/ subpath."
+  echo "      For https://wms.codeestack.com rebuild with VITE_BASE_PATH=/ and deploy to /var/www/wms/web"
+  echo ""
+fi
+
 if $DIAGNOSE_ONLY; then
   echo "Diagnose complete."
   exit 0
@@ -434,7 +494,7 @@ fi
 
 echo "==> Writing nginx site configs..."
 write_tms_vhost "$TMS_SUBDOMAIN_ROOT"
-write_wms_vhost "$WMS_ROOT" "$WMS_API_PROXY"
+write_wms_vhost "$WMS_SUBDOMAIN_ROOT" "$WMS_API_PROXY"
 
 ln -sf "$NGINX_AVAILABLE/tms.codeestack.com.conf" "$NGINX_ENABLED/tms.codeestack.com.conf"
 ln -sf "$NGINX_AVAILABLE/wms.codeestack.com.conf" "$NGINX_ENABLED/wms.codeestack.com.conf"
@@ -460,14 +520,15 @@ fi
 
 echo "==> Local checks..."
 tms_asset=$(grep -oE '/(?:TMS/)?assets/[^" ]+' "$TMS_SUBDOMAIN_ROOT/index.html" | head -1 || true)
-wms_asset=$(grep -oE '/WMS/assets/[^" ]+' "$WMS_ROOT/index.html" | head -1 || true)
+wms_asset=$(grep -oEi '/(?:WMS/)?assets/[^" ]+' "$WMS_SUBDOMAIN_ROOT/index.html" | head -1 || true)
 verify_subdomain "tms.codeestack.com" "/api/health" "$tms_asset"
-verify_subdomain "wms.codeestack.com" "/WMS/api/v1/health" "$wms_asset"
+verify_subdomain "wms.codeestack.com" "/api/v1/health" "$wms_asset"
 
 echo ""
 echo "Done."
 echo "  TMS: https://tms.codeestack.com  (files: $TMS_SUBDOMAIN_ROOT)"
-echo "  WMS: https://wms.codeestack.com/WMS/  (files: $WMS_ROOT)"
+echo "  WMS: https://wms.codeestack.com  (files: $WMS_SUBDOMAIN_ROOT)"
 echo ""
-echo "  TMS rebuild (NOT codeestack-web): bash /var/www/tms/deploy/deploy-on-server.sh"
+echo "  TMS rebuild: bash /var/www/tms/deploy/deploy-on-server.sh"
+echo "  WMS rebuild: build with VITE_BASE_PATH=/ and deploy to /var/www/wms/web"
 echo "  Hard-refresh browser (Ctrl+Shift+R) after deploy."
