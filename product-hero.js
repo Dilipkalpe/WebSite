@@ -16,7 +16,7 @@ document.querySelectorAll('.hero[data-bg]').forEach(function (hero) {
     bar.className = 'site-brand-bar';
     bar.innerHTML =
         '<a href="index.html" class="site-brand-link" aria-label="Codeestack home">' +
-        '<img src="Images/logo2-nav.png" alt="Codeestack" class="site-brand-logo" width="512" height="230" loading="eager" decoding="async">' +
+        '<img src="Images/logo2-nobg.png" alt="Codeestack" class="site-brand-logo" width="512" height="512" loading="eager" decoding="async">' +
         '</a>' +
         '<a href="index.html" class="site-brand-home">Home</a>';
 
