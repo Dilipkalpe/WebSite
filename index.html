@@ -124,11 +124,11 @@ nav .logo-mark {
     align-items: center;
     justify-content: center;
 
-    padding: 6px 14px;
+    padding: 4px 12px 4px 8px;
 
     background: rgba(15, 23, 42, 0.55);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 12px;
+    border-radius: 10px;
 
     backdrop-filter: blur(10px);
 
@@ -146,9 +146,9 @@ nav .logo:hover .logo-mark {
 }
 
 nav .logo-img {
-    height: 50px;
+    height: 44px;
     width: auto;
-    max-width: 220px;
+    max-width: 200px;
 
     display: block;
 
@@ -159,8 +159,8 @@ nav .logo-img {
 }
 
 nav.scrolled .logo-img {
-    height: 44px;
-    max-width: 200px;
+    height: 40px;
+    max-width: 175px;
 }
 
 .nav-links {
@@ -986,6 +986,291 @@ section {
 
 
 /* =========================================================
+   OUR CLIENTS CAROUSEL
+========================================================= */
+
+#clients {
+
+    background: var(--bg);
+
+    max-width: 100%;
+}
+
+.clients-carousel-wrap {
+
+    max-width: var(--max);
+
+    margin: 0 auto;
+}
+
+.clients-carousel {
+
+    position: relative;
+}
+
+.clients-viewport {
+
+    overflow: hidden;
+
+    margin: 0 52px;
+}
+
+.clients-track {
+
+    display: flex;
+
+    gap: 24px;
+
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+
+    will-change: transform;
+}
+
+.client-card {
+
+    flex: 0 0 calc((100% - 48px) / 3);
+
+    min-width: 0;
+
+    background: var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius-lg);
+
+    padding: 28px 26px 24px;
+
+    box-shadow: var(--shadow-card);
+
+    display: flex;
+
+    flex-direction: column;
+
+    height: auto;
+
+    min-height: 280px;
+
+    box-sizing: border-box;
+}
+
+.client-quote {
+
+    width: 44px;
+    height: 44px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e8f2ff 0%,
+            #cce5ff 100%
+        );
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+
+    color: var(--primary);
+
+    font-size: 1.1rem;
+}
+
+.client-stars {
+
+    display: flex;
+
+    gap: 3px;
+
+    margin-bottom: 14px;
+
+    color: var(--gold);
+
+    font-size: 0.72rem;
+}
+
+.client-stars i {
+
+    opacity: 0.9;
+}
+
+.client-text {
+
+    color: var(--text);
+
+    font-size: 0.94rem;
+
+    line-height: 1.75;
+
+    flex: 1;
+
+    margin-bottom: 20px;
+}
+
+.client-meta {
+
+    border-top:
+        1px solid var(--border);
+
+    padding-top: 16px;
+}
+
+.client-business {
+
+    font-size: 1.05rem;
+
+    font-weight: 600;
+
+    color: var(--dark);
+
+    margin-bottom: 4px;
+
+    line-height: 1.35;
+}
+
+.client-person {
+
+    font-size: 0.88rem;
+
+    color: var(--text-light);
+
+    font-weight: 500;
+}
+
+.clients-arrow {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid var(--border);
+
+    background: var(--surface);
+
+    color: var(--primary);
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 0.95rem;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.25s;
+}
+
+.clients-arrow:hover {
+
+    background: var(--grad);
+
+    color: #fff;
+
+    border-color: transparent;
+
+    box-shadow: var(--shadow-lg);
+}
+
+.clients-arrow.clients-prev {
+
+    left: 0;
+}
+
+.clients-arrow.clients-next {
+
+    right: 0;
+}
+
+.clients-dots {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 32px;
+}
+
+.clients-dots button {
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    padding: 0;
+
+    background: rgba(0, 102, 255, 0.25);
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.clients-dots button.active {
+
+    background: var(--primary);
+
+    width: 28px;
+
+    border-radius: 5px;
+}
+
+@media (max-width: 1024px) {
+
+    .client-card {
+
+        flex: 0 0 calc((100% - 24px) / 2);
+
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .clients-viewport {
+
+        margin: 0 40px;
+    }
+
+    .client-card {
+
+        flex: 0 0 100%;
+
+        min-height: 240px;
+    }
+
+    .clients-arrow {
+
+        width: 38px;
+        height: 38px;
+    }
+}
+
+
+/* =========================================================
    CONTACT
 ========================================================= */
 
@@ -1371,27 +1656,30 @@ footer {
 .footer-brand-wrap {
     display: inline-flex;
     align-items: center;
+    line-height: 0;
 
-    padding: 12px 16px;
+    padding: 10px 14px;
 
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
+    border-radius: 12px;
 
     margin-bottom: 16px;
+    max-width: 100%;
 }
 
 .footer-logo {
 
-    height: 78px;
+    height: 52px;
 
     width: auto;
 
-    max-width: 260px;
+    max-width: 220px;
 
     display: block;
 
     object-fit: contain;
+    object-position: center center;
 
     filter: drop-shadow(0 2px 8px rgba(0, 30, 90, 0.25));
 }
@@ -1403,6 +1691,8 @@ footer {
     line-height: 1.7;
 
     margin-bottom: 20px;
+
+    color: rgba(255, 255, 255, 0.88);
 }
 
 .footer-col h4 {
@@ -1593,6 +1883,11 @@ footer {
         gap: 32px;
     }
 
+    .footer-logo {
+        height: 44px;
+        max-width: 180px;
+    }
+
     section {
         padding: 64px 20px;
     }
@@ -1622,7 +1917,7 @@ footer {
      NAVIGATION
 ========================================================= -->
 
-<nav>
+<nav id="siteNav">
 
     <div class="nav-inner">
 
@@ -1670,6 +1965,10 @@ footer {
 
             <a href="#integration" class="nav-link">
                 Integration
+            </a>
+
+            <a href="#clients" class="nav-link">
+                Our Clients
             </a>
 
             <a href="#about" class="nav-link">
@@ -2517,6 +2816,273 @@ footer {
 
 
 <!-- =========================================================
+     OUR CLIENTS
+========================================================= -->
+
+<section id="clients">
+
+    <div class="section-header">
+
+        <div class="section-label">
+            Our Clients
+        </div>
+
+        <h2>
+            What Our Clients Say
+        </h2>
+
+        <p>
+            Trusted by businesses for reliable
+            Billing &amp; Barcode Management solutions.
+        </p>
+
+    </div>
+
+
+    <div class="clients-carousel-wrap">
+
+        <div
+            class="clients-carousel"
+            id="clientsCarousel"
+            aria-roledescription="carousel"
+            aria-label="Client testimonials">
+
+            <button
+                type="button"
+                class="clients-arrow clients-prev"
+                id="clientsPrev"
+                aria-label="Previous testimonial">
+
+                <i class="fas fa-chevron-left"></i>
+
+            </button>
+
+            <div class="clients-viewport" id="clientsViewport">
+
+                <div class="clients-track" id="clientsTrack">
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            We have been using the Billing &amp; Barcode Management
+                            System for many years. It has made our daily billing and
+                            business operations simple, reliable and efficient. We truly
+                            appreciate the consistent support and service.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">Laxmi Collection</div>
+                            <div class="client-person">Sunny</div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            The software has become an important part of our daily business
+                            operations. It is easy to use, reliable and has helped us manage
+                            our billing and barcode requirements efficiently.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">Fashion Collection</div>
+                            <div class="client-person">Yash</div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            A dependable solution for our daily billing and barcode
+                            management. The system is user-friendly, reliable and the
+                            support has always been helpful whenever required.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">DhanLaxmi</div>
+                            <div class="client-person">Kunal</div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            We are very satisfied with the software and the support
+                            provided. It has helped us manage our billing and barcode
+                            operations smoothly and has been a reliable solution for our
+                            business.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">Tom &amp; Jerry</div>
+                            <div class="client-person">Jay</div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            The software has made our day-to-day billing and barcode
+                            management much easier. We appreciate its reliability, ease of
+                            use and the excellent support provided by the team.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">Nathani Textile</div>
+                            <div class="client-person">Avinash</div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            A practical and reliable solution for our billing and barcode
+                            requirements. The software is easy to use and has supported our
+                            business operations very effectively.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">BrandStand</div>
+                            <div class="client-person">Vikash</div>
+                        </div>
+
+                    </article>
+
+
+                    <article class="client-card">
+
+                        <div class="client-quote" aria-hidden="true">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <div class="client-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <p class="client-text">
+                            We are happy with the software and the support we have
+                            received. It has simplified our daily billing and barcode
+                            management and continues to be a reliable solution for our
+                            business.
+                        </p>
+
+                        <div class="client-meta">
+                            <div class="client-business">Sirish Collection</div>
+                            <div class="client-person">Nishant</div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="clients-arrow clients-next"
+                id="clientsNext"
+                aria-label="Next testimonial">
+
+                <i class="fas fa-chevron-right"></i>
+
+            </button>
+
+            <div class="clients-dots" id="clientsDots" role="tablist" aria-label="Testimonial pages"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
      CONTACT
 ========================================================= -->
 
@@ -2937,7 +3503,7 @@ footer {
      FOOTER
 ========================================================= -->
 
-<footer>
+<footer id="siteFooter">
 
     <div class="footer-grid">
 
@@ -2951,7 +3517,7 @@ footer {
                     alt="Codeestack — SECURE. SCALABLE. SUPERIOR."
                     class="footer-logo"
                     width="512"
-                    height="512"
+                    height="230"
                     loading="lazy"
                     decoding="async">
 
@@ -3404,6 +3970,180 @@ window.addEventListener(
 
     }
 );
+
+
+/* =========================================================
+   CLIENTS CAROUSEL
+========================================================= */
+
+(function () {
+
+    const carousel = document.getElementById('clientsCarousel');
+    const track = document.getElementById('clientsTrack');
+    const viewport = document.getElementById('clientsViewport');
+    const dotsContainer = document.getElementById('clientsDots');
+    const prevBtn = document.getElementById('clientsPrev');
+    const nextBtn = document.getElementById('clientsNext');
+
+    if (!carousel || !track || !viewport) return;
+
+    const cards = track.querySelectorAll('.client-card');
+    let index = 0;
+    let visible = 3;
+    let gap = 24;
+    let autoTimer = null;
+    let paused = false;
+
+    function getVisible() {
+
+        if (window.innerWidth <= 768) return 1;
+
+        if (window.innerWidth <= 1024) return 2;
+
+        return 3;
+
+    }
+
+    function getMaxIndex() {
+
+        return Math.max(0, cards.length - visible);
+
+    }
+
+    function getStep() {
+
+        const card = cards[0];
+
+        if (!card) return 0;
+
+        gap = parseFloat(getComputedStyle(track).gap) || 24;
+
+        return card.offsetWidth + gap;
+
+    }
+
+    function updateDots() {
+
+        if (!dotsContainer) return;
+
+        const maxIndex = getMaxIndex();
+        const count = maxIndex + 1;
+
+        if (dotsContainer.children.length !== count) {
+
+            dotsContainer.innerHTML = '';
+
+            for (let i = 0; i < count; i++) {
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                dot.addEventListener('click', function () {
+                    goTo(i);
+                    restartAuto();
+                });
+                dotsContainer.appendChild(dot);
+
+            }
+
+        }
+
+        dotsContainer.querySelectorAll('button').forEach(function (dot, i) {
+            dot.classList.toggle('active', i === index);
+            dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+
+    }
+
+    function goTo(i) {
+
+        visible = getVisible();
+        const maxIndex = getMaxIndex();
+
+        if (i > maxIndex) index = 0;
+        else if (i < 0) index = maxIndex;
+        else index = i;
+
+        track.style.transform = 'translateX(-' + (index * getStep()) + 'px)';
+        updateDots();
+
+    }
+
+    function next() { goTo(index + 1); }
+    function prev() { goTo(index - 1); }
+
+    function restartAuto() {
+
+        if (autoTimer) clearInterval(autoTimer);
+
+        autoTimer = setInterval(function () {
+
+            if (!paused) next();
+
+        }, 5000);
+
+    }
+
+    prevBtn?.addEventListener('click', function () {
+        prev();
+        restartAuto();
+    });
+
+    nextBtn?.addEventListener('click', function () {
+        next();
+        restartAuto();
+    });
+
+    carousel.addEventListener('mouseenter', function () {
+        paused = true;
+        carousel.classList.add('is-paused');
+    });
+
+    carousel.addEventListener('mouseleave', function () {
+        paused = false;
+        carousel.classList.remove('is-paused');
+    });
+
+    carousel.addEventListener('focusin', function () {
+        paused = true;
+    });
+
+    carousel.addEventListener('focusout', function () {
+        paused = false;
+    });
+
+    let touchStartX = 0;
+    let touchDelta = 0;
+
+    viewport.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+        touchDelta = 0;
+        paused = true;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', function (e) {
+        touchDelta = e.touches[0].clientX - touchStartX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', function () {
+        if (touchDelta > 50) prev();
+        else if (touchDelta < -50) next();
+        paused = false;
+        restartAuto();
+    });
+
+    window.addEventListener('resize', function () {
+        visible = getVisible();
+        if (index > getMaxIndex()) index = getMaxIndex();
+        track.style.transform = 'translateX(-' + (index * getStep()) + 'px)';
+        updateDots();
+    });
+
+    visible = getVisible();
+    updateDots();
+    restartAuto();
+
+})();
 
 
 </script>

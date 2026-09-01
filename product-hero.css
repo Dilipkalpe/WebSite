@@ -1,4 +1,4 @@
-/* Shared product page hero with background image */
+/* Shared hero (product / career pages) */
 .hero {
     position: relative;
     color: #fff;
@@ -55,72 +55,284 @@
     .hero h1 { font-size: 1.9rem; }
 }
 
-/* Site brand bar — product pages */
-.site-brand-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 8px 20px;
-    background: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
-    box-shadow: 0 4px 20px rgba(0, 80, 200, 0.25);
+/* =========================================================
+   SITE CHROME — header & footer (matches index.html)
+========================================================= */
+
+body.has-site-chrome .back-btn {
+    display: none !important;
 }
-.site-brand-link {
+
+#siteNav.site-chrome-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
+    padding: 0 24px;
+    box-shadow: 0 4px 24px rgba(0, 80, 200, 0.2);
+    transition: box-shadow 0.3s;
+}
+
+#siteNav.site-chrome-nav.scrolled {
+    box-shadow: 0 6px 32px rgba(0, 60, 160, 0.28);
+}
+
+#siteNav.site-chrome-nav .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    transition: height 0.3s;
+}
+
+#siteNav.site-chrome-nav.scrolled .nav-inner {
+    height: 64px;
+}
+
+#siteNav.site-chrome-nav .logo {
     display: flex;
     align-items: center;
     text-decoration: none;
+    flex-shrink: 0;
+}
+
+#siteNav.site-chrome-nav .logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 4px 12px 4px 8px;
     background: rgba(15, 23, 42, 0.55);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 10px;
-    backdrop-filter: blur(8px);
-    transition: background 0.25s, transform 0.25s;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0, 25, 70, 0.35);
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    line-height: 0;
 }
-.site-brand-link:hover {
+
+#siteNav.site-chrome-nav .logo:hover .logo-mark {
     background: rgba(15, 23, 42, 0.72);
     transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(0, 25, 70, 0.45);
 }
-.site-brand-logo {
+
+#siteNav.site-chrome-nav .logo-img {
     height: 44px;
     width: auto;
     max-width: 200px;
     display: block;
     object-fit: contain;
     object-position: center center;
+    transition: height 0.3s, max-width 0.3s;
 }
-.site-brand-home {
-    color: #fff;
+
+#siteNav.site-chrome-nav.scrolled .logo-img {
+    height: 40px;
+    max-width: 175px;
+}
+
+#siteNav.site-chrome-nav .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#siteNav.site-chrome-nav .nav-links a {
+    color: rgba(255, 255, 255, 0.92);
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.88rem;
-    padding: 8px 18px;
-    border-radius: 50px;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.1);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border-radius: 8px;
     transition: 0.25s;
     font-family: 'Poppins', 'Inter', sans-serif;
 }
-.site-brand-home:hover {
-    background: #fff;
-    color: #0066ff;
-    border-color: #fff;
+
+#siteNav.site-chrome-nav .nav-links a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
 }
-body.has-site-brand-bar .back-btn {
+
+#siteNav.site-chrome-nav .nav-links a.active {
+    color: #ffc107;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#siteNav.site-chrome-nav .nav-cta {
+    background: #fff !important;
+    color: #0066ff !important;
+    padding: 10px 22px !important;
+    border-radius: 50px !important;
+    margin-left: 10px;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+#siteNav.site-chrome-nav .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18) !important;
+    background: #fff !important;
+}
+
+#siteNav.site-chrome-nav .nav-toggle {
     display: none;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #fff;
+    cursor: pointer;
 }
-body.has-site-brand-bar .hero {
-    padding-top: 130px;
+
+#siteFooter.site-chrome-footer {
+    background: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 56px 24px 28px;
+    font-family: 'Poppins', 'Inter', sans-serif;
 }
-body.has-site-brand-bar .hero:first-of-type {
-    padding-top: 130px;
+
+#siteFooter.site-chrome-footer .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
 }
+
+#siteFooter.site-chrome-footer .footer-brand-wrap {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    max-width: 100%;
+}
+
+#siteFooter.site-chrome-footer .footer-logo {
+    height: 52px;
+    width: auto;
+    max-width: 220px;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+    filter: drop-shadow(0 2px 8px rgba(0, 30, 90, 0.25));
+}
+
+#siteFooter.site-chrome-footer .footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+#siteFooter.site-chrome-footer .social-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+#siteFooter.site-chrome-footer .social-links a {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e8f2ff, #d0e8ff);
+    color: #0066ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#siteFooter.site-chrome-footer .social-links a:hover {
+    background: linear-gradient(135deg, #0066ff 0%, #00c8ff 100%);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+#siteFooter.site-chrome-footer .footer-col h4 {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+#siteFooter.site-chrome-footer .footer-col a {
+    display: block;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+#siteFooter.site-chrome-footer .footer-col a:hover {
+    color: #fff;
+}
+
+#siteFooter.site-chrome-footer .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
 @media (max-width: 768px) {
-    .site-brand-bar { padding: 8px 14px; }
-    .site-brand-logo { height: 32px; max-width: 150px; }
-    .site-brand-home { padding: 7px 14px; font-size: 0.82rem; }
+    #siteNav.site-chrome-nav .nav-toggle {
+        display: block;
+    }
+
+    #siteNav.site-chrome-nav .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: linear-gradient(90deg, #0066ff, #00b4ff, #00d4ff);
+        padding: 16px 24px 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    #siteNav.site-chrome-nav .nav-links.open {
+        display: flex;
+    }
+
+    #siteNav.site-chrome-nav .nav-cta {
+        margin-left: 0 !important;
+        text-align: center;
+    }
+
+    #siteNav.site-chrome-nav {
+        position: relative;
+        padding: 0;
+    }
+
+    #siteNav.site-chrome-nav .nav-inner {
+        padding: 0 20px;
+    }
+
+    #siteNav.site-chrome-nav .logo-img {
+        height: 40px;
+        max-width: 175px;
+    }
+
+    #siteFooter.site-chrome-footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    #siteFooter.site-chrome-footer .footer-logo {
+        height: 44px;
+        max-width: 180px;
+    }
 }
