@@ -103,9 +103,6 @@ body.has-site-chrome .back-btn {
 #siteNav.site-chrome-nav .logo-mark {
     display: block;
     flex-shrink: 0;
-    width: 120px;
-    height: 56px;
-    overflow: hidden;
     padding: 0;
     background: none;
     border: none;
@@ -127,23 +124,18 @@ body.has-site-chrome .back-btn {
 }
 
 #siteNav.site-chrome-nav .logo-img {
-    height: 80px;
+    height: 54px;
     width: auto;
-    max-width: none;
+    max-width: 200px;
     display: block;
     object-fit: contain;
-    object-position: left top;
-    mix-blend-mode: lighten;
+    object-position: left center;
     transition: height 0.3s, opacity 0.25s, transform 0.25s;
 }
 
-#siteNav.site-chrome-nav.scrolled .logo-mark {
-    width: 110px;
-    height: 52px;
-}
-
 #siteNav.site-chrome-nav.scrolled .logo-img {
-    height: 74px;
+    height: 48px;
+    max-width: 180px;
 }
 
 #siteNav.site-chrome-nav .nav-links {
@@ -340,23 +332,14 @@ body.has-site-chrome .back-btn {
         margin-right: 8px;
     }
 
-    #siteNav.site-chrome-nav .logo-mark {
-        width: 96px;
-        height: 44px;
-    }
-
     #siteNav.site-chrome-nav .logo-img {
-        height: 63px;
-        max-width: none;
-    }
-
-    #siteNav.site-chrome-nav.scrolled .logo-mark {
-        width: 90px;
-        height: 40px;
+        height: 42px;
+        max-width: min(165px, 100%);
     }
 
     #siteNav.site-chrome-nav.scrolled .logo-img {
-        height: 57px;
+        height: 38px;
+        max-width: min(150px, 100%);
     }
 
     #siteFooter.site-chrome-footer .footer-grid {

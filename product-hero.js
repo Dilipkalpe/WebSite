@@ -49,7 +49,7 @@ document.querySelectorAll('.hero[data-bg]').forEach(function (hero) {
         '<div class="nav-inner">' +
         '<a href="' + home + '#home" class="logo" aria-label="Codeestack home">' +
         '<span class="logo-mark">' +
-        '<img src="Images/logo2-nobg.png" alt="Codeestack — SECURE. SCALABLE. SUPERIOR." class="logo-img" width="512" height="230" loading="eager" decoding="async">' +
+        '<img src="Images/logo2-header.png" alt="Codeestack — SECURE. SCALABLE. SUPERIOR." class="logo-img" width="434" height="246" loading="eager" decoding="async">' +
         '</span></a>' +
         '<button class="nav-toggle" id="siteNavToggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>' +
         '<div class="nav-links" id="siteNavLinks">' +
