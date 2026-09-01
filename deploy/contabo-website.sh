@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy marketing website to Contabo /var/www/html
+# Deploy marketing website to Contabo /var/www/codeestack (nginx root for www.codeestack.com)
 # Production URL: https://www.codeestack.com (Contabo — not Vercel)
 #
 # Usage on server as root:
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 SRC="${1:-/tmp/codeestack-web}"
-DEST="${DEST:-/var/www/html}"
+DEST="${DEST:-/var/www/codeestack}"
 
 if [[ ! -f "$SRC/index.html" ]]; then
   echo "ERROR: $SRC/index.html not found. Run: cd /tmp/codeestack-web && git pull origin main"
@@ -26,6 +26,8 @@ rsync -av \
   --exclude '*.pptx' \
   --exclude 'UI.pptx' \
   --exclude 'vercel.json' \
+  --exclude '_extract.py' \
+  --exclude '_extract.js' \
   "$SRC/" "$DEST/"
 
 BYTES=$(wc -c < "$DEST/index.html" | tr -d ' ')
