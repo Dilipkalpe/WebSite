@@ -96,41 +96,47 @@ body.has-site-chrome .back-btn {
     align-items: center;
     text-decoration: none;
     flex-shrink: 0;
+    margin-right: 16px;
+    min-width: 0;
 }
 
 #siteNav.site-chrome-nav .logo-mark {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4px 12px 4px 8px;
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 18px rgba(0, 25, 70, 0.35);
-    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
     line-height: 0;
 }
 
 #siteNav.site-chrome-nav .logo:hover .logo-mark {
-    background: rgba(15, 23, 42, 0.72);
+    background: none;
+    transform: none;
+    box-shadow: none;
+}
+
+#siteNav.site-chrome-nav .logo:hover .logo-img {
+    opacity: 0.92;
     transform: translateY(-1px);
-    box-shadow: 0 6px 22px rgba(0, 25, 70, 0.45);
 }
 
 #siteNav.site-chrome-nav .logo-img {
-    height: 44px;
+    height: 52px;
     width: auto;
-    max-width: 200px;
+    max-width: 230px;
     display: block;
     object-fit: contain;
-    object-position: center center;
-    transition: height 0.3s, max-width 0.3s;
+    object-position: left center;
+    transition: height 0.3s, max-width 0.3s, opacity 0.25s, transform 0.25s;
 }
 
 #siteNav.site-chrome-nav.scrolled .logo-img {
-    height: 40px;
-    max-width: 175px;
+    height: 48px;
+    max-width: 210px;
 }
 
 #siteNav.site-chrome-nav .nav-links {
@@ -321,9 +327,14 @@ body.has-site-chrome .back-btn {
         padding: 0 20px;
     }
 
+    #siteNav.site-chrome-nav .logo {
+        max-width: calc(100% - 52px);
+        margin-right: 8px;
+    }
+
     #siteNav.site-chrome-nav .logo-img {
-        height: 40px;
-        max-width: 175px;
+        height: 42px;
+        max-width: min(190px, 100%);
     }
 
     #siteFooter.site-chrome-footer .footer-grid {
