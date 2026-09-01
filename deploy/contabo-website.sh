@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Deploy marketing website to Contabo /var/www/html
-# Run on server as root after git pull in /tmp/codeestack-web:
-#   bash /var/www/html/deploy/contabo-website.sh
-# Or: bash deploy/contabo-website.sh /tmp/codeestack-web
+# Production URL: https://www.codeestack.com (Contabo — not Vercel)
+#
+# Usage on server as root:
+#   cd /tmp/codeestack-web && git pull origin main
+#   bash /tmp/codeestack-web/deploy/contabo-website.sh
+#
+# To stop codeestack.vercel.app: delete the project in Vercel Dashboard
+# (Settings → Delete Project) and remove the Vercel GitHub app if connected.
 
 set -euo pipefail
 
@@ -20,6 +25,15 @@ rsync -av \
   --exclude '*.docx' \
   --exclude '*.pptx' \
   --exclude 'UI.pptx' \
+  --exclude 'vercel.json' \
   "$SRC/" "$DEST/"
+
+BYTES=$(wc -c < "$DEST/index.html" | tr -d ' ')
+echo "==> index.html: ${BYTES} bytes"
+if grep -q 'clientsCarousel' "$DEST/index.html"; then
+  echo "==> OK: latest index.html (Our Clients section)"
+else
+  echo "==> WARN: index.html may be outdated — check nginx root if site looks old"
+fi
 
 echo "==> Done. Site: https://www.codeestack.com"
