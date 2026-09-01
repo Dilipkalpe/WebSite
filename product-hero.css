@@ -101,9 +101,11 @@ body.has-site-chrome .back-btn {
 }
 
 #siteNav.site-chrome-nav .logo-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
+    flex-shrink: 0;
+    width: 120px;
+    height: 56px;
+    overflow: hidden;
     padding: 0;
     background: none;
     border: none;
@@ -120,23 +122,28 @@ body.has-site-chrome .back-btn {
 }
 
 #siteNav.site-chrome-nav .logo:hover .logo-img {
-    opacity: 0.92;
+    opacity: 0.95;
     transform: translateY(-1px);
 }
 
 #siteNav.site-chrome-nav .logo-img {
-    height: 52px;
+    height: 80px;
     width: auto;
-    max-width: 230px;
+    max-width: none;
     display: block;
     object-fit: contain;
-    object-position: left center;
-    transition: height 0.3s, max-width 0.3s, opacity 0.25s, transform 0.25s;
+    object-position: left top;
+    mix-blend-mode: lighten;
+    transition: height 0.3s, opacity 0.25s, transform 0.25s;
+}
+
+#siteNav.site-chrome-nav.scrolled .logo-mark {
+    width: 110px;
+    height: 52px;
 }
 
 #siteNav.site-chrome-nav.scrolled .logo-img {
-    height: 48px;
-    max-width: 210px;
+    height: 74px;
 }
 
 #siteNav.site-chrome-nav .nav-links {
@@ -219,12 +226,13 @@ body.has-site-chrome .back-btn {
 }
 
 #siteFooter.site-chrome-footer .footer-logo {
-    height: 52px;
+    height: 76px;
     width: auto;
-    max-width: 220px;
+    max-width: 240px;
     display: block;
     object-fit: contain;
     object-position: center center;
+    mix-blend-mode: lighten;
     filter: drop-shadow(0 2px 8px rgba(0, 30, 90, 0.25));
 }
 
@@ -332,9 +340,23 @@ body.has-site-chrome .back-btn {
         margin-right: 8px;
     }
 
+    #siteNav.site-chrome-nav .logo-mark {
+        width: 96px;
+        height: 44px;
+    }
+
     #siteNav.site-chrome-nav .logo-img {
-        height: 42px;
-        max-width: min(190px, 100%);
+        height: 63px;
+        max-width: none;
+    }
+
+    #siteNav.site-chrome-nav.scrolled .logo-mark {
+        width: 90px;
+        height: 40px;
+    }
+
+    #siteNav.site-chrome-nav.scrolled .logo-img {
+        height: 57px;
     }
 
     #siteFooter.site-chrome-footer .footer-grid {
@@ -343,7 +365,7 @@ body.has-site-chrome .back-btn {
     }
 
     #siteFooter.site-chrome-footer .footer-logo {
-        height: 44px;
-        max-width: 180px;
+        height: 64px;
+        max-width: 200px;
     }
 }
